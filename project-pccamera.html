@@ -3,11 +3,128 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PC Camera Recorder — Build Log</title>
-<meta name="description" content="PCの内蔵/USBカメラで動きを検知し、その瞬間だけをPC内に自動録画するWindowsアプリ。">
+<title>PC Camera Recorder｜図でわかる使い方 — Build Log</title>
+<meta name="description" content="子どもの成長や猫の様子を、手持ちのノートPCのカメラで残すために。動きがあった前後をPCへ保存するWindowsアプリの利用例と詳しい操作ガイド。開発中・未配布。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="styles.a72ed539.css">
+<style>
+/* PC Camera Recorderの説明図とガイド専用。共通スタイルは変更しない。 */
+#pccamera-guide{max-width:1040px}
+#pccamera-guide *{min-width:0}
+#pccamera-guide h2,#pccamera-guide h3{scroll-margin-top:28px}
+#pccamera-guide .pcr-hero{margin:0}
+#pccamera-guide .pcr-hero img{width:100%;height:auto;display:block}
+#pccamera-guide .pcr-hero figcaption{font-size:.83rem;line-height:1.7}
+#pccamera-guide .pcr-label{font-size:.8rem;font-weight:800;color:var(--blue-text);letter-spacing:.05em}
+#pccamera-guide .pcr-toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+#pccamera-guide .pcr-toc a{display:flex;gap:10px;align-items:center;padding:16px;background:var(--wash);border:1px solid var(--line);border-radius:14px;font-size:.9rem;font-weight:700;text-decoration:none;color:var(--ink)}
+#pccamera-guide .pcr-toc a:hover{border-color:var(--blue-text)}
+#pccamera-guide .pcr-no{display:inline-grid;place-items:center;flex:none;background:var(--ink);color:#fff;border-radius:50%;width:28px;height:28px;font-size:.85rem;font-weight:800;line-height:1;vertical-align:middle}
+#pccamera-guide .pcr-body{display:flex;flex-direction:column;gap:48px}
+#pccamera-guide .pcr-section{display:flex;flex-direction:column;gap:18px;padding-top:28px;border-top:1px solid var(--line)}
+#pccamera-guide .pcr-section h2{font-size:clamp(1.35rem,3vw,1.65rem);margin:0;line-height:1.5}
+#pccamera-guide .pcr-section h3{font-size:1.12rem;line-height:1.6;margin:0}
+#pccamera-guide p{margin:0}
+#pccamera-guide .pcr-copy{color:var(--dim);max-width:72ch}
+#pccamera-guide .pcr-intro{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#pccamera-guide .pcr-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0}
+#pccamera-guide .pcr-checklist li{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--wash)}
+#pccamera-guide .pcr-checklist strong{display:block;margin-bottom:4px}
+#pccamera-guide .pcr-checklist span{font-size:.9rem;color:var(--dim)}
+#pccamera-guide .pcr-step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:start;padding:24px 0;border-top:1px dashed #d7dae1}
+#pccamera-guide .pcr-step:first-of-type{border-top:0;padding-top:0}
+#pccamera-guide .pcr-instructions{display:flex;flex-direction:column;gap:14px}
+#pccamera-guide .pcr-instructions h3{display:flex;align-items:start;gap:10px}
+#pccamera-guide .pcr-instructions ol,#pccamera-guide .pcr-plain-list{list-style:decimal;padding-left:1.4em;margin:0;color:var(--dim)}
+#pccamera-guide .pcr-instructions li+li,#pccamera-guide .pcr-plain-list li+li{margin-top:8px}
+#pccamera-guide .pcr-success{padding:12px 14px;border-left:3px solid var(--green-text);background:#eef8f2;border-radius:0 10px 10px 0;color:#265a3d;font-size:.9rem}
+#pccamera-guide .pcr-success b{display:block;color:#205030;margin-bottom:3px}
+#pccamera-guide .pcr-note{font-size:.86rem;color:var(--dim)}
+#pccamera-guide figure.pcr-diagram{margin:0;display:flex;flex-direction:column;gap:10px}
+#pccamera-guide .pcr-diagram figcaption{font-size:.8rem;line-height:1.7;color:var(--faint)}
+#pccamera-guide .pcr-screen{background:#191c21;color:#edf0f5;border:1px solid #454b55;border-radius:14px;overflow:hidden;font-size:.87rem;line-height:1.65;box-shadow:0 10px 28px -20px #14171f66}
+#pccamera-guide .pcr-titlebar{padding:10px 15px;background:#292e36;border-bottom:1px solid #404650;font-size:.8rem;display:flex;justify-content:space-between;gap:8px}
+#pccamera-guide .pcr-titlebar span:last-child{color:#c4ccd8;font-size:.72rem}
+#pccamera-guide .pcr-screen-content{display:flex;flex-direction:column;gap:16px;padding:18px}
+#pccamera-guide .pcr-screen .pcr-no{background:#97c1ff;color:#15233b;width:24px;height:24px;font-size:.78rem}
+#pccamera-guide .pcr-screen .pcr-field-label{display:flex;align-items:center;gap:7px;font-weight:700;margin-bottom:8px}
+#pccamera-guide .pcr-select,#pccamera-guide .pcr-input{background:#303640;border:1px solid #6a7483;padding:9px 11px;border-radius:5px;overflow-wrap:anywhere}
+#pccamera-guide .pcr-select{display:flex;justify-content:space-between;gap:8px}
+#pccamera-guide .pcr-select + .pcr-help{margin-top:9px}
+#pccamera-guide .pcr-help{color:#c5ceda;font-size:.78rem}
+#pccamera-guide .pcr-ui-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#pccamera-guide .pcr-ui-row.spread{justify-content:space-between}
+#pccamera-guide .pcr-ui-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #7b8696;background:#343c49;color:#fff;border-radius:5px;padding:7px 14px;line-height:1.4;font-weight:700}
+#pccamera-guide .pcr-ui-button.primary{background:#1669c1;border-color:#96c8ff}
+#pccamera-guide .pcr-ui-button.muted{background:#252a31;color:#aeb6c3;border-color:#505966}
+#pccamera-guide .pcr-ring{outline:2px solid #97c1ff;outline-offset:3px}
+#pccamera-guide .pcr-rule{height:1px;background:#444c59}
+#pccamera-guide .pcr-preview{display:grid;place-items:center;min-height:145px;text-align:center;padding:20px;background:#0e1013;border:1px solid #3d444f;border-radius:6px;color:#d1d7e0}
+#pccamera-guide .pcr-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:.76rem;color:#c7cfdb}
+#pccamera-guide .pcr-stats span{padding:8px;background:#272d35;border-radius:5px}
+#pccamera-guide .pcr-stats b{color:#f0f3f7}
+#pccamera-guide .pcr-main-controls{display:grid;grid-template-columns:1fr 120px;gap:16px;align-items:center}
+#pccamera-guide .pcr-state{padding:10px 12px;background:#29303a;border-radius:5px;font-size:.84rem;color:#e9edf3}
+#pccamera-guide .pcr-arrow{font-size:1.15rem;font-weight:800;color:var(--blue-text);text-align:center}
+#pccamera-guide .pcr-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+#pccamera-guide .pcr-flow-card{padding:20px;background:var(--wash);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:8px}
+#pccamera-guide .pcr-flow-card b{font-size:1.03rem}
+#pccamera-guide .pcr-flow-card p{font-size:.9rem;color:var(--dim)}
+#pccamera-guide .pcr-flow .pcr-arrow{align-self:center}
+#pccamera-guide .pcr-status-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:#727b88}
+#pccamera-guide .pcr-status-dot.green{background:#177c47}
+#pccamera-guide .pcr-status-dot.red{background:#b82f43}
+#pccamera-guide .pcr-status-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#pccamera-guide .pcr-status-cards>div{padding:14px;border:1px solid var(--line);border-radius:12px;font-size:.88rem}
+#pccamera-guide .pcr-status-cards b{display:block}
+#pccamera-guide .pcr-status-cards span{color:var(--dim)}
+#pccamera-guide .pcr-timeline{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:6px}
+#pccamera-guide .pcr-timeline>div{padding:15px 12px;border-radius:10px;text-align:center;display:flex;flex-direction:column;gap:5px;font-size:.86rem}
+#pccamera-guide .pcr-timeline>div:nth-child(1){background:#e7effc;color:#174e96}
+#pccamera-guide .pcr-timeline>div:nth-child(2){background:#fbe6ee;color:#962549}
+#pccamera-guide .pcr-timeline>div:nth-child(3){background:#edf2f7;color:#364c66}
+#pccamera-guide .pcr-timeline-band{padding:10px;border-radius:8px;background:#eaf6ef;color:#245c3b;text-align:center;font-size:.9rem}
+#pccamera-guide .pcr-choice{display:flex;flex-wrap:wrap;gap:8px 16px}
+#pccamera-guide .pcr-path{font-family:var(--mono);font-size:.86rem;overflow-wrap:anywhere}
+#pccamera-guide .pcr-folder{padding:18px;background:#f7f8fa;border:1px solid #d5dce5;border-radius:12px;font-size:.88rem;color:var(--ink)}
+#pccamera-guide .pcr-folder-title{display:flex;align-items:center;gap:10px;font-weight:800;border-bottom:1px solid #d5dce5;padding-bottom:12px;margin-bottom:12px}
+#pccamera-guide .pcr-file{padding:12px;border:1px solid #a8c4e9;background:#edf4fe;border-radius:6px;overflow-wrap:anywhere}
+#pccamera-guide .pcr-faq{display:grid;gap:10px}
+#pccamera-guide .pcr-faq details{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#pccamera-guide .pcr-faq summary{font-weight:800;cursor:pointer}
+#pccamera-guide .pcr-faq details>div{padding-top:16px;display:flex;flex-direction:column;gap:12px;color:var(--dim)}
+#pccamera-guide .pcr-next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.88rem;padding-top:12px}
+#pccamera-guide .pcr-next a{font-weight:700}
+#pccamera-guide .pcr-small-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#pccamera-guide .pcr-small-grid>div{background:var(--wash);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+#pccamera-guide .pcr-small-grid p{font-size:.9rem;color:var(--dim)}
+@media(max-width:760px){#pccamera-guide .pcr-step{grid-template-columns:1fr;gap:20px}#pccamera-guide .pcr-toc{grid-template-columns:1fr 1fr}#pccamera-guide .pcr-intro{grid-template-columns:1fr}#pccamera-guide .pcr-flow{grid-template-columns:1fr}#pccamera-guide .pcr-flow .pcr-arrow{transform:rotate(90deg);line-height:1}#pccamera-guide .pcr-body{gap:32px}}
+@media(max-width:460px){#pccamera-guide .pcr-main-controls{grid-template-columns:1fr} #pccamera-guide .pcr-toc{grid-template-columns:1fr}#pccamera-guide .pcr-checklist,#pccamera-guide .pcr-status-cards,#pccamera-guide .pcr-small-grid{grid-template-columns:1fr}#pccamera-guide .pcr-screen-content{padding:14px}#pccamera-guide .pcr-ui-button{padding:7px 11px}#pccamera-guide .pcr-timeline{grid-template-columns:1fr}#pccamera-guide .pcr-timeline>div{text-align:left;flex-direction:row;flex-wrap:wrap;gap:10px}#pccamera-guide .pcr-section{gap:16px}}
+#pccamera-guide .pcr-highlights{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#pccamera-guide .pcr-highlight{padding:22px;border:1px solid #cbdcf5;border-top:4px solid var(--blue-text);border-radius:16px;background:#f2f6fd;display:flex;flex-direction:column;gap:12px}
+#pccamera-guide .pcr-highlight:nth-child(2){border-color:#c7e3d2;border-top-color:var(--green-text);background:#f0f8f3}
+#pccamera-guide .pcr-highlight h2{font-size:1.19rem;line-height:1.6;margin:0}
+#pccamera-guide .pcr-highlight p{font-size:.9rem;color:var(--dim)}
+#pccamera-guide .pcr-highlight a{font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#pccamera-guide .pcr-environment{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pccamera-guide .pcr-environment>div{padding:16px;border-radius:12px;background:#edf6f0;border:1px solid #d3e8db}
+#pccamera-guide .pcr-environment>div:last-child{background:#fff1f4;border-color:#efd6df}
+#pccamera-guide .pcr-environment b{display:block;margin-bottom:8px}
+#pccamera-guide .pcr-environment p{font-size:.88rem;color:var(--dim)}
+@media(max-width:760px){#pccamera-guide .pcr-highlights{grid-template-columns:1fr}}
+@media(max-width:460px){#pccamera-guide .pcr-environment{grid-template-columns:1fr}}
+#pccamera-guide .pcr-origin{display:flex;flex-direction:column;gap:16px;max-width:76ch}
+#pccamera-guide .pcr-origin h2,#pccamera-guide .pcr-use-case h2{font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.6;margin:0}
+#pccamera-guide .pcr-origin p:not(.pcr-label),#pccamera-guide .pcr-use-case-copy p:not(.pcr-label){color:var(--dim)}
+#pccamera-guide .pcr-use-case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-top:26px;border-top:1px solid var(--line)}
+#pccamera-guide .pcr-use-case-copy{display:flex;flex-direction:column;gap:14px}
+#pccamera-guide .pcr-cat-example{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+#pccamera-guide .pcr-family-flow{width:100%;max-width:680px;margin-inline:auto}
+#pccamera-guide .pcr-family-photo img{width:100%;height:auto;display:block}
+@media(max-width:760px){#pccamera-guide .pcr-use-case{grid-template-columns:1fr;gap:20px}}
+</style>
+
 </head>
 <body>
 
@@ -22,134 +139,319 @@
   </div>
 </nav>
 
-<main id="main">
-  <article class="detail">
-    <p class="detail-breadcrumb"><a href="/#projects">Projects</a> / PC Camera Recorder</p>
-
-    <div class="detail-top">
-      <span class="specimen-tag">Windows · C#/.NET</span>
-      <span class="stamp stamp-wip">WIP</span>
-    </div>
-
+<main id="main" tabindex="-1">
+  <article class="detail" id="pccamera-guide">
+    <nav class="detail-breadcrumb" aria-label="パンくず"><ol class="breadcrumb-list"><li><a href="/#projects">Projects</a></li><li aria-current="page">PC Camera Recorder</li></ol></nav>
+    <div class="detail-top"><span class="specimen-tag">Windows · 内蔵 / USBカメラ</span><span class="stamp stamp-wip">WIP</span></div>
     <h1>PC Camera Recorder</h1>
-    <p class="detail-lead">
-      PCのカメラで動きを検知し、その瞬間だけをPC内に自動録画するWindowsアプリ。
-    </p>
+    <p class="detail-lead">子どもの小さな成長を、手持ちのノートPCで残したい。<br>内蔵カメラやUSBカメラに動きがあった前後を、音声なしのMP4でPCに保存するアプリです。</p>
+    <p class="status-line"><span>開発中</span><span>ダウンロード・販売はまだ開始していません</span></p>
 
-    <div class="detail-visual has-shot">
-      <img src="docs/pccamera-overview.webp" alt="PC Camera Recorderの概要図。左にアプリのウィンドウ、右に「動きを検知」「自動録画」「PC内に保存」の3段の流れが並んでいる" width="1440" height="810" loading="lazy">
+    <section class="pcr-origin" id="overview" aria-labelledby="origin-title">
+      <p class="pcr-label">このアプリを作ったきっかけ</p>
+      <h2 id="origin-title">「初めて立った」「初めて歩いた」を、残せたら。</h2>
+      <p>子どもが生まれて、初めて立ったり歩いたりする瞬間を見届けたいと思うようになりました。でも、仕事で家を空けることも多く、その場にいられるとは限りません。</p>
+      <p>新しくカメラを買わなくても、手元のノートPCと内蔵カメラで、日常のひとこまを残せないか。それが、このアプリを作り始めたきっかけです。</p>
+    </section>
+    <figure class="detail-visual pcr-hero pcr-family-photo">
+      <a href="docs/pccamera-family-photo.png" aria-label="家族とノートPCの利用イメージを原寸で開く"><img src="docs/pccamera-family-photo.png" width="1536" height="1024" fetchpriority="high" alt="保護者がそばで見守る中、ソファにつかまって立つ子ども。離れた棚にはロック画面を表示したノートPCがある。"></a>
+      <figcaption>家族とノートPCのある暮らしを描いた生成画像です。実際の撮影記録や動作検証の写真ではありません。画像を押すと大きく見られます。</figcaption>
+    </figure>
+
+    <div class="pcr-highlights" aria-label="PC Camera Recorderの特長">
+      <section class="pcr-highlight" aria-labelledby="tray-feature">
+        <h2 id="tray-feature">通知領域に収めて、<br>うっかり終了を防ぎやすく</h2>
+        <p>最小化すると、タスクバーから隠れて通知領域に収まります。監視はそのまま続くので、ほかの作業中にタスクバーから間違えて閉じる操作を避けやすくなります。</p>
+        <a href="#tray-guide">最小化と、画面に戻る手順 →</a>
+      </section>
+      <section class="pcr-highlight" aria-labelledby="background-feature">
+        <h2 id="background-feature">スクリーンセーバー・ロック中も<br>見守りを続ける設計</h2>
+        <p>画面ロック中の継続は一部の実機で確認しています。スクリーンセーバー中の映像途切れにも、設定に応じて再接続を試みます。スリープとは別の動作です。</p>
+        <p class="pcr-note">スクリーンセーバー中の継続は実機検証中です。使うPCとカメラでの確認が必要です。</p>
+        <a href="#background-guide">継続する設定と、電源状態の違い →</a>
+      </section>
     </div>
 
-    <div class="detail-body">
-      <p>
-        留守中の部屋や玄関、ペットの様子を「見ておきたい」だけなのに、専用の監視カメラ設備を買って設置し、
-        クラウドの月額を払うのは重すぎる。PC Camera Recorderは、使わなくなったPCとWebカメラを、
-        手軽な監視・見守り用カメラとして再利用するアプリ。ノートPCの内蔵カメラでも、USBカメラでもよい。
-        置いて監視を始めるだけで、動きがあった瞬間だけがMP4で残る。
-        ただし専用の監視カメラ設備と同等ではない。赤外線での暗所撮影、停電やPCの持ち去りへの耐性、
-        クラウドへの退避、24時間の高信頼運用、法的な証跡は備えていない。
-      </p>
-      <p>
-        録画はそのPCの中にだけ保存される。外部へ送信する経路を持たない。
-      </p>
-      <p>
-        検知の数秒前から残す先行バッファを備えているので、「気づいた時にはもう始まっていた」を防げる。
-        動きが止まってから録画を閉じるまでの秒数、感度3段階、保存先、
-        監視する時間帯(<code>18:00〜08:00</code> のように日をまたぐ指定も可)を曜日つきで指定できる。
-        通知領域に常駐し、アイコンの色で停止中／監視中／録画中が分かる。監視中はPCを自動スリープさせない
-        (画面は消えてよい)。
-      </p>
-      <p>
-        古い録画は日数・合計容量・ドライブ空き容量の3条件で自動削除できるが、
-        ここには安全側の制限を入れてある。消すのはこのアプリが付けた名前のままの録画だけで、
-        利用者が名前を変えた録画や、同じフォルダーにある他のファイルには触らない。
-        「フォルダーが際限なく育たないこと」より「消えて困る物を消さないこと」を優先した結果。
-      </p>
+    <section class="pcr-use-case" id="family-example" aria-labelledby="family-example-title">
+      <div class="pcr-use-case-copy">
+        <p class="pcr-label">利用例 01 / 子どもの成長記録</p>
+        <h2 id="family-example-title">家族がそばにいる時間を、あとから一緒に振り返る</h2>
+        <p>たとえば、家族がそばで見守るリビング。安全な場所にノートPCを置き、子どもが映る向きにして「開始」を押します。立ち上がろうとする姿や、おもちゃへ手を伸ばす動きがカメラに映れば、その前後を残すきっかけになります。</p>
+        <p>仕事から帰ってきたら、残ったMP4を家族と一緒に見る。ずっと手でカメラを構えなくても、普段の様子を記録できる形を目指しています。</p>
+        <p class="pcr-note">人の目による見守りの代わりにはなりません。保護者がそばにいる状況で使ってください。「初歩き」を識別する機能や、撮りたい瞬間を必ず残せる保証はありません。</p>
+      </div>
+      <figure class="detail-visual pcr-hero pcr-family-flow">
+        <a href="docs/pccamera-family-flow.png" aria-label="子どもの動きを録画して保存する説明図を原寸で開く"><img src="docs/pccamera-family-flow.png" width="1254" height="1254" loading="lazy" alt="PCのカメラで子どもの動きを検知し、自動録画したMP4をPCに保存する3段階の流れ。"></a>
+        <figcaption>動きを検知 → 自動録画 → PCに保存。録画は音声なしのMP4です。生成画像による説明図で、実際の画面や撮影記録ではありません。</figcaption>
+      </figure>
+    </section>
 
-      <h2>実測値</h2>
-      <p>
-        いずれも実機での測定値。丸めていない。
-      </p>
-      <p>
-        <strong>録画性能</strong>(Dell / Windows 11 25H2 build 26200 / 内蔵カメラ / 720p30 / 10分 / 明るい場所)——
-        フレームレート29.85 fps、フレーム欠落0、メモリ最大160.3 MiB、記録時間の誤差 -0.18%、
-        ビットレート8.96 Mbps(連続録画なら約97.1 GB/日 相当)。暗い場所ではカメラの自動露出により
-        フレームレートが10fps程度まで落ちることがある(検知・録画自体は続き、なめらかさだけが変わる)。
-      </p>
-      <p>
-        <strong>CPU使用率</strong>(2026-08-20〜21 / Dell・NEC・LTSC機・Home機の4台・8時間)——
-        7.7〜27.2%の範囲(Dell 8.1%、NEC 7.7%、LTSC機 27.2%、Home機 11.9%)。機体差が大きく、
-        スペックの低い機体ほど高くなる。
-      </p>
-      <p>
-        <strong>8時間連続稼働</strong>(2026-08-15 10:31〜18:31 / Dell(Windows 11)とNEC(Windows 10 Pro)の2台並行)——
-        録画回数はDell 442本 / NEC 568本(別日8時間の実測)、Large Object Heap最大61 MB(是正前は179 MB)、
-        ワーキングセット最大193 MB、GCによる停止時間は全経過時間の0.06%、例外0件、破損した録画0本。
-      </p>
-      <p>
-        <strong>自動試験</strong>も継続的に実施していて、直近の実行はすべて失敗0
-        (件数は開発が進むにつれて日々増えるため、ここでは省略)。
-        対応OSはWindows 10 バージョン1809(build 17763)以降。
-      </p>
+    <section class="pcr-use-case pcr-cat-example" id="pet-example" aria-labelledby="pet-example-title">
+      <div class="pcr-use-case-copy">
+        <p class="pcr-label">利用例 02 / 猫などペットの記録</p>
+        <h2 id="pet-example-title">猫が遊ぶ姿や、部屋を横切る様子にも</h2>
+        <p>明かりのある部屋で、猫がよく通る場所や遊ぶ場所へカメラを向けておきます。動いた場面を録画するので、あとから保存先のMP4を開いて、そのときの様子を確認できます。</p>
+        <p>遊んでいる前後を少し長めに残したい場合は、「検知の○秒前から残す」と「動きが止まって○秒で録画を閉じる」を調整します。<a href="#settings">設定例と手順はこちら</a>。</p>
+      </div>
+      <figure class="detail-visual pcr-hero">
+        <a href="docs/pccamera-overview.webp" aria-label="猫を使った利用イメージを原寸で開く"><img src="docs/pccamera-overview.webp" width="1440" height="810" loading="lazy" alt="猫の動きを検知し、自動録画したMP4をPCに保存する流れを描いた利用イメージ。"></a>
+        <figcaption>猫の利用イメージです。室内と猫は生成画像、画像内のアプリ画面はモックアップで、実際の撮影記録ではありません。画像を押すと大きく見られます。</figcaption>
+      </figure>
+    </section>
+    <p class="pcr-copy">使えるのはPCの内蔵カメラとUSBカメラです。外出先から映像を見る機能はありません。ネットワークカメラを使う場合は、<a href="project-mihariban.html">見張り番</a>をご覧ください。</p>
 
-      <h2>現状の制限・未検証</h2>
-      <p>
-        <strong>この製品はまだ出荷していません。</strong>以下は未解決または未検証。
-      </p>
-      <p>
-        <strong>メモリ関連の不具合が1件、未解決(出荷ブロッカー)。</strong>
-        長時間動かすと、録画1回ごとにOSのハンドルがわずかに残る。Dell(Windows 11)で1録画あたり2.4〜3.2個、
-        8時間で約1,400個増えた回もある。一方NEC(Windows 10)では0.1〜0.2個で、実質発生しない。
-      </p>
-      <p>
-        切り分けの結果、時間ではなく録画の回数に比例すること(66分の録画1本では、むしろ減った)、
-        GCを強制しても回収されないこと(531個溜まった状態で強制回収して、落ちたのは1割未満)、
-        ハードウェアエンコードを切ると消えること(同一機で有効 +2.64個/本 → 無効 -0.38個/本)まで分かっている。
-        ただしまだ確定とはしていない。A/Bの実行順が固定(常に有効→無効)で時間経過との交絡を排除できておらず、
-        実際にどのエンコーダが使われたかも未確認のため、順序を入れ替えた再試験が残っている。
-      </p>
-      <p>
-        <strong>未実装・未検証</strong>——USBカメラの抜き差しからの復帰は未実装。
-        ノートPCの蓋を閉じたときの動作は未対応で、案内も未整備。
-        スクリーンセーバー・画面消灯中の継続は実装したが実機で未検証。
-        Microsoft Store版(Package Identity付き)での試験は未実施。製品名とPackage Identityも未確定。
-      </p>
+    <p class="pcr-label">最初の設定から、録画を見返すまで</p>
+    <nav class="pcr-toc" aria-label="操作ガイドの目次">
+      <a href="#prepare"><span class="pcr-no">1</span>準備して起動する</a>
+      <a href="#start"><span class="pcr-no">2</span>カメラと保存先を選ぶ</a>
+      <a href="#monitor"><span class="pcr-no">3</span>監視を始める・止める</a>
+      <a href="#settings"><span class="pcr-no">4</span>検知と時間帯を調整する</a>
+      <a href="#recordings"><span class="pcr-no">5</span>録画を見る・残す</a>
+      <a href="#help"><span class="pcr-no">6</span>困ったときに確認する</a>
+    </nav>
+    <aside class="callout">このガイドは、開発中の画面・操作に沿っています。下の操作図は現行のボタン名と項目を抜き出して描いた説明図で、スクリーンショットではありません。配布開始までに画面が変わる場合があります。</aside>
 
-      <h2>作りかた</h2>
-      <p>
-        C# / .NET 10(<code>net10.0-windows10.0.17763.0</code>)、画面はWPF、通知領域のみWinForms
-        <code>NotifyIcon</code>。映像は WinRT Media(<code>MediaCapture</code> / <code>MediaFrameReader</code> /
-        <code>MediaStreamSource</code> / <code>MediaTranscoder</code>)で扱い、
-        <strong>NV12のまま検知に回してから H.264 へエンコードしてMP4に書く</strong>——
-        検知の手前に色変換を挟まない構成にしている。試験はxUnit。
-        配布形態は自己完結の単一exe(.NETのインストール不要)で、Store版はMSIX。
-      </p>
-      <p>
-        姉妹プロジェクトに<a href="project-mihariban">見張り番</a>があるが、あちらはネットワークカメラ用で、
-        こちらはPCのカメラ用。対象が違う。
-      </p>
-      <p>
-        クラウドを使わないのは方針で、録画はそのPCの中だけに残る。
-        専用の監視カメラ設備の代わりとは名乗っていない。PCが動いていなければ録れないし、
-        暗い場所では映像のなめらかさが落ちることがある(検知・録画自体は続く)。
-      </p>
-      <p>
-        上の図はスクリーンショットではなく、公開用のデモ状態を再現したもの。ウィンドウはモックアップで、
-        映像部分に写っている室内と猫は生成画像。実際のカメラ映像ではない。
-      </p>
+    <div class="pcr-body manual-copy">
+      <section class="pcr-section" aria-labelledby="prepare">
+        <p class="pcr-label">01 / 準備</p><h2 id="prepare">PCとカメラを用意して、起動する</h2>
+        <ul class="pcr-checklist">
+          <li><strong>Windows PC</strong><span>x64版のWindows 11が対象です。Windows 10の条件は<a href="#requirements">対応条件</a>で確認してください。</span></li>
+          <li><strong>内蔵カメラ、またはUSBカメラ</strong><span>USBカメラは先に接続します。同じカメラを使っている通話アプリなどは閉じておきます。</span></li>
+          <li><strong>録画を置く空き容量</strong><span>まずは、PC内に録画専用の新しい空フォルダーを用意すると分かりやすくなります。</span></li>
+          <li><strong>電源と明かり</strong><span>長時間使うならAC電源につなぎます。撮りたい範囲に明かりがあることも確認します。</span></li>
+        </ul>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3><span class="pcr-no">1</span>アプリを開き、最初の注意を読む</h3>
+            <p class="pcr-copy">起動できる開発版が手元にある場合は、<code>PCCamera.exe</code>を開きます。初回は「はじめにお読みください — このアプリにできないこと」が表示されます。内容を読み、下の「閉じる」を押します。</p>
+            <p class="pcr-success"><b>ここまでできればOK</b>メイン画面に「開始」「停止」「設定」「ヘルプ」が見えます。映像がまだ出ていなくても正常です。</p>
+            <p class="pcr-note">一般向けの配布はまだ始まっていません。ダウンロード先やインストール手順は、配布時に案内します。</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen">
+              <div class="pcr-titlebar"><b>メイン画面</b><span>開始前の説明図</span></div>
+              <div class="pcr-screen-content">
+                <div class="pcr-stats"><span>カメラ <b>—</b></span><span>形式 <b>—</b></span><span>検知 <b>—</b></span><span>実効fps <b>—</b></span></div>
+                <div class="pcr-preview">「開始」を押すと<br>カメラの映像が出ます</div>
+                <div class="pcr-main-controls"><div class="pcr-ui-row"><span class="pcr-ui-button">開始</span><span class="pcr-ui-button muted">停止</span><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">2</span>設定</span><span class="pcr-ui-button">ヘルプ</span></div><div class="pcr-state">待機中</div></div>
+              </div>
+            </div>
+            <figcaption>図1 · メイン画面の要点。上にカメラ情報、中央に映像、下に操作ボタンと状態があります。まず「設定」へ進みます。</figcaption>
+          </figure>
+        </div>
+        <div class="pcr-next"><a href="#start">次へ：カメラと保存先を選ぶ →</a><a href="#help-camera">起動したが映像が出ないとき</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="start">
+        <p class="pcr-label">02 / 最初の設定</p><h2 id="start">カメラと保存先を選ぶ</h2>
+        <p class="pcr-copy">メイン画面の下にある「設定」を押します。設定画面は縦に長いので、下の項目を見るときは画面の中をスクロールしてください。</p>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3><span class="pcr-no">2</span>「見張るカメラ」を選ぶ</h3>
+            <ol><li>設定画面の上にある「見張るカメラ」を開きます。</li><li>使うカメラの名前を選びます。名前はPCやカメラによって異なります。</li><li>最初の動作確認では「監視する時間帯」を「いつでも」にします。</li></ol>
+            <p class="pcr-success"><b>ここまでできればOK</b>選択欄に、使うカメラの名前が表示されています。この時点ではまだ保存せず、次の「保存先」も確認します。</p>
+            <p class="pcr-note">「決めない（見つかったカメラを使う）」では、見つかった1台が使われます。複数ある場合は、名前で指定しておくと選び間違いを防げます。</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>設定</b><span>上の方 / 項目を抜粋</span></div><div class="pcr-screen-content">
+              <div><div class="pcr-field-label"><span class="pcr-no">1</span>見張るカメラ</div><div class="pcr-select pcr-ring"><span>使うカメラの名前</span><span aria-hidden="true">▾</span></div><p class="pcr-help">名前は接続したカメラによって変わります</p></div>
+              <div class="pcr-rule"></div>
+              <div><div class="pcr-field-label"><span class="pcr-no">2</span>監視する時間帯</div><div class="pcr-choice"><span>◉ いつでも</span><span>○ 決めた時間だけ</span></div></div>
+              <p class="pcr-help">このあと下へスクロールして「保存先」を確認 ↓</p>
+            </div></div>
+            <figcaption>図2 · 初回確認の選び方。丸印が付いている方が選択中です。時間帯は動作確認ができてから変更できます。</figcaption>
+          </figure>
+        </div>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3><span class="pcr-no">3</span>保存先を選び、「保存」を押す</h3>
+            <ol><li>設定画面を下へスクロールし、「保存」の中の「保存先」を見つけます。</li><li>「参照」を押すと、フォルダー選択画面が開きます。PC内の同期対象外の録画用フォルダーを選んで確定し、設定画面に戻ります。</li><li>選んだ場所が入力欄に出たら、画面下の「保存」を押します。</li></ol>
+            <p class="pcr-success"><b>ここまでできればOK</b>警告が出ずに設定画面が閉じ、メイン画面に戻ります。「参照」で場所を選んだだけでは保存されません。</p>
+            <p class="pcr-note">「開く」は入力欄のフォルダーをエクスプローラーで開くボタンです。場所を選び直すときは「参照」を使います。</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>設定</b><span>下の方 / 保存先の説明図</span></div><div class="pcr-screen-content">
+              <div class="pcr-field-label">保存 → 保存先</div>
+              <div class="pcr-input">選んだ録画用フォルダーの場所</div>
+              <div class="pcr-ui-row"><span class="pcr-ui-button">開く</span><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>参照</span></div>
+              <p class="pcr-help">参照 → フォルダーを選ぶ → 入力欄を確認</p>
+              <div class="pcr-rule"></div><p class="pcr-help">「古い録画を自動で消す」などの項目が続きます</p>
+              <div class="pcr-ui-row spread"><span class="pcr-ui-button">キャンセル</span><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">2</span>保存</span></div>
+            </div></div>
+            <figcaption>図3 · 「参照」は選択、「保存」は確定。操作の順番を示すため、途中の設定項目は省いています。</figcaption>
+          </figure>
+        </div>
+        <aside class="callout warning"><strong>保存先の確認が出たら、内容を読んでから進めてください。</strong> このアプリの録画用と確認できない場所や、検出されたクラウド同期フォルダーなどは使えません。最初は同期対象外の新しい空フォルダーを用意すると進めやすくなります。<a href="#help-storage">保存先で止まったときの手順</a></aside>
+        <div class="pcr-next"><a href="#monitor">次へ：監視を始める →</a><a href="#pccamera-guide">ページ上部へ ↑</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="monitor">
+        <p class="pcr-label">03 / 開始と停止</p><h2 id="monitor">映像を出し、動いた場面が録れるか試す</h2>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3><span class="pcr-no">4</span>「開始」を押す</h3>
+            <ol><li>メイン画面に戻り、下の「開始」を押します。</li><li>中央に映像が出たら、撮りたい範囲が入るようにカメラの向きを調整します。</li><li>カメラの前で手を動かし、検知の枠と「動きを検知」の表示を確認します。</li><li>いったん動きを止め、録画が閉じるまで待ちます。</li></ol>
+            <p class="pcr-success"><b>ここまでできればOK</b>開始後に「映しています。動くと枠が出ます。」と表示されます。録画中は状態欄が「録画中…」とファイル名の表示に変わります。</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>メイン画面の下側</b><span>開始 → 録画の確認</span></div><div class="pcr-screen-content">
+              <div class="pcr-ui-row"><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>開始</span><span class="pcr-ui-button">停止</span><span class="pcr-ui-button">設定</span><span class="pcr-ui-button">ヘルプ</span></div>
+              <div class="pcr-state"><span class="pcr-no">2</span> 映しています。動くと枠が出ます。</div>
+              <p class="pcr-help">カメラの前で動く ↓</p>
+              <div class="pcr-state"><span class="pcr-no">3</span> 録画中… ［保存中のファイル名］</div>
+              <p class="pcr-help">動きが止まる → 指定秒数がたつ → 録画を確定</p>
+            </div></div>
+            <figcaption>図4 · ボタンと状態表示の読み方。「開始」は監視の開始です。録画は動きを検知したときに始まります。</figcaption>
+          </figure>
+        </div>
+        <div class="pcr-flow" aria-label="動体検知と録画の流れ">
+          <div class="pcr-flow-card"><b>映像を見張る</b><p>「開始」を押してカメラを動かします。動きがない間は待っています。</p></div><span class="pcr-arrow" aria-hidden="true">→</span>
+          <div class="pcr-flow-card"><b>動きを見つけて録画</b><p>子どもが体を動かす、猫が歩くなどの変化を検知すると、その前後の映像を残します。</p></div><span class="pcr-arrow" aria-hidden="true">→</span>
+          <div class="pcr-flow-card"><b>静かになったらMP4を確定</b><p>指定した秒数だけ動きがないと録画を閉じ、次の動きを待ちます。</p></div>
+        </div>
+        <h3>終わるときは「停止」。設定の後も「開始」を忘れずに</h3>
+        <p class="pcr-copy">止めるときは「停止」を押し、「録画ファイルを確定しています…」と出たら待ちます。「停止しました。」にフレーム数・検知回数が続く表示になれば停止完了です。</p>
+        <aside class="callout warning"><strong>「設定」を開くと、監視はいったん止まります。</strong> 「保存」「キャンセル」のどちらで閉じても自動では再開しません。設定を終えたら、メイン画面の「開始」を押してください。</aside>
+        <div class="pcr-step" id="tray-guide">
+          <div class="pcr-instructions">
+            <h3>通知領域に収めて、間違えて閉じにくくする</h3>
+            <ol><li>「開始」で監視を始め、映像と状態を確認します。</li><li>ウィンドウ右上の最小化ボタン「－」を押します。閉じる「×」ではありません。</li><li>画面とタスクバーのボタンが隠れ、通知領域のアイコンだけになります。監視・録画は続きます。</li></ol>
+            <p class="pcr-success"><b>ここまでできればOK</b>タスクバーにアプリのウィンドウが出ていなくても、通知領域のアイコンで監視・録画の状態を確認できます。</p>
+            <p class="pcr-copy">画面を戻すときは、通知領域のアイコンをダブルクリックするか、右クリックして「開く」を選びます。見つからない場合は、通知領域の隠れているアイコンも確認してください。</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>通知領域で使う</b><span>操作の流れを示す図</span></div><div class="pcr-screen-content">
+              <div class="pcr-ui-row"><span class="pcr-no">1</span><span>監視中のウィンドウ</span><span class="pcr-ui-button primary pcr-ring">－ 最小化</span></div>
+              <p class="pcr-help">↓ タスクバーから隠れ、監視は継続</p>
+              <div class="pcr-state"><span class="pcr-no">2</span> 通知領域にアイコンが残る</div>
+              <p class="pcr-help">↓ ダブルクリック、または右クリック</p>
+              <div class="pcr-ui-row"><span class="pcr-no">3</span><span class="pcr-ui-button primary">開く</span><span>元の画面へ戻る</span></div>
+            </div></div>
+            <figcaption>図5 · 最小化してもアプリを終了しません。タスクバー上で、ほかのアプリと一緒にうっかり閉じる操作を避けやすくします。</figcaption>
+          </figure>
+        </div>
+        <div class="pcr-status-cards"><div><b><i class="pcr-status-dot" aria-hidden="true"></i>灰色：停止</b><span>監視していません。</span></div><div><b><i class="pcr-status-dot green" aria-hidden="true"></i>緑色：監視</b><span>カメラの動きを見ています。</span></div><div><b><i class="pcr-status-dot red" aria-hidden="true"></i>赤色：録画</b><span>映像を保存しています。</span></div></div>
+        <p class="pcr-note">終了するときは、通知領域のアイコンを右クリックして「終了」を選びます。ウィンドウの「×」は常に最小化するボタンではありません。録画中に「×」を押した場合は確認が出て、「いいえ」を選ぶと最小化して監視を続けます。録画していないときの「×」は確認なしで終了するため、続けたいときは「－」を使ってください。</p>
+        <p class="pcr-note">通知領域への常駐は、操作ミスを減らすためのものです。意図的な終了や、タスクマネージャーによる強制終了を防止する機能ではありません。</p>
+        <div class="pcr-next"><a href="#settings">次へ：検知と時間帯を調整する →</a><a href="#recordings">先に試し録りを確認する →</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="settings">
+        <p class="pcr-label">04 / 設定の使い分け</p><h2 id="settings">残す長さと、録画する時間を調整する</h2>
+        <p class="pcr-copy">メイン画面の「設定」を開きます。以下の数値は説明用の設定例です。変更後は「保存」→「開始」の順に押し、短く試し録りして結果を確認してください。</p>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3>動きの前後を、どれだけ残すか</h3>
+            <ol><li>「検知」で感度を「低い」「ふつう」「高い」から選びます。まず「ふつう」で試せます。</li><li>「検知の○秒前から残す」に、動きを見つける前の長さを入力します。</li><li>「動きが止まって○秒で録画を閉じる」に、静かになってから待つ長さを入力します。</li></ol>
+            <p class="pcr-success"><b>確認すること</b>試し録りを再生し、見たい動作の始まりと終わりが入っているか確かめます。小さな動きを拾いすぎるなら感度を下げ、見逃すなら上げて試します。</p>
+            <p class="pcr-note">検知前は0〜30秒、動きが止まってからは1〜300秒の整数で設定できます。検知前に残せる実際の長さは、開始直後やカメラの映像条件・メモリの上限によって短くなる場合があります。</p>
+          </div>
+          <figure class="pcr-diagram"><div class="pcr-screen"><div class="pcr-titlebar"><b>設定 → 検知</b><span>数値は設定例</span></div><div class="pcr-screen-content">
+            <div class="pcr-choice"><span>○ 低い</span><span>◉ ふつう</span><span>○ 高い</span></div>
+            <div class="pcr-ui-row"><span>検知の</span><span class="pcr-input">2</span><span>秒前から残す</span></div>
+            <div class="pcr-ui-row"><span>動きが止まって</span><span class="pcr-input">5</span><span>秒で録画を閉じる</span></div>
+          </div></div><figcaption>図6 · 前を2秒、後を5秒にした例。数字だけを入力します。</figcaption></figure>
+        </div>
+        <figure class="pcr-diagram">
+          <div class="pcr-timeline"><div><b>動く前の最大2秒</b><span>さかのぼって残す</span></div><div><b>動いている間</b><span>検知して録画を続ける</span></div><div><b>止まってから5秒</b><span>待ってから閉じる</span></div></div>
+          <div class="pcr-timeline-band">この前後を含めて、ひとつの録画に残すイメージ</div>
+          <figcaption>図7 · 設定例の時間の流れ。図は長さの比率を正確に表したものではありません。</figcaption>
+        </figure>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3>夜間だけ録画する例</h3>
+            <ol><li>「監視する時間帯」で「決めた時間だけ」を選びます。</li><li>録画を始める曜日にチェックを入れます。</li><li>開始を「18:00」、終了を「08:00」のように入力します。</li></ol>
+            <p class="pcr-success"><b>月曜日だけを選んだ例</b>月曜18:00から火曜08:00までが録画する時間帯です。曜日は、開始する日の曜日を選びます。</p>
+            <p class="pcr-note">時間帯の外でも映像表示と検知は続き、録画だけを止めます。PCやアプリを指定時刻に起動する予約ではありません。「開始」を押してアプリを動かしておく必要があります。</p>
+          </div>
+          <figure class="pcr-diagram"><div class="pcr-screen"><div class="pcr-titlebar"><b>設定 → 監視する時間帯</b><span>月曜の夜の設定例</span></div><div class="pcr-screen-content">
+            <div class="pcr-choice"><span>○ いつでも</span><span>◉ 決めた時間だけ</span></div>
+            <div class="pcr-choice"><span>☑ 月</span><span>□ 火</span><span>□ 水</span><span>□ 木</span><span>□ 金</span><span>□ 土</span><span>□ 日</span></div>
+            <div class="pcr-ui-row"><span class="pcr-input">18:00</span><span>〜</span><span class="pcr-input">08:00</span></div>
+            <p class="pcr-help">月曜の夕方 → 日付をまたぐ → 火曜の朝</p>
+          </div></div><figcaption>図8 · 曜日と時刻を組み合わせます。毎晩にしたい場合は、すべての曜日を選びます。</figcaption></figure>
+        </div>
+        <h3>保存容量と、長時間使うときの設定</h3>
+        <div class="pcr-small-grid">
+          <div><strong>古い録画を自動で消す</strong><p>保存日数・録画の合計容量・ドライブの空き容量を設定します。長く残したい録画は、整理の対象になる前に別のフォルダーへコピーしてください。</p></div>
+          <div><strong>画面が消えている間も監視を続ける</strong><p>スクリーンセーバー中に映像が途切れた場合も、再接続を試みる設定です。下の<a href="#background-guide">画面ロック・電源状態の説明</a>も確認してください。</p></div>
+          <div><strong>ノートPCのカバーを閉じる場合</strong><p>設定内の「『カバーを閉じたときの動作』の設定を開く」からWindows側の設定を確認できます。初めて試すときは、カバーを開けたまま動作確認してください。</p></div>
+          <div><strong>グラフィックス機能を使って録画する</strong><p>上級者向けの項目は、通常はオフのまま使います。オンにすると一部のPCで、録画を繰り返すうちにシステム資源が増え続ける問題があります。</p></div>
+        </div>
+        <div class="pcr-step" id="background-guide">
+          <div class="pcr-instructions">
+            <h3>スクリーンセーバー・画面ロック中も見守る</h3>
+            <ol><li>「設定」の「スクリーンセーバー・画面消灯中」を見つけます。</li><li>「画面が消えている間も監視を続ける」にチェックを入れます。</li><li>「保存」→「開始」の順に押して、監視を再開します。</li></ol>
+            <p class="pcr-copy">この設定をオンにすると、スクリーンセーバー中に映像が途切れた場合も再接続を試みます。オフでも直ちに監視を止める設定ではなく、スクリーンセーバー中の再接続を見送ります。</p>
+            <p class="pcr-copy">画面ロックはスクリーンセーバーとは別です。ロックしただけでは監視を止めず、この設定がオフでもロック中の映像途切れには再接続を試みます。</p>
+            <p class="pcr-success"><b>使い始める前の確認</b>使うPCとカメラで短時間試し、画面を戻した後に動きのあった時間帯のMP4が残っているか確認してください。ロック中の継続には実機記録がありますが、映像のなめらかさが下がった例もあり、全機種での連続録画を保証するものではありません。</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>設定 → スクリーンセーバー・画面消灯中</b><span>項目の抜粋</span></div><div class="pcr-screen-content">
+              <div class="pcr-state pcr-ring">☑ 画面が消えている間も監視を続ける</div>
+              <p class="pcr-help">スクリーンセーバー中の映像途切れ → 再接続を試みる</p>
+              <div class="pcr-ui-row"><span class="pcr-ui-button primary">保存</span><span>→ メイン画面で</span><span class="pcr-ui-button primary">開始</span></div>
+            </div></div>
+            <div class="pcr-environment"><div><b>画面を隠す・ロックする</b><p>PCは起動したまま。監視の継続と、映像が途切れた場合の復旧を試みます。</p></div><div><b>スリープ・休止・電源を切る</b><p>その間は録画できません。画面のロックとは違います。</p></div></div>
+            <figcaption>図9 · 画面の状態とPCの電源状態を区別します。スクリーンセーバー中の継続は実装済みですが、実機検証は未完です。</figcaption>
+          </figure>
+        </div>
+        <aside class="callout warning"><strong>電源が切れたり、PCがスリープしたりしている間は録画できません。</strong> 長時間使うときはAC電源につなぎ、短い時間で試してから使ってください。アプリによる自動スリープの抑止は、すべての電源状態での継続を保証するものではありません。</aside>
+        <p class="pcr-note">「サインインしたら自動で監視を始める」が表示される環境では、自動開始も選べます。この項目だけは操作した時点ですぐ反映され、「キャンセル」では元に戻りません。最初は手動の「開始」で動作を確認してください。</p>
+        <div class="pcr-next"><a href="#recordings">次へ：録画を開いて確認する →</a><a href="#monitor">開始・停止の手順へ戻る</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="recordings">
+        <p class="pcr-label">05 / 録画の確認</p><h2 id="recordings">保存したMP4を見る・残す</h2>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3>保存先を開き、動画を再生する</h3>
+            <ol><li>「停止」を押し、録画の確定が終わるのを待ちます。</li><li>「設定」を開き、下へスクロールして「保存先」の「開く」を押します。</li><li>エクスプローラーで保存フォルダーが開いたら、見たいMP4をダブルクリックします。対応する動画プレーヤーで再生してください。</li></ol>
+            <p class="pcr-success"><b>ここまでできればOK</b>試しに動かした場面が再生されます。録画は音声なしなので、音が出ないのは正常です。</p>
+            <p class="pcr-note">アプリ内に録画一覧・再生画面はありません。拡張子が見えない設定では、エクスプローラーのファイルの種類でMP4動画を確認してください。隣にあるJSONや管理用のフォルダーは、そのまま残します。</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>設定 → 保存先</b><span>録画を開く手順</span></div><div class="pcr-screen-content"><div class="pcr-input">設定済みの録画用フォルダー</div><div class="pcr-ui-row"><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>開く</span><span class="pcr-ui-button">参照</span></div></div></div>
+            <div class="pcr-arrow" aria-hidden="true">↓</div>
+            <div class="pcr-folder"><div class="pcr-folder-title"><span class="pcr-no">2</span>エクスプローラー</div><p class="pcr-file">pccamera_20261002-183000-123_… .mp4<br><small>ファイル名を省略した例。再生するのはMP4です。</small></p></div>
+            <figcaption>図10 · 「開く」から保存フォルダーへ。ファイル名の日時は2026年10月2日18時30分の例です。長い識別子は省略しています。</figcaption>
+          </figure>
+        </div>
+        <h3>必要な場面は、別のフォルダーにコピー</h3>
+        <p class="pcr-copy">残したいMP4を選んでコピーし、録画保存先とは別の保管用フォルダーへ貼り付けます。コピーした方も再生できるか確認してください。アプリをアンインストールしても、保存した録画は残ります。</p>
+        <aside class="callout"><strong>確認を終えたら、監視を再開します。</strong> 動画プレーヤーと設定画面を閉じ、メイン画面で「開始」を押してください。保存・キャンセルだけでは監視は再開しません。</aside>
+        <div class="pcr-next"><a href="#help">録れていない・開けないとき →</a><a href="#pccamera-guide">ページ上部へ ↑</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="help">
+        <p class="pcr-label">06 / 困ったとき</p><h2 id="help">うまくいかないところから確認する</h2>
+        <p class="pcr-copy">エラーが出た場合は、まず画面の案内を読んでください。以下は一般的な確認の順番です。原因を確認した後、開始できる状態なら「開始」を押し、映像と状態表示を確かめます。保存失敗の案内が出たときは、ファイルを残して原因を確認してください。</p>
+        <div class="pcr-faq">
+          <details id="help-camera"><summary>カメラが見つからない・映像が出ない</summary><div><ol class="pcr-plain-list"><li>USB接続と、カメラの物理シャッターを確認します。</li><li>Teams、Zoom、Windowsの「カメラ」など、同じカメラを使っているアプリを閉じます。</li><li>Windowsのカメラへのアクセス許可を確認します。セキュリティソフトのWebカメラ保護で止められている場合は、このアプリへの許可を確認します。</li><li>このアプリの「設定」→「見張るカメラ」で、使うカメラを選び直し、「保存」→「開始」を押します。</li></ol><p>映像が出れば接続できています。解決しない場合は、カメラの機種・ドライバーと画面のエラー文を確認してください。すべてのカメラとの組み合わせを確認済みではありません。</p></div></details>
+          <details><summary>映像は見えるのに、録画が残らない</summary><div><ol class="pcr-plain-list"><li>「監視する時間帯」が現在の曜日・時刻を含むか確認します。試すときは「いつでも」にします。</li><li>保存先とドライブの空き容量を確認します。</li><li>「保存」→「開始」の順に押し、カメラの前で手を動かします。</li><li>「録画中…」が出たら動きを止め、録画が確定してから保存先を開きます。</li></ol><p>「動きを検知」の表示だけでは、MP4が保存されたとは限りません。時間外は検知しても録画しないため、録画中の状態表示と保存したファイルを確認します。</p></div></details>
+          <details id="help-storage"><summary>「保存」を押すと、保存先の確認やエラーが出る</summary><div><ol class="pcr-plain-list"><li>表示された理由を確認します。「参照」で場所を選んだだけでは、保存はまだ完了していません。</li><li>初めて使う場合は、PC内の書き込める場所に録画専用の新しい空フォルダーを作ります。</li><li>OneDriveなどの同期対象に含まれない場所を選び、「保存」を押します。</li></ol><p>検出されたクラウド同期フォルダーや、このアプリの録画用として確認できない場所は拒否されます。既存ファイルを消して無理に通そうとせず、画面の案内に従って別の空フォルダーを選んでください。</p></div></details>
+          <details><summary>録画が多すぎる・見たい動きを拾わない</summary><div><p>「設定」→「検知」で感度を1段階ずつ変えます。拾いすぎるときは「低い」へ、見逃すときは「高い」へ変え、「保存」→「開始」で試します。照明の変化や画面内で動き続けるものも確認してください。</p><p>録画の前後が短い場合は「検知の○秒前から残す」「動きが止まって○秒で録画を閉じる」を調整し、MP4を再生して確認します。</p></div></details>
+          <details><summary>MP4が開けない・音が出ない</summary><div><p>録画中や「録画ファイルを確定しています…」の間は待ち、停止が完了したファイルを開きます。MP4に対応した動画プレーヤーで確認してください。音声は録音しないため、無音は正常です。</p><p>確定後のファイルでも開けない場合は、元のファイルを消したり上書きしたりせず、発生時刻と画面の状態を控えてください。</p></div></details>
+          <details><summary>「録画の保存に失敗しました」と表示された</summary><div><p>ファイルを保護するため、監視を再開できなくなる場合があります。「開始」を繰り返し押さず、録画ファイルをそのまま残してください。保存先ドライブの接続、空き容量、書き込み権限や保護の状態を確認し、画面の案内を控えます。</p><p>設定で保存先を変える場合も、元のファイルを消さずに、新しい録画専用フォルダーを選んでください。</p></div></details>
+          <details><summary>暗くなったら映像がカクカクする</summary><div><p>カメラの自動露出によって、暗い場所では映像のなめらかさが下がる場合があります。このときも検知・録画は続きます。撮りたい場所の明かりを増やして確認してください。赤外線による暗所撮影の機能はありません。</p></div></details>
+          <details><summary>画面が消えた・PCの復帰後に録れていない</summary><div><p>画面ロックやスクリーンセーバーだけだったのか、スリープ・休止などに入っていたのかを確認します。前者では監視を続ける設計ですが、後者の間は録画できません。まず画面を戻して必要ならサインインし、アプリの画面と状態を確認します。停止していたら「開始」を押し、映像と短い試し録りを確かめてください。カメラの切り替えやスリープ・休止からの復帰は、実機での確認がまだ残っています。</p><p>PCの電源断、再起動、スリープ、サインアウト中などは録画できません。使う前に、AC電源、カバーを閉じたときの動作、Windowsのスリープ設定を確認してください。</p></div></details>
+        </div>
+        <p class="pcr-note">アプリの「ヘルプ」でも利用上の制限を確認できます。問い合わせる場合は、PC・カメラの種類、発生時刻、操作順、エラー文を控えてください。実際の部屋や人が写った録画は、そのまま送らないでください。</p>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="requirements">
+        <h2 id="requirements">対応条件と、できないこと</h2>
+        <p class="pcr-copy">対応対象はWindows 11の64bit版（x64）です。Windows 10は22H2以降で、その端末・エディションに有効なESU（延長セキュリティ更新）が適用されている場合に限り、Enterprise LTSCは対象外です。内蔵またはUSBカメラと、録画用の空き容量が必要です。</p>
+        <aside class="callout warning"><strong>専用の防犯設備と同じ働きをするものではありません。</strong> PCが止まっている間は録画できず、故障・停電・持ち去りに備えた録画の保全もできません。24時間の高信頼な監視や法的な証跡を必要とする用途は対象外です。</aside>
+        <h3 id="status">まだ開発中です</h3>
+        <p class="pcr-copy">実機での最終確認、署名、Microsoft Storeへの申請が残っています。ダウンロード・販売はまだ始めていません。ここでは現時点の操作を案内しており、公開時には製品の状態に合わせて更新します。</p>
+        <div class="pcr-next"><a href="#prepare">はじめから確認する ↑</a><a href="/#projects">Projects に戻る →</a></div>
+      </section>
     </div>
-
-    <dl class="specimen-meta detail-meta">
-      <div><dt>Stack</dt><dd>C# / .NET 10 / WPF</dd></div>
-      <div><dt>Since</dt><dd>2026</dd></div>
-      <div><dt>Status</dt><dd>開発中 / Store提出準備中</dd></div>
-    </dl>
-
-    <div class="hero-actions">
-      <a class="btn btn-line" href="/#projects">← Projects に戻る</a>
-    </div>
+    <dl class="specimen-meta detail-meta"><div><dt>Stack</dt><dd>C# / .NET 10 / WPF</dd></div><div><dt>Since</dt><dd>2026</dd></div><div><dt>Status</dt><dd>開発中 / 配布準備中</dd></div></dl>
   </article>
 </main>
+
 
 <footer class="site-footer">
   <span>© <span id="year"></span> Build Log</span>
