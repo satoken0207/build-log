@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'en'
 TABLE = ROOT / 'tools' / 'en.json'
-SITE = 'https://mtkstudio.buildlog-site.workers.dev/'
+SITE = 'https://mtkstudio.net/'
 JA = re.compile(r'[ぁ-んァ-ヶ一-龥々〇○◯「」『』（）。、]')
 ATTR = re.compile(r'\b(alt|aria-label|content|title|placeholder|data-[\w-]+)="([^"]*)"')
 SKIP = {'script', 'style'}  # svg は図の中の <text> も訳すので飛ばさない

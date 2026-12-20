@@ -3,7 +3,8 @@
 MTKSTUDIOのアプリ紹介と開発記録のサイト（静的HTML/CSS/JS、ビルド不要）。
 Build Logは開発記録の名称として継続します。
 
-現在の公開URL: https://mtkstudio.buildlog-site.workers.dev/
+現在の公開URL: https://mtkstudio.net/ （Worker mtkstudio。旧 workers.dev のURLでも同じ内容）
+問い合わせ先: info@mtkstudio.net
 
 NinjaCameraの既存URL `/project-pccamera` と操作ガイドのアンカーは維持します。
 販売開始日・価格・試用期間・販売地域・Store掲載URLは未確定です。
@@ -76,6 +77,7 @@ Projects セクションの内容（プロジェクト名・説明・リンク�
 - The initial migration used commit 5a067fa15fcec525eba2e5516f6aa78226541f92. On 2026-11-14, the user approved publishing the local MTKSTUDIO redesign and the imported NinjaCamera guide (verification build 34).
 - Verified published version: 752d0e49-97ec-4838-a2c1-b52fc897fea4. Its 43 served files matched the selected local release files. The local changes have not been committed or pushed to Git.
 - The old Worker Git builds are disabled to prevent overwriting redirects. The new Worker is a manual static-assets deployment; Git integration is not yet configured.
+- 2026-12-20 JST: contact changed to info@mtkstudio.net and canonical/hreflang URLs to https://mtkstudio.net/. Deployed to Worker mtkstudio as version 62252308-4894-45d2-b962-cbf4d548b7a3 (59 selected files plus 3 previously public images).
 - Keep future site deployments on Worker mtkstudio. Never upload a site build to build-log; it is retained for redirects.
 
 ## 英語ページ（en/）
