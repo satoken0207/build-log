@@ -40,6 +40,8 @@
 #pccamera-guide .pcr-checklist span{font-size:.9rem;color:var(--dim)}
 #pccamera-guide .pcr-step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:start;padding:24px 0;border-top:1px dashed #d7dae1}
 #pccamera-guide .pcr-step:first-of-type{border-top:0;padding-top:0}
+#pccamera-guide .pcr-step-solo{grid-template-columns:minmax(0,1fr)}
+#pccamera-guide .pcr-step-solo .pcr-instructions{max-width:76ch}
 #pccamera-guide .pcr-instructions{display:flex;flex-direction:column;gap:14px}
 #pccamera-guide .pcr-instructions h3{display:flex;align-items:start;gap:10px}
 #pccamera-guide .pcr-instructions ol,#pccamera-guide .pcr-plain-list{list-style:decimal;padding-left:1.4em;margin:0;color:var(--dim)}
@@ -353,7 +355,7 @@
       <a href="#help"><span class="pcr-no">6</span>困ったときに確認する</a>
     </nav>
 
-    <p class="pcr-note">図2〜10は操作を説明するための図で、実際の画面とは見た目が異なります。</p>
+    <p class="pcr-note">図1〜9は操作を説明するための図で、実際の画面とは見た目が異なります。</p>
 
     <div class="pcr-body manual-copy">
       <section class="pcr-section" aria-labelledby="prepare">
@@ -364,16 +366,12 @@
           <li><strong>録画を置く空き容量</strong><span>まずは、PC内に録画専用の新しい空フォルダーを用意すると分かりやすくなります。</span></li>
           <li><strong>電源と明かり</strong><span>長時間使うならAC電源につなぎます。撮りたい範囲に明かりがあることも確認します。</span></li>
         </ul>
-        <div class="pcr-step">
+        <div class="pcr-step pcr-step-solo">
           <div class="pcr-instructions">
             <h3><span class="pcr-no">1</span>アプリを開き、最初の注意を読む</h3>
             <p class="pcr-copy">Ninja Cameraを開きます。初回は「はじめにお読みください — このアプリにできないこと」が表示されます。内容を読み、下の「閉じる」を押します。</p>
             <p class="pcr-success"><b>ここまでできればOK</b>メイン画面に「開始」「停止」「設定」「ヘルプ」「録画フォルダーを開く」と「左右反転」が見えます。映像がまだ出ていなくても正常です。</p>
           </div>
-          <figure class="pcr-diagram">
-            <a href="docs/ninja-main.png"><img src="docs/ninja-main.png" width="986" height="555" style="width:100%;height:auto" alt="メイン画面の下側。待機中で、下に開始、停止、設定、ヘルプ、録画フォルダーを開く、左右反転が並ぶ。"></a>
-            <figcaption>図1 · メイン画面の下側を抜き出しています。中央が黒いのは、まだカメラを開始していないためです。まず下の「設定」を押します。</figcaption>
-          </figure>
         </div>
         <div class="pcr-next"><a href="#start">次へ：カメラと保存先を選ぶ →</a><a href="#help-camera">起動したが映像が出ないとき</a></div>
       </section>
@@ -395,7 +393,7 @@
               <div><div class="pcr-field-label"><span class="pcr-no">2</span>監視する時間帯</div><div class="pcr-choice"><span>◉ いつでも</span><span>○ 決めた時間だけ</span></div></div>
               <p class="pcr-help">このあと下へスクロールして「保存先」を確認 ↓</p>
             </div></div>
-            <figcaption>図2 · 初回確認の選び方。丸印が付いている方が選択中です。時間帯は動作確認ができてから変更できます。</figcaption>
+            <figcaption>図1 · 初回確認の選び方。丸印が付いている方が選択中です。時間帯は動作確認ができてから変更できます。</figcaption>
           </figure>
         </div>
         <div class="pcr-step">
@@ -414,7 +412,7 @@
               <div class="pcr-rule"></div><p class="pcr-help">「古い録画を自動で消す」などの項目が続きます</p>
               <div class="pcr-ui-row spread"><span class="pcr-ui-button">キャンセル</span><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">2</span>保存</span></div>
             </div></div>
-            <figcaption>図3 · 「参照」は選択、「保存」は確定。操作の順番を示すため、途中の設定項目は省いています。</figcaption>
+            <figcaption>図2 · 「参照」は選択、「保存」は確定。操作の順番を示すため、途中の設定項目は省いています。</figcaption>
           </figure>
         </div>
         <aside class="callout warning"><strong>保存先の確認が出たら、内容を読んでから進めてください。</strong> 最初はPC内の同期対象外に、新しい空の録画専用フォルダーを用意してください。OneDriveを使う場合の条件と注意は、下の保存先の説明を確認してください。このアプリの録画用と確認できない場所を、既存ファイルの削除で無理に通さないでください。<a href="#help-storage">保存先で止まったときの手順</a></aside>
@@ -441,7 +439,7 @@
               <div class="pcr-state"><span class="pcr-no">3</span> 録画中… ［保存中のファイル名］</div>
               <p class="pcr-help">動きが止まる → 指定秒数がたつ → 録画を確定</p>
             </div></div>
-            <figcaption>図4 · ボタンと状態表示の読み方。「開始」は監視の開始です。録画は動きを検知したときに始まります。</figcaption>
+            <figcaption>図3 · ボタンと状態表示の読み方。「開始」は監視の開始です。録画は動きを検知したときに始まります。</figcaption>
           </figure>
         </div>
         <div class="pcr-flow" aria-label="動体検知と録画の流れ">
@@ -470,7 +468,7 @@
               <p class="pcr-help">↓ ダブルクリック、または右クリック</p>
               <div class="pcr-ui-row"><span class="pcr-no">3</span><span class="pcr-ui-button primary">開く</span><span>元の画面へ戻る</span></div>
             </div></div>
-            <figcaption>図5 · 最小化してもアプリを終了しません。タスクバー上で、ほかのアプリと一緒にうっかり閉じる操作を避けやすくします。</figcaption>
+            <figcaption>図4 · 最小化してもアプリを終了しません。タスクバー上で、ほかのアプリと一緒にうっかり閉じる操作を避けやすくします。</figcaption>
           </figure>
         </div>
         <div class="pcr-status-cards"><div><b><i class="pcr-status-dot" aria-hidden="true"></i>灰色：停止</b><span>監視していません。</span></div><div><b><i class="pcr-status-dot green" aria-hidden="true"></i>緑色：監視</b><span>カメラの動きを見ています。</span></div><div><b><i class="pcr-status-dot red" aria-hidden="true"></i>赤色：録画</b><span>映像を保存しています。</span></div></div>
@@ -500,12 +498,12 @@
             <div class="pcr-choice"><span>○ 低い</span><span>◉ ふつう</span><span>○ 高い</span></div>
             <div class="pcr-ui-row"><span>検知の</span><span class="pcr-input">2</span><span>秒前から残す</span></div>
             <div class="pcr-ui-row"><span>動きが止まって</span><span class="pcr-input">5</span><span>秒で録画を閉じる</span></div>
-          </div></div><figcaption>図6 · 前を2秒、後を5秒にした例。半角の数字だけを入力します。</figcaption></figure>
+          </div></div><figcaption>図5 · 前を2秒、後を5秒にした例。半角の数字だけを入力します。</figcaption></figure>
         </div>
         <figure class="pcr-diagram">
           <div class="pcr-timeline"><div><b>動く前の最大2秒</b><span>さかのぼって残す</span></div><div><b>動いている間</b><span>検知して録画を続ける</span></div><div><b>止まってから5秒</b><span>待ってから閉じる</span></div></div>
           <div class="pcr-timeline-band">この前後を含めて、ひとつの録画に残すイメージ</div>
-          <figcaption>図7 · 設定例の時間の流れ。図は長さの比率を正確に表したものではありません。</figcaption>
+          <figcaption>図6 · 設定例の時間の流れ。図は長さの比率を正確に表したものではありません。</figcaption>
         </figure>
         <div class="pcr-step">
           <div class="pcr-instructions">
@@ -519,7 +517,7 @@
             <div class="pcr-choice"><span>☑ 月</span><span>□ 火</span><span>□ 水</span><span>□ 木</span><span>□ 金</span><span>□ 土</span><span>□ 日</span></div>
             <div class="pcr-ui-row"><span class="pcr-input">18:00</span><span>〜</span><span class="pcr-input">08:00</span></div>
             <p class="pcr-help">月曜の夕方 → 日付をまたぐ → 火曜の朝</p>
-          </div></div><figcaption>図8 · 曜日と時刻を組み合わせます。毎晩にしたい場合は、すべての曜日を選びます。</figcaption></figure>
+          </div></div><figcaption>図7 · 曜日と時刻を組み合わせます。毎晩にしたい場合は、すべての曜日を選びます。</figcaption></figure>
         </div>
         <h3>保存容量と、長時間使うときの設定</h3>
         <div class="pcr-small-grid">
@@ -546,7 +544,7 @@
               <div class="pcr-ui-row"><span class="pcr-ui-button primary">保存</span><span>→ メイン画面で</span><span class="pcr-ui-button primary">開始</span></div>
             </div></div>
             <div class="pcr-environment"><div><b>画面を隠す・ロックする</b><p>PCは起動したままなので、監視を続けます。</p></div><div><b>スリープ・休止・電源を切る</b><p>その間は録画できません。画面のロックとは違います。</p></div></div>
-            <figcaption>図9 · 画面を隠すことと、PCを眠らせることは違います。</figcaption>
+            <figcaption>図8 · 画面を隠すことと、PCを眠らせることは違います。</figcaption>
           </figure>
         </div>
         <aside class="callout warning"><strong>PCがスリープしている間や、電源が切れている間は録画できません。</strong> 長時間使うときはAC電源につなぎます。アプリは自動スリープを抑えますが、手動でスリープした場合や、カバーを閉じてPCが眠った場合は録画が止まります。</aside>
@@ -567,7 +565,7 @@
             <div class="pcr-screen"><div class="pcr-titlebar"><b>メイン画面</b><span>録画を開く手順</span></div><div class="pcr-screen-content"><div class="pcr-ui-row"><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>録画フォルダーを開く</span></div></div></div>
             <div class="pcr-arrow" aria-hidden="true">↓</div>
             <div class="pcr-folder"><div class="pcr-folder-title"><span class="pcr-no">2</span>エクスプローラー</div><p class="pcr-file">保存先 → 20261108<br>NINJA_20261108_183000_0001.mp4<br><small>日付 → 時刻（時分秒）→ 4桁の番号。再生するのはMP4です。</small></p></div>
-            <figcaption>図10 · メイン画面から保存先を開き、日付フォルダーへ進みます。例は2026年11月8日18時30分に開始した録画です。同じ秒の録画は番号を進めて区別します。</figcaption>
+            <figcaption>図9 · メイン画面から保存先を開き、日付フォルダーへ進みます。例は2026年11月8日18時30分に開始した録画です。同じ秒の録画は番号を進めて区別します。</figcaption>
           </figure>
         </div>
         <p class="pcr-copy">日付フォルダーはアプリが自動で作ります。日付をまたぐ録画は、開始した日のフォルダーに残ります。</p>

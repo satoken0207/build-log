@@ -40,6 +40,8 @@
 #pccamera-guide .pcr-checklist span{font-size:.9rem;color:var(--dim)}
 #pccamera-guide .pcr-step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:start;padding:24px 0;border-top:1px dashed #d7dae1}
 #pccamera-guide .pcr-step:first-of-type{border-top:0;padding-top:0}
+#pccamera-guide .pcr-step-solo{grid-template-columns:minmax(0,1fr)}
+#pccamera-guide .pcr-step-solo .pcr-instructions{max-width:76ch}
 #pccamera-guide .pcr-instructions{display:flex;flex-direction:column;gap:14px}
 #pccamera-guide .pcr-instructions h3{display:flex;align-items:start;gap:10px}
 #pccamera-guide .pcr-instructions ol,#pccamera-guide .pcr-plain-list{list-style:decimal;padding-left:1.4em;margin:0;color:var(--dim)}
@@ -353,7 +355,7 @@
       <a href="#help"><span class="pcr-no">6</span>Troubleshooting</a>
     </nav>
 
-    <p class="pcr-note">The app’s screens are in Japanese, so this guide gives each name in English followed by the Japanese as it appears on screen. Figures 2–10 are illustrations of the steps and look different from the actual screens.</p>
+    <p class="pcr-note">The app’s screens are in Japanese, so this guide gives each name in English followed by the Japanese as it appears on screen. Figures 1–9 are illustrations of the steps and look different from the actual screens.</p>
 
     <div class="pcr-body manual-copy">
       <section class="pcr-section" aria-labelledby="prepare">
@@ -364,16 +366,12 @@
           <li><strong>Free space for recordings</strong><span>To keep things simple, start with a new, empty folder on your PC used only for recordings.</span></li>
           <li><strong>Power and light</strong><span>For long sessions, plug in the AC adapter. Also make sure the area you want to capture is lit.</span></li>
         </ul>
-        <div class="pcr-step">
+        <div class="pcr-step pcr-step-solo">
           <div class="pcr-instructions">
             <h3><span class="pcr-no">1</span>Open the app and read the first notice</h3>
             <p class="pcr-copy">Open Ninja Camera. The first time, a notice titled “Please read first — what this app cannot do” (はじめにお読みください — このアプリにできないこと) appears. Read it and press Close (閉じる) at the bottom.</p>
             <p class="pcr-success"><b>You are ready when…</b>The main window shows Start (開始), Stop (停止), Settings (設定), Help (ヘルプ), Open recordings folder (録画フォルダーを開く) and Mirror image (左右反転). It is normal for no video to appear yet.</p>
           </div>
-          <figure class="pcr-diagram">
-            <a href="../docs/ninja-main.png"><img src="../docs/ninja-main.png" width="986" height="555" style="width:100%;height:auto" alt="Lower part of the main window. It is on standby, with the Japanese buttons Start, Stop, Settings, Help, Open recordings folder and Mirror image along the bottom."></a>
-            <figcaption>Figure 1 · The lower part of the main window. The center is black because the camera has not been started. First press Settings (設定) at the bottom.</figcaption>
-          </figure>
         </div>
         <div class="pcr-next"><a href="#start">Next: Choose camera and save location →</a><a href="#help-camera">If it starts but shows no video</a></div>
       </section>
@@ -395,7 +393,7 @@
               <div><div class="pcr-field-label"><span class="pcr-no">2</span>Monitoring hours (監視する時間帯)</div><div class="pcr-choice"><span>◉ Anytime (いつでも)</span><span>○ Set hours only (決めた時間だけ)</span></div></div>
               <p class="pcr-help">Next, scroll down and check Save location (保存先) ↓</p>
             </div></div>
-            <figcaption>Figure 2 · Choices for the first test. The filled circle marks the selected option. You can change the hours after confirming it works.</figcaption>
+            <figcaption>Figure 1 · Choices for the first test. The filled circle marks the selected option. You can change the hours after confirming it works.</figcaption>
           </figure>
         </div>
         <div class="pcr-step">
@@ -414,7 +412,7 @@
               <div class="pcr-rule"></div><p class="pcr-help">More items follow, such as Delete old recordings automatically (古い録画を自動で消す)</p>
               <div class="pcr-ui-row spread"><span class="pcr-ui-button">Cancel (キャンセル)</span><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">2</span>Save (保存)</span></div>
             </div></div>
-            <figcaption>Figure 3 · Browse (参照) selects; Save (保存) confirms. Other settings are left out to show the order of steps.</figcaption>
+            <figcaption>Figure 2 · Browse (参照) selects; Save (保存) confirms. Other settings are left out to show the order of steps.</figcaption>
           </figure>
         </div>
         <aside class="callout warning"><strong>If a confirmation about the save location appears, read it before going on.</strong> At first, prepare a new, empty folder just for recordings on your PC, outside any synced area. For the conditions and cautions for OneDrive, see the notes about the save location below. If the app cannot confirm that a location is meant for its recordings, do not force it by deleting existing files. <a href="#help-storage">What to do if the save location is refused</a></aside>
@@ -441,7 +439,7 @@
               <div class="pcr-state"><span class="pcr-no">3</span> Recording… (録画中…) [name of the file being saved]</div>
               <p class="pcr-help">Motion stops → set seconds pass → recording is finished</p>
             </div></div>
-            <figcaption>Figure 4 · Reading the buttons and status. Start (開始) begins monitoring. Recording begins when motion is detected.</figcaption>
+            <figcaption>Figure 3 · Reading the buttons and status. Start (開始) begins monitoring. Recording begins when motion is detected.</figcaption>
           </figure>
         </div>
         <div class="pcr-flow" aria-label="How motion detection and recording work">
@@ -470,7 +468,7 @@
               <p class="pcr-help">↓ Double-click, or right-click</p>
               <div class="pcr-ui-row"><span class="pcr-no">3</span><span class="pcr-ui-button primary">Open (開く)</span><span>Back to the window</span></div>
             </div></div>
-            <figcaption>Figure 5 · Minimizing does not exit the app. It helps you avoid closing it by mistake along with other apps on the taskbar.</figcaption>
+            <figcaption>Figure 4 · Minimizing does not exit the app. It helps you avoid closing it by mistake along with other apps on the taskbar.</figcaption>
           </figure>
         </div>
         <div class="pcr-status-cards"><div><b><i class="pcr-status-dot" aria-hidden="true"></i>Gray: stopped</b><span>Not monitoring.</span></div><div><b><i class="pcr-status-dot green" aria-hidden="true"></i>Green: monitoring</b><span>Monitoring the camera feed for motion.</span></div><div><b><i class="pcr-status-dot red" aria-hidden="true"></i>Red: recording</b><span>Saving video.</span></div></div>
@@ -500,12 +498,12 @@
             <div class="pcr-choice"><span>○ Low (低い)</span><span>◉ Normal (ふつう)</span><span>○ High (高い)</span></div>
             <div class="pcr-ui-row"><span>Keep from</span><span class="pcr-input">2</span><span>seconds before detection</span></div>
             <div class="pcr-ui-row"><span>Close after</span><span class="pcr-input">5</span><span>seconds without motion</span></div>
-          </div></div><figcaption>Figure 6 · Example with 2 seconds before and 5 seconds after. Enter digits (0–9) only.</figcaption></figure>
+          </div></div><figcaption>Figure 5 · Example with 2 seconds before and 5 seconds after. Enter digits (0–9) only.</figcaption></figure>
         </div>
         <figure class="pcr-diagram">
           <div class="pcr-timeline"><div><b>Up to 2 s before motion</b><span>Includes footage from before motion</span></div><div><b>While moving</b><span>Detected and recorded</span></div><div><b>5 s after it stops</b><span>Waits, then closes</span></div></div>
           <div class="pcr-timeline-band">All of this is kept as one recording</div>
-          <figcaption>Figure 7 · Timeline for the example settings. The lengths are not drawn to scale.</figcaption>
+          <figcaption>Figure 6 · Timeline for the example settings. The lengths are not drawn to scale.</figcaption>
         </figure>
         <div class="pcr-step">
           <div class="pcr-instructions">
@@ -519,7 +517,7 @@
             <div class="pcr-choice"><span>☑ Mon (月)</span><span>□ Tue (火)</span><span>□ Wed (水)</span><span>□ Thu (木)</span><span>□ Fri (金)</span><span>□ Sat (土)</span><span>□ Sun (日)</span></div>
             <div class="pcr-ui-row"><span class="pcr-input">18:00</span><span>〜</span><span class="pcr-input">08:00</span></div>
             <p class="pcr-help">Monday evening → past midnight → Tuesday morning</p>
-          </div></div><figcaption>Figure 8 · Combine days and times. For every night, select all the days.</figcaption></figure>
+          </div></div><figcaption>Figure 7 · Combine days and times. For every night, select all the days.</figcaption></figure>
         </div>
         <h3>Storage and settings for long sessions</h3>
         <div class="pcr-small-grid">
@@ -546,7 +544,7 @@
               <div class="pcr-ui-row"><span class="pcr-ui-button primary">Save (保存)</span><span>→ then in the main window</span><span class="pcr-ui-button primary">Start (開始)</span></div>
             </div></div>
             <div class="pcr-environment"><div><b>Hiding or locking the screen</b><p>The PC stays on, so monitoring continues.</p></div><div><b>Sleep, hibernation or power off</b><p>Nothing is recorded during this time. This is different from locking the screen.</p></div></div>
-            <figcaption>Figure 9 · Hiding the screen and putting the PC to sleep are different things.</figcaption>
+            <figcaption>Figure 8 · Hiding the screen and putting the PC to sleep are different things.</figcaption>
           </figure>
         </div>
         <aside class="callout warning"><strong>Nothing can be recorded while the PC is asleep or powered off.</strong> For long sessions, plug in the AC adapter. The app holds off automatic sleep, but recording stops if you put the PC to sleep yourself, or if closing the lid puts it to sleep.</aside>
@@ -567,7 +565,7 @@
             <div class="pcr-screen"><div class="pcr-titlebar"><b>Main window</b><span>How to open recordings</span></div><div class="pcr-screen-content"><div class="pcr-ui-row"><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>Open recordings folder (録画フォルダーを開く)</span></div></div></div>
             <div class="pcr-arrow" aria-hidden="true">↓</div>
             <div class="pcr-folder"><div class="pcr-folder-title"><span class="pcr-no">2</span>File Explorer</div><p class="pcr-file">Save location → 20261108<br>NINJA_20261108_183000_0001.mp4<br><small>Date → time (hhmmss) → 4-digit number. Play the MP4 file.</small></p></div>
-            <figcaption>Figure 10 · Open the save location from the main window, then go into the date folder. The example is a recording started at 18:30 on November 8, 2026. Recordings in the same second are told apart by the number.</figcaption>
+            <figcaption>Figure 9 · Open the save location from the main window, then go into the date folder. The example is a recording started at 18:30 on November 8, 2026. Recordings in the same second are told apart by the number.</figcaption>
           </figure>
         </div>
         <p class="pcr-copy">The app creates date folders automatically. A recording that runs past midnight stays in the folder for the day it started.</p>
