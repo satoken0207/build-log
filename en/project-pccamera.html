@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninja Camera | Overview and user guide — MTKSTUDIO</title>
+<link rel="canonical" href="https://mtkstudio.buildlog-site.workers.dev/en/project-pccamera">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MTKSTUDIO">
+<meta property="og:title" content="Ninja Camera | Overview and user guide — MTKSTUDIO">
+<meta property="og:description" content="Records when something moves, even while the screen is locked, and clears old recordings automatically. A Windows app that captures your child’s growth and your pet’s daily life with the camera on the PC you already have.">
+<meta property="og:url" content="https://mtkstudio.buildlog-site.workers.dev/en/project-pccamera">
+<meta name="description" content="Overview and user guide for Ninja Camera, a Windows app that records when it detects motion, keeps monitoring while the screen is locked and clears old recordings automatically.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../styles.fa9f9e8b.css">
+<style>
+/* Ninja Cameraの説明図とガイド専用。共通スタイルは変更しない。 */
+#pccamera-guide{max-width:1040px}
+#pccamera-guide *{min-width:0}
+#pccamera-guide h2,#pccamera-guide h3{scroll-margin-top:28px}
+#pccamera-guide .pcr-hero{margin:0}
+#pccamera-guide .pcr-hero img{width:100%;height:auto;display:block}
+#pccamera-guide .pcr-hero figcaption{font-size:.83rem;line-height:1.7}
+#pccamera-guide .pcr-label{font-size:.8rem;font-weight:800;color:var(--blue-text);letter-spacing:.05em}
+#pccamera-guide .pcr-toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+#pccamera-guide .pcr-toc a{display:flex;gap:10px;align-items:center;padding:16px;background:var(--wash);border:1px solid var(--line);border-radius:14px;font-size:.9rem;font-weight:700;text-decoration:none;color:var(--ink)}
+#pccamera-guide .pcr-toc a:hover{border-color:var(--blue-text)}
+#pccamera-guide .pcr-no{display:inline-grid;place-items:center;flex:none;background:var(--ink);color:#fff;border-radius:50%;width:28px;height:28px;font-size:.85rem;font-weight:800;line-height:1;vertical-align:middle}
+#pccamera-guide .pcr-body{display:flex;flex-direction:column;gap:48px}
+#pccamera-guide .pcr-section{display:flex;flex-direction:column;gap:18px;padding-top:28px;border-top:1px solid var(--line)}
+#pccamera-guide .pcr-section h2{font-size:clamp(1.35rem,3vw,1.65rem);margin:0;line-height:1.5}
+#pccamera-guide .pcr-section h3{font-size:1.12rem;line-height:1.6;margin:0}
+#pccamera-guide p{margin:0}
+#pccamera-guide .pcr-copy{color:var(--dim);max-width:72ch}
+#pccamera-guide .pcr-intro{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#pccamera-guide .pcr-checklist{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;margin:0}
+#pccamera-guide .pcr-checklist li{padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--wash)}
+#pccamera-guide .pcr-checklist strong{display:block;margin-bottom:4px}
+#pccamera-guide .pcr-checklist span{font-size:.9rem;color:var(--dim)}
+#pccamera-guide .pcr-step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:30px;align-items:start;padding:24px 0;border-top:1px dashed #d7dae1}
+#pccamera-guide .pcr-step:first-of-type{border-top:0;padding-top:0}
+#pccamera-guide .pcr-instructions{display:flex;flex-direction:column;gap:14px}
+#pccamera-guide .pcr-instructions h3{display:flex;align-items:start;gap:10px}
+#pccamera-guide .pcr-instructions ol,#pccamera-guide .pcr-plain-list{list-style:decimal;padding-left:1.4em;margin:0;color:var(--dim)}
+#pccamera-guide .pcr-instructions li+li,#pccamera-guide .pcr-plain-list li+li{margin-top:8px}
+#pccamera-guide .pcr-success{padding:12px 14px;border-left:3px solid var(--green-text);background:#eef8f2;border-radius:0 10px 10px 0;color:#265a3d;font-size:.9rem}
+#pccamera-guide .pcr-success b{display:block;color:#205030;margin-bottom:3px}
+#pccamera-guide .pcr-note{font-size:.86rem;color:var(--dim)}
+#pccamera-guide figure.pcr-diagram{margin:0;display:flex;flex-direction:column;gap:10px}
+#pccamera-guide .pcr-diagram figcaption{font-size:.8rem;line-height:1.7;color:var(--faint)}
+#pccamera-guide .pcr-screen{background:#191c21;color:#edf0f5;border:1px solid #454b55;border-radius:14px;overflow:hidden;font-size:.87rem;line-height:1.65;box-shadow:0 10px 28px -20px #14171f66}
+#pccamera-guide .pcr-titlebar{padding:10px 15px;background:#292e36;border-bottom:1px solid #404650;font-size:.8rem;display:flex;justify-content:space-between;gap:8px}
+#pccamera-guide .pcr-titlebar span:last-child{color:#c4ccd8;font-size:.72rem}
+#pccamera-guide .pcr-screen-content{display:flex;flex-direction:column;gap:16px;padding:18px}
+#pccamera-guide .pcr-screen .pcr-no{background:#97c1ff;color:#15233b;width:24px;height:24px;font-size:.78rem}
+#pccamera-guide .pcr-screen .pcr-field-label{display:flex;align-items:center;gap:7px;font-weight:700;margin-bottom:8px}
+#pccamera-guide .pcr-select,#pccamera-guide .pcr-input{background:#303640;border:1px solid #6a7483;padding:9px 11px;border-radius:5px;overflow-wrap:anywhere}
+#pccamera-guide .pcr-select{display:flex;justify-content:space-between;gap:8px}
+#pccamera-guide .pcr-select + .pcr-help{margin-top:9px}
+#pccamera-guide .pcr-help{color:#c5ceda;font-size:.78rem}
+#pccamera-guide .pcr-ui-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#pccamera-guide .pcr-ui-row.spread{justify-content:space-between}
+#pccamera-guide .pcr-ui-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #7b8696;background:#343c49;color:#fff;border-radius:5px;padding:7px 14px;line-height:1.4;font-weight:700}
+#pccamera-guide .pcr-ui-button.primary{background:#1669c1;border-color:#96c8ff}
+#pccamera-guide .pcr-ui-button.muted{background:#252a31;color:#aeb6c3;border-color:#505966}
+#pccamera-guide .pcr-ring{outline:2px solid #97c1ff;outline-offset:3px}
+#pccamera-guide .pcr-rule{height:1px;background:#444c59}
+#pccamera-guide .pcr-preview{display:grid;place-items:center;min-height:145px;text-align:center;padding:20px;background:#0e1013;border:1px solid #3d444f;border-radius:6px;color:#d1d7e0}
+#pccamera-guide .pcr-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:.76rem;color:#c7cfdb}
+#pccamera-guide .pcr-stats span{padding:8px;background:#272d35;border-radius:5px}
+#pccamera-guide .pcr-stats b{color:#f0f3f7}
+#pccamera-guide .pcr-main-controls{display:grid;grid-template-columns:1fr 120px;gap:16px;align-items:center}
+#pccamera-guide .pcr-state{padding:10px 12px;background:#29303a;border-radius:5px;font-size:.84rem;color:#e9edf3}
+#pccamera-guide .pcr-arrow{font-size:1.15rem;font-weight:800;color:var(--blue-text);text-align:center}
+#pccamera-guide .pcr-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:12px;align-items:stretch}
+#pccamera-guide .pcr-flow-card{padding:20px;background:var(--wash);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;gap:8px}
+#pccamera-guide .pcr-flow-card b{font-size:1.03rem}
+#pccamera-guide .pcr-flow-card p{font-size:.9rem;color:var(--dim)}
+#pccamera-guide .pcr-flow .pcr-arrow{align-self:center}
+#pccamera-guide .pcr-status-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;background:#727b88}
+#pccamera-guide .pcr-status-dot.green{background:#177c47}
+#pccamera-guide .pcr-status-dot.red{background:#b82f43}
+#pccamera-guide .pcr-status-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#pccamera-guide .pcr-status-cards>div{padding:14px;border:1px solid var(--line);border-radius:12px;font-size:.88rem}
+#pccamera-guide .pcr-status-cards b{display:block}
+#pccamera-guide .pcr-status-cards span{color:var(--dim)}
+#pccamera-guide .pcr-timeline{display:grid;grid-template-columns:1fr 1.6fr 1fr;gap:6px}
+#pccamera-guide .pcr-timeline>div{padding:15px 12px;border-radius:10px;text-align:center;display:flex;flex-direction:column;gap:5px;font-size:.86rem}
+#pccamera-guide .pcr-timeline>div:nth-child(1){background:#e7effc;color:#174e96}
+#pccamera-guide .pcr-timeline>div:nth-child(2){background:#fbe6ee;color:#962549}
+#pccamera-guide .pcr-timeline>div:nth-child(3){background:#edf2f7;color:#364c66}
+#pccamera-guide .pcr-timeline-band{padding:10px;border-radius:8px;background:#eaf6ef;color:#245c3b;text-align:center;font-size:.9rem}
+#pccamera-guide .pcr-choice{display:flex;flex-wrap:wrap;gap:8px 16px}
+#pccamera-guide .pcr-path{font-family:var(--mono);font-size:.86rem;overflow-wrap:anywhere}
+#pccamera-guide .pcr-folder{padding:18px;background:#f7f8fa;border:1px solid #d5dce5;border-radius:12px;font-size:.88rem;color:var(--ink)}
+#pccamera-guide .pcr-folder-title{display:flex;align-items:center;gap:10px;font-weight:800;border-bottom:1px solid #d5dce5;padding-bottom:12px;margin-bottom:12px}
+#pccamera-guide .pcr-file{padding:12px;border:1px solid #a8c4e9;background:#edf4fe;border-radius:6px;overflow-wrap:anywhere}
+#pccamera-guide .pcr-faq{display:grid;gap:10px}
+#pccamera-guide .pcr-faq details{background:var(--wash);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#pccamera-guide .pcr-faq summary{font-weight:800;cursor:pointer}
+#pccamera-guide .pcr-faq details>div{padding-top:16px;display:flex;flex-direction:column;gap:12px;color:var(--dim)}
+#pccamera-guide .pcr-next{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.88rem;padding-top:12px}
+#pccamera-guide .pcr-next a{font-weight:700}
+#pccamera-guide .pcr-small-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#pccamera-guide .pcr-small-grid>div{background:var(--wash);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+#pccamera-guide .pcr-small-grid p{font-size:.9rem;color:var(--dim)}
+@media(max-width:760px){#pccamera-guide .pcr-step{grid-template-columns:1fr;gap:20px}#pccamera-guide .pcr-toc{grid-template-columns:1fr 1fr}#pccamera-guide .pcr-intro{grid-template-columns:1fr}#pccamera-guide .pcr-flow{grid-template-columns:1fr}#pccamera-guide .pcr-flow .pcr-arrow{transform:rotate(90deg);line-height:1}#pccamera-guide .pcr-body{gap:32px}}
+@media(max-width:460px){#pccamera-guide .pcr-main-controls{grid-template-columns:1fr} #pccamera-guide .pcr-toc{grid-template-columns:1fr}#pccamera-guide .pcr-checklist,#pccamera-guide .pcr-status-cards,#pccamera-guide .pcr-small-grid{grid-template-columns:1fr}#pccamera-guide .pcr-screen-content{padding:14px}#pccamera-guide .pcr-ui-button{padding:7px 11px}#pccamera-guide .pcr-timeline{grid-template-columns:1fr}#pccamera-guide .pcr-timeline>div{text-align:left;flex-direction:row;flex-wrap:wrap;gap:10px}#pccamera-guide .pcr-section{gap:16px}}
+#pccamera-guide .pcr-highlights{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#pccamera-guide .pcr-highlight{padding:22px;border:1px solid #cbdcf5;border-top:4px solid var(--blue-text);border-radius:16px;background:#f2f6fd;display:flex;flex-direction:column;gap:12px}
+#pccamera-guide .pcr-highlight:nth-child(2){border-color:#c7e3d2;border-top-color:var(--green-text);background:#f0f8f3}
+#pccamera-guide .pcr-highlight h2{font-size:1.19rem;line-height:1.6;margin:0}
+#pccamera-guide .pcr-highlight p{font-size:.9rem;color:var(--dim)}
+#pccamera-guide .pcr-highlight a{font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#pccamera-guide .pcr-environment{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#pccamera-guide .pcr-environment>div{padding:16px;border-radius:12px;background:#edf6f0;border:1px solid #d3e8db}
+#pccamera-guide .pcr-environment>div:last-child{background:#fff1f4;border-color:#efd6df}
+#pccamera-guide .pcr-environment b{display:block;margin-bottom:8px}
+#pccamera-guide .pcr-environment p{font-size:.88rem;color:var(--dim)}
+#pccamera-guide .pcr-highlights{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pccamera-guide .pcr-highlight:nth-child(3){border-color:var(--line);border-top-color:var(--ink);background:var(--wash)}
+#pccamera-guide .pcr-highlight a{margin-top:auto}
+#pccamera-guide .pcr-quick{display:flex;flex-wrap:wrap;gap:10px}
+#pccamera-guide .pcr-quick a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--wash);font-size:.88rem;font-weight:700;text-decoration:none;color:var(--ink)}
+#pccamera-guide .pcr-quick a:hover{border-color:var(--blue-text)}
+@media(max-width:760px){#pccamera-guide .pcr-highlights{grid-template-columns:1fr}}
+@media(max-width:460px){#pccamera-guide .pcr-environment{grid-template-columns:1fr}}
+#pccamera-guide .pcr-lock{display:flex;flex-direction:column;gap:16px;padding-top:26px;border-top:1px solid var(--line)}
+#pccamera-guide .pcr-lock h2{font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.6;margin:0}
+#pccamera-guide .pcr-lock>a{font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+#pccamera-guide .pcr-lock-figure{margin:0;display:flex;flex-direction:column;gap:10px}
+#pccamera-guide .pcr-lock-figure figcaption{font-size:.8rem;line-height:1.7;color:var(--faint)}
+#pccamera-guide .pcr-lock-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pccamera-guide .pcr-lock-grid li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px;border:1px solid #c7e3d2;border-top:4px solid var(--green-text);border-radius:16px;background:#f0f8f3}
+#pccamera-guide .pcr-lock-grid li.is-off{border-color:#efd6df;border-top-color:#a8324d;background:#fff1f4}
+#pccamera-guide .pcr-lock-grid svg{width:100%;max-width:170px;height:auto;display:block}
+#pccamera-guide .pcr-lock-grid b{font-size:1.02rem;line-height:1.5}
+#pccamera-guide .pcr-lock-chip{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--green-text);color:#fff;font-size:.82rem;font-weight:800;line-height:1.6}
+#pccamera-guide .pcr-lock-grid li.is-off .pcr-lock-chip{background:#a8324d}
+#pccamera-guide .pcr-lock-grid p{font-size:.88rem;color:var(--dim);align-self:stretch}
+@media(max-width:760px){#pccamera-guide .pcr-lock-grid{grid-template-columns:1fr}}
+#pccamera-guide .pcr-origin{display:flex;flex-direction:column;gap:16px;max-width:76ch}
+#pccamera-guide .pcr-origin h2,#pccamera-guide .pcr-use-case h2{font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.6;margin:0}
+#pccamera-guide .pcr-origin p:not(.pcr-label),#pccamera-guide .pcr-use-case-copy p:not(.pcr-label){color:var(--dim)}
+#pccamera-guide .pcr-use-case{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-top:26px;border-top:1px solid var(--line)}
+#pccamera-guide .pcr-use-case-copy{display:flex;flex-direction:column;gap:14px}
+#pccamera-guide .pcr-cat-example{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+#pccamera-guide .pcr-family-flow{width:100%;max-width:680px;margin-inline:auto}
+#pccamera-guide .pcr-family-photo img{width:100%;height:auto;display:block}
+@media(max-width:760px){#pccamera-guide .pcr-use-case{grid-template-columns:1fr;gap:20px}}
+#pccamera-guide .pcr-shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;padding:22px;background:#15171b;border-radius:20px}
+#pccamera-guide .pcr-shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
+#pccamera-guide .pcr-shots img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px #3a3f48}
+#pccamera-guide .pcr-shots figcaption{font-size:.8rem;line-height:1.7;color:#aeb6c3}
+#pccamera-guide .pcr-shots figcaption b{display:block;color:#fff;font-size:.9rem}
+@media(max-width:640px){#pccamera-guide .pcr-shots{grid-template-columns:1fr;padding:14px}}
+/* 3つの特長(動体検知・ロック中も・容量の管理) */
+#pccamera-guide .pcr-catch{font-size:clamp(1.5rem,4.6vw,2.5rem);font-weight:800;line-height:1.55;letter-spacing:.01em;color:var(--ink)}
+#pccamera-guide .pcr-catch span{display:block}
+#pccamera-guide .pcr-catch{line-height:1.4}
+#pccamera-guide .pcr-catch span+span{margin-top:.3em}
+#pccamera-guide .pcr-catch em{font-style:normal;background:linear-gradient(transparent 64%,#d5e4fb 64%)}
+#pccamera-guide .pcr-catch span:nth-child(2) em{background-image:linear-gradient(transparent 64%,#cdeada 64%)}
+#pccamera-guide .pcr-catch span:nth-child(3) em{background-image:linear-gradient(transparent 64%,#fbe3b4 64%)}
+#pccamera-guide .pcr-highlight .pcr-kicker{font-size:.8rem;font-weight:800;letter-spacing:.05em;color:var(--blue-text)}
+#pccamera-guide .pcr-highlight:nth-child(2) .pcr-kicker{color:var(--green-text)}
+#pccamera-guide .pcr-highlight:nth-child(3){border-color:#efdcb4;border-top-color:#9a6200;background:#fdf7ea}
+#pccamera-guide .pcr-highlight:nth-child(3) .pcr-kicker{color:#855400}
+#pccamera-guide .pcr-highlight h2{font-size:1.28rem}
+#pccamera-guide .pcr-feature{display:flex;flex-direction:column;gap:16px;padding-top:26px;border-top:1px solid var(--line)}
+#pccamera-guide .pcr-feature h2{font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.6;margin:0}
+#pccamera-guide .pcr-feature>a{font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+#pccamera-guide .pcr-limits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pccamera-guide .pcr-limits li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 16px;border:1px solid #efdcb4;border-top:4px solid #9a6200;border-radius:16px;background:#fdf7ea}
+#pccamera-guide .pcr-limits b{font-size:.95rem}
+#pccamera-guide .pcr-limits strong{font-size:clamp(2rem,5vw,2.8rem);line-height:1.2;color:#855400}
+#pccamera-guide .pcr-limits span{font-size:.86rem;color:var(--dim)}
+@media(max-width:760px){#pccamera-guide .pcr-limits{grid-template-columns:1fr}}
+#pccamera-guide .pcr-origin{padding-top:26px;border-top:1px solid var(--line);max-width:none}
+#pccamera-guide .pcr-origin p{max-width:76ch}
+#pccamera-guide #lock-example .pcr-label{color:var(--green-text)}
+#pccamera-guide #storage-feature .pcr-label{color:#855400}
+#pccamera-guide #motion-feature .pcr-timeline>div{background:#eef4fd;color:#174e96}
+#pccamera-guide #motion-feature .pcr-timeline>div:nth-child(2){background:#d9e7fc}
+</style>
+
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/project-pccamera">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/project-pccamera">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+    <a class="brand" href="/en/">MTKSTUDIO</a>
+  <div class="nav-links">
+    <a href="/en/#projects">Projects</a>
+    <a href="/en/#about">About</a>
+    <a href="/en/#contact">Contact</a>
+    <a class="lang-switch" href="../project-pccamera.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <article class="detail" id="pccamera-guide">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb-list"><li><a href="/en/#projects">Projects</a></li><li aria-current="page">Ninja Camera</li></ol></nav>
+    <div class="detail-top"><span class="specimen-tag">Windows · Built-in / USB camera</span><span class="stamp stamp-wip">Not yet available</span></div>
+    <h1>Ninja Camera</h1>
+    <p class="pcr-catch"><span><em>Records motion</em> automatically.</span><span>Even with your <em>screen locked</em>.</span><span><em>Deletes old recordings</em> automatically.</span></p>
+    <p class="detail-lead">I want to capture the little ways my child grows, using the laptop I already have.<br>This app saves the moments before and after motion on a built-in or USB camera to your PC as MP4 video without sound.</p>
+    <p class="status-line"><span>Downloads and sales have not started yet</span></p>
+    <nav class="pcr-quick" aria-label="Quick links"><a href="#prepare">Using the app</a><a href="#help">Troubleshooting</a><a href="#requirements">Requirements</a></nav>
+
+    <div class="pcr-highlights" aria-label="Ninja Camera features">
+      <section class="pcr-highlight" aria-labelledby="record-feature">
+        <p class="pcr-kicker">Motion detection</p>
+        <h2 id="record-feature">Spots motion,<br>records automatically</h2>
+        <p>It keeps the moments just before the motion, so there is no need to wait with your finger on the record button.</p>
+        <a href="#motion-feature">See how it works →</a>
+      </section>
+      <section class="pcr-highlight" aria-labelledby="away-feature">
+        <p class="pcr-kicker">Screen lock and screen saver</p>
+        <h2 id="away-feature">Records motion,<br>even with the screen locked</h2>
+        <p>Lock your screen when you step away, and monitoring carries on.</p>
+        <a href="#lock-example">See how it works →</a>
+      </section>
+      <section class="pcr-highlight" aria-labelledby="cleanup-feature">
+        <p class="pcr-kicker">Storage management</p>
+        <h2 id="cleanup-feature">Manages recording<br>storage for you</h2>
+        <p>Clears the oldest recordings automatically based on age, total size and free space.</p>
+        <a href="#storage-feature">See how it works →</a>
+      </section>
+    </div>
+
+    <figure class="detail-visual pcr-hero pcr-family-photo">
+      <a href="../docs/pccamera-family-photo.png" aria-label="Open the family and laptop usage image at full size"><img src="../docs/pccamera-family-photo.png" width="1536" height="1024" fetchpriority="high" alt="A child standing while holding on to a sofa, with a parent watching nearby. A laptop showing its lock screen sits on a cabinet farther away."></a>
+      <figcaption>AI-generated usage image.</figcaption>
+    </figure>
+
+    <section class="pcr-feature" id="motion-feature" aria-labelledby="motion-feature-title">
+      <p class="pcr-label">Feature 01 / Motion detection</p>
+      <h2 id="motion-feature-title">Captures the moments before motion starts</h2>
+      <p class="pcr-copy">It watches the camera feed and records when it finds motion. Quiet stretches are not recorded, which saves both review time and storage.</p>
+      <div class="pcr-timeline">
+        <div><b>Before motion</b><span>Set it to capture up to 30 seconds before motion</span></div>
+        <div><b>While moving</b><span>Records automatically</span></div>
+        <div><b>After it stops</b><span>Ends recording after the delay you set</span></div>
+      </div>
+      <p class="pcr-note">Three sensitivity levels. You can also choose the days and hours to record. Just after starting, for example, less footage from before the motion may be available.</p>
+      <a href="#settings">See detection settings →</a>
+    </section>
+
+    <section class="pcr-lock" id="lock-example" aria-labelledby="lock-example-title">
+      <p class="pcr-label">Feature 02 / Screen lock and screen saver</p>
+      <h2 id="lock-example-title">Lock your screen, and it keeps watching</h2>
+      <p class="pcr-copy">Once monitoring has started, you can lock your screen as usual when you step away. Monitoring also continues during the screen saver.</p>
+      <figure class="pcr-lock-figure">
+        <ul class="pcr-lock-grid">
+          <li>
+            <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><rect x="14" y="74" width="132" height="9" rx="4.5" fill="#c9ced9"/><rect x="30" y="6" width="100" height="68" rx="6" fill="#1f2430" stroke="#3b4252" stroke-width="2"/><circle cx="80" cy="12" r="2.2" fill="#7fb2ff"/><path d="M72 40v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#e8edf5" stroke-width="4" stroke-linecap="round"/><rect x="66" y="40" width="28" height="20" rx="3" fill="#e8edf5"/><circle cx="80" cy="49" r="2.6" fill="#1f2430"/><rect x="79" y="50" width="2" height="5" rx="1" fill="#1f2430"/><circle cx="118" cy="20" r="4.5" fill="#ff4d5e"/></svg>
+            <b>Screen locked</b>
+            <span class="pcr-lock-chip">Keeps monitoring</span>
+            <p>If you lock the screen while monitoring, it still detects motion and records.</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><rect x="14" y="74" width="132" height="9" rx="4.5" fill="#c9ced9"/><rect x="30" y="6" width="100" height="68" rx="6" fill="#1f2430" stroke="#3b4252" stroke-width="2"/><circle cx="80" cy="12" r="2.2" fill="#7fb2ff"/><circle cx="74" cy="42" r="15" fill="#f5e6a8"/><circle cx="82" cy="37" r="13" fill="#1f2430"/><circle cx="104" cy="30" r="2" fill="#f5e6a8"/><circle cx="110" cy="52" r="1.5" fill="#f5e6a8"/><circle cx="52" cy="26" r="1.5" fill="#f5e6a8"/><circle cx="118" cy="20" r="4.5" fill="#ff4d5e"/></svg>
+            <b>Screen saver running</b>
+            <span class="pcr-lock-chip">Keeps monitoring</span>
+            <p>If the screen turns off and the video drops out, the app reconnects automatically (this setting is on from the start).</p>
+          </li>
+          <li class="is-off">
+            <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><rect x="14" y="74" width="132" height="9" rx="4.5" fill="#c9ced9"/><rect x="30" y="6" width="100" height="68" rx="6" fill="#0f1218" stroke="#3b4252" stroke-width="2"/><circle cx="80" cy="12" r="2.2" fill="#4a5262"/><path d="M58 54h10l-10 12h10M76 40h14l-14 16h14M98 28h8l-8 10h8" fill="none" stroke="#8793a7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="20" r="4.5" fill="#4a5262"/></svg>
+            <b>Sleep, hibernation or power off</b>
+            <span class="pcr-lock-chip">Cannot record</span>
+            <p>Nothing can be recorded while the PC is asleep or powered off.</p>
+          </li>
+        </ul>
+      </figure>
+      <a href="#background-guide">Check the setting →</a>
+    </section>
+
+    <section class="pcr-feature" id="storage-feature" aria-labelledby="storage-feature-title">
+      <p class="pcr-label">Feature 03 / Storage management</p>
+      <h2 id="storage-feature-title">As recordings build up, the oldest are cleared automatically</h2>
+      <p class="pcr-copy">The app watches three conditions and deletes recordings, oldest first. No tricky setup: the initial settings work as they are.</p>
+      <p class="pcr-note">The figures below are the initial settings (you can change them).</p>
+      <ul class="pcr-limits">
+        <li><b>Days to keep</b><strong>30 days</strong><span>Deletes recordings past this age</span></li>
+        <li><b>Total size of recordings</b><strong>100GB</strong><span>Deletes the oldest once exceeded</span></li>
+        <li><b>Minimum free space setting</b><strong>10GB</strong><span>Starts trying to delete old recordings before space falls below it</span></li>
+      </ul>
+      <p class="pcr-copy">Depending on total size or free space, recordings may be deleted before 30 days. If monitoring stops for lack of space and the message says it will resume automatically (自動で再開します), the app tries once to resume when space returns.</p>
+      <p class="pcr-note">Only recordings that still have the names this app gave them are deleted automatically. Copy anything you want to keep for good to another folder. For save locations inside OneDrive, the app does not delete early to free up space or resume automatically. It still cleans up by days to keep and total size.</p>
+      <a href="#settings">See storage settings →</a>
+    </section>
+
+    <section class="pcr-origin" id="overview" aria-labelledby="origin-title">
+      <p class="pcr-label">Why I made this app</p>
+      <h2 id="origin-title">“First time standing.” “First steps.” If only I could keep them.</h2>
+      <p>After my child was born, I wanted to see those first moments of standing and walking. But work often takes me away from home, and I cannot count on being there.</p>
+      <p>Could I capture little everyday moments with the laptop and built-in camera I already had, without buying a new camera? That question is what started this app.</p>
+    </section>
+    <section class="pcr-use-case" id="family-example" aria-labelledby="family-example-title">
+      <div class="pcr-use-case-copy">
+        <p class="pcr-label">Example 01 / Recording your child’s growth</p>
+        <h2 id="family-example-title">Look back together on the time your family spent close by</h2>
+        <p>Picture a living room where a family member is keeping watch nearby. Put the laptop somewhere safe, point it so your child is in view and press Start (開始). If the camera sees your child trying to stand or reaching for a toy, that is a chance to keep the moments around it.</p>
+        <p>When you get home from work, watch the saved MP4s together. You can capture everyday moments without holding a camera the whole time.</p>
+        <p class="pcr-note">It is not a substitute for supervision by a person. Use it only while a parent or guardian is nearby.</p>
+      </div>
+      <figure class="detail-visual pcr-hero pcr-family-flow">
+        <a href="../docs/pccamera-family-flow.png" aria-label="Open the illustration of recording and saving a child’s movements at full size"><img src="../docs/pccamera-family-flow.png" width="1254" height="1254" loading="lazy" alt="Three steps: the PC camera detects the child’s movement, records automatically and saves the MP4 on the PC."></a>
+        <figcaption>Detect motion → Record automatically → Save to PC (AI-generated illustration)</figcaption>
+      </figure>
+    </section>
+
+    <section class="pcr-use-case pcr-cat-example" id="pet-example" aria-labelledby="pet-example-title">
+      <div class="pcr-use-case-copy">
+        <p class="pcr-label">Example 02 / Recording cats and other pets</p>
+        <h2 id="pet-example-title">For a cat at play, or just crossing the room</h2>
+        <p>In a well-lit room, point the camera at a spot your cat often passes or plays in. It records when something moves, so you can open the saved MP4s later and see what happened.</p>
+        <p>To keep a bit more before and after the play, adjust “Keep ○ seconds before detection” (検知の○秒前から残す) and “Close the recording ○ seconds after motion stops” (動きが止まって○秒で録画を閉じる). <a href="#settings">See setting examples and steps</a>.</p>
+      </div>
+      <figure class="detail-visual pcr-hero">
+        <a href="../docs/pccamera-overview.webp" aria-label="Open the usage image with a cat at full size"><img src="../docs/pccamera-overview.webp" width="1440" height="810" loading="lazy" alt="An image of spotting a cat’s movement and saving it as an MP4."></a>
+        <figcaption>AI-generated usage image. The screen shown inside it differs from the actual app.</figcaption>
+      </figure>
+    </section>
+    <p class="pcr-copy">It works with your PC’s built-in camera and USB cameras. Remote viewing is not supported. For network cameras, see <a href="project-mihariban.html">Mihariban</a>.</p>
+
+    <p class="pcr-label">From first setup to watching your recordings</p>
+    <nav class="pcr-toc" aria-label="User guide contents">
+      <a href="#prepare"><span class="pcr-no">1</span>Get ready and start</a>
+      <a href="#start"><span class="pcr-no">2</span>Choose camera and save location</a>
+      <a href="#monitor"><span class="pcr-no">3</span>Start and stop monitoring</a>
+      <a href="#settings"><span class="pcr-no">4</span>Adjust detection and hours</a>
+      <a href="#recordings"><span class="pcr-no">5</span>Watch and keep recordings</a>
+      <a href="#help"><span class="pcr-no">6</span>Troubleshooting</a>
+    </nav>
+
+    <p class="pcr-note">The app’s screens are in Japanese, so this guide gives each name in English followed by the Japanese as it appears on screen. Figures 2–10 are illustrations of the steps and look different from the actual screens.</p>
+
+    <div class="pcr-body manual-copy">
+      <section class="pcr-section" aria-labelledby="prepare">
+        <p class="pcr-label">01 / Preparation</p><h2 id="prepare">Get your PC and camera ready, then start the app</h2>
+        <ul class="pcr-checklist">
+          <li><strong>A Windows 11 PC</strong><span>The 64-bit (x64) edition is supported. For other conditions, see <a href="#requirements">Requirements</a>.</span></li>
+          <li><strong>A built-in or USB camera</strong><span>Plug in a USB camera first. Close video call apps and anything else using the same camera.</span></li>
+          <li><strong>Free space for recordings</strong><span>To keep things simple, start with a new, empty folder on your PC used only for recordings.</span></li>
+          <li><strong>Power and light</strong><span>For long sessions, plug in the AC adapter. Also make sure the area you want to capture is lit.</span></li>
+        </ul>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3><span class="pcr-no">1</span>Open the app and read the first notice</h3>
+            <p class="pcr-copy">Open Ninja Camera. The first time, a notice titled “Please read first — what this app cannot do” (はじめにお読みください — このアプリにできないこと) appears. Read it and press Close (閉じる) at the bottom.</p>
+            <p class="pcr-success"><b>You are ready when…</b>The main window shows Start (開始), Stop (停止), Settings (設定), Help (ヘルプ), Open recordings folder (録画フォルダーを開く) and Mirror image (左右反転). It is normal for no video to appear yet.</p>
+          </div>
+          <figure class="pcr-diagram">
+            <a href="../docs/ninja-main.png"><img src="../docs/ninja-main.png" width="986" height="555" style="width:100%;height:auto" alt="Lower part of the main window. It is on standby, with the Japanese buttons Start, Stop, Settings, Help, Open recordings folder and Mirror image along the bottom."></a>
+            <figcaption>Figure 1 · The lower part of the main window. The center is black because the camera has not been started. First press Settings (設定) at the bottom.</figcaption>
+          </figure>
+        </div>
+        <div class="pcr-next"><a href="#start">Next: Choose camera and save location →</a><a href="#help-camera">If it starts but shows no video</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="start">
+        <p class="pcr-label">02 / First-time setup</p><h2 id="start">Choose your camera and save location</h2>
+        <p class="pcr-copy">Press Settings (設定) at the bottom of the main window. The Settings window is long, so scroll inside it to see the lower items.</p>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3><span class="pcr-no">2</span>Choose the camera to monitor</h3>
+            <ol><li>Open Camera to monitor (見張るカメラ) at the top of the Settings window.</li><li>Select the name of your camera. Names differ between PCs and cameras.</li><li>For the first test, set Monitoring hours (監視する時間帯) to Anytime (いつでも).</li></ol>
+            <p class="pcr-success"><b>You are ready when…</b>The box shows the name of your camera. Do not save yet; check the Save location (保存先) next.</p>
+            <p class="pcr-note">If you choose “No preference (use the camera found)” (決めない（見つかったカメラを使う）), one of the cameras found is used. If you have more than one, select yours by name to avoid picking the wrong one.</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>Settings (設定)</b><span>Upper part / selected items</span></div><div class="pcr-screen-content">
+              <div><div class="pcr-field-label"><span class="pcr-no">1</span>Camera to monitor (見張るカメラ)</div><div class="pcr-select pcr-ring"><span>Name of your camera</span><span aria-hidden="true">▾</span></div><p class="pcr-help">The name depends on the camera connected</p></div>
+              <div class="pcr-rule"></div>
+              <div><div class="pcr-field-label"><span class="pcr-no">2</span>Monitoring hours (監視する時間帯)</div><div class="pcr-choice"><span>◉ Anytime (いつでも)</span><span>○ Set hours only (決めた時間だけ)</span></div></div>
+              <p class="pcr-help">Next, scroll down and check Save location (保存先) ↓</p>
+            </div></div>
+            <figcaption>Figure 2 · Choices for the first test. The filled circle marks the selected option. You can change the hours after confirming it works.</figcaption>
+          </figure>
+        </div>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3><span class="pcr-no">3</span>Choose the save location and press Save (保存)</h3>
+            <ol><li>Scroll down the Settings window and find Save location (保存先) in the Save (保存) section.</li><li>Press Browse (参照) to open the folder picker. Select and confirm a recordings folder on your PC that is not synced, then return to the Settings window.</li><li>When the chosen location appears in the box, press Save (保存) at the bottom of the window.</li></ol>
+            <p class="pcr-success"><b>You are ready when…</b>After any confirmations, the Settings window closes and you are back at the main window. If saving fails, follow the message on screen. Choosing a location with Browse (参照) alone does not save it.</p>
+            <p class="pcr-note">Open (開く) shows the folder in the box in File Explorer. To pick a different location, use Browse (参照). The initial save location is inside the <code>Ninja</code> folder under Videos (ビデオ).</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>Settings (設定)</b><span>Lower part / save location illustration</span></div><div class="pcr-screen-content">
+              <div class="pcr-field-label">Save (保存) → Save location (保存先)</div>
+              <div class="pcr-input">Location of the folder you chose</div>
+              <div class="pcr-ui-row"><span class="pcr-ui-button">Open (開く)</span><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>Browse (参照)</span></div>
+              <p class="pcr-help">Browse → choose a folder → check the box</p>
+              <div class="pcr-rule"></div><p class="pcr-help">More items follow, such as Delete old recordings automatically (古い録画を自動で消す)</p>
+              <div class="pcr-ui-row spread"><span class="pcr-ui-button">Cancel (キャンセル)</span><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">2</span>Save (保存)</span></div>
+            </div></div>
+            <figcaption>Figure 3 · Browse (参照) selects; Save (保存) confirms. Other settings are left out to show the order of steps.</figcaption>
+          </figure>
+        </div>
+        <aside class="callout warning"><strong>If a confirmation about the save location appears, read it before going on.</strong> At first, prepare a new, empty folder just for recordings on your PC, outside any synced area. For the conditions and cautions for OneDrive, see the notes about the save location below. If the app cannot confirm that a location is meant for its recordings, do not force it by deleting existing files. <a href="#help-storage">What to do if the save location is refused</a></aside>
+        <h3>Changing the save location, and using OneDrive</h3>
+        <p class="pcr-copy">Changing the save location does not move earlier recordings. The new location is used from the next Start (開始). Recordings left in the previous location are not covered by automatic cleanup of the new one.</p>
+        <p class="pcr-copy">Inside OneDrive, you can use a subfolder dedicated to recordings that the app can identify, after reading and accepting the confirmation shown when you press Save (保存). The OneDrive sync root itself, and locations where the app cannot tell whether they are synced, cannot be used. If you decline the confirmation, the save location is not changed.</p>
+        <p class="pcr-note">Syncing to OneDrive is done by OneDrive. Deleted recordings are deleted by sync too, so this is not a way to keep them in the cloud permanently. The app does not guarantee that syncing completes. Inside OneDrive, the app does not delete early to free up space, and it stops monitoring when free space falls below the minimum. Cleanup by retention days and total size still applies.</p>
+        <div class="pcr-next"><a href="#monitor">Next: Start monitoring →</a><a href="#pccamera-guide">Back to top ↑</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="monitor">
+        <p class="pcr-label">03 / Start and stop</p><h2 id="monitor">Bring up the video and check that movement is recorded</h2>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3><span class="pcr-no">4</span>Press Start (開始)</h3>
+            <ol><li>Return to the main window and press Start (開始) at the bottom.</li><li>When video appears in the center, aim the camera so the area you want is in view.</li><li>Move your hand in front of the camera and check for the detection box and the Motion detected (動きを検知) message.</li><li>Then stay still and wait for the recording to close.</li></ol>
+            <p class="pcr-success"><b>You are ready when…</b>After starting, you see “Showing video. A box appears when something moves.” (映しています。動くと枠が出ます。). While recording, the status line changes to Recording… (録画中…) and a file name.</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>Lower part of the main window</b><span>Start → check recording</span></div><div class="pcr-screen-content">
+              <div class="pcr-ui-row"><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>Start (開始)</span><span class="pcr-ui-button">Stop (停止)</span><span class="pcr-ui-button">Settings (設定)</span><span class="pcr-ui-button">Help (ヘルプ)</span></div>
+              <div class="pcr-state"><span class="pcr-no">2</span> Showing video. A box appears when something moves. (映しています。動くと枠が出ます。)</div>
+              <p class="pcr-help">Move in front of the camera ↓</p>
+              <div class="pcr-state"><span class="pcr-no">3</span> Recording… (録画中…) [name of the file being saved]</div>
+              <p class="pcr-help">Motion stops → set seconds pass → recording is finished</p>
+            </div></div>
+            <figcaption>Figure 4 · Reading the buttons and status. Start (開始) begins monitoring. Recording begins when motion is detected.</figcaption>
+          </figure>
+        </div>
+        <div class="pcr-flow" aria-label="How motion detection and recording work">
+          <div class="pcr-flow-card"><b>Watch the video</b><p>Press Start (開始) to turn on the camera. While nothing moves, it waits.</p></div><span class="pcr-arrow" aria-hidden="true">→</span>
+          <div class="pcr-flow-card"><b>Spot motion and record</b><p>When it detects a change, such as a child moving or a cat walking, it keeps the video around that moment.</p></div><span class="pcr-arrow" aria-hidden="true">→</span>
+          <div class="pcr-flow-card"><b>Finish the MP4 when things are quiet</b><p>After the set number of seconds without motion, it closes the recording and waits for the next movement.</p></div>
+        </div>
+        <h3>Mirroring the video and recordings</h3>
+        <ol class="pcr-plain-list"><li>If monitoring is on, press Stop (停止) and wait until it has stopped.</li><li>Turn Mirror image (左右反転) on or off in the main window. The change is saved right away.</li><li>Press Start (開始), then check the direction of the video and a test recording.</li></ol>
+        <p class="pcr-note">Mirroring applies to both the display and new recordings from the next start. It cannot be switched while monitoring, recording or waiting for the camera to reconnect. MP4s already saved keep their orientation.</p>
+        <h3>Press Stop (停止) when done, and remember Start (開始) after changing settings</h3>
+        <p class="pcr-copy">To stop, press Stop (停止), and wait if you see “Finishing the recording file…” (録画ファイルを確定しています…). It has stopped when you see “Stopped.” (停止しました。) followed by the frame and detection counts.</p>
+        <aside class="callout warning"><strong>Opening Settings (設定) pauses monitoring.</strong> It does not resume by itself, whether you close with Save (保存) or Cancel (キャンセル). When you are done, press Start (開始) in the main window.</aside>
+        <div class="pcr-step" id="tray-guide">
+          <div class="pcr-instructions">
+            <h3 id="tray-feature">Tuck it into the notification area so it is harder to close by mistake</h3>
+            <ol><li>Press Start (開始) to begin monitoring, and check the video and status.</li><li>Press the minimize button (－) at the top right of the window, not the close button (×).</li><li>The window and taskbar button disappear, leaving only the shuriken (ninja star) icon in the notification area. Monitoring and recording continue.</li></ol>
+            <p class="pcr-success"><b>You are ready when…</b>Even with no app window on the taskbar, the notification area icon shows whether it is monitoring or recording.</p>
+            <p class="pcr-copy">To bring the window back, double-click the notification area icon, or right-click it and choose Open (開く). If you cannot find it, check the hidden icons too.</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>Using the notification area</b><span>Illustration of the steps</span></div><div class="pcr-screen-content">
+              <div class="pcr-ui-row"><span class="pcr-no">1</span><span>Window while monitoring</span><span class="pcr-ui-button primary pcr-ring">－ Minimize</span></div>
+              <p class="pcr-help">↓ Leaves the taskbar; monitoring continues</p>
+              <div class="pcr-state"><span class="pcr-no">2</span> The icon stays in the notification area</div>
+              <p class="pcr-help">↓ Double-click, or right-click</p>
+              <div class="pcr-ui-row"><span class="pcr-no">3</span><span class="pcr-ui-button primary">Open (開く)</span><span>Back to the window</span></div>
+            </div></div>
+            <figcaption>Figure 5 · Minimizing does not exit the app. It helps you avoid closing it by mistake along with other apps on the taskbar.</figcaption>
+          </figure>
+        </div>
+        <div class="pcr-status-cards"><div><b><i class="pcr-status-dot" aria-hidden="true"></i>Gray: stopped</b><span>Not monitoring.</span></div><div><b><i class="pcr-status-dot green" aria-hidden="true"></i>Green: monitoring</b><span>Monitoring the camera feed for motion.</span></div><div><b><i class="pcr-status-dot red" aria-hidden="true"></i>Red: recording</b><span>Saving video.</span></div></div>
+        <p class="pcr-note">To exit, right-click the notification area icon and choose Exit (終了). The window’s × button does not always minimize. If you press × while recording, a confirmation appears; choosing No (いいえ) minimizes the window and keeps monitoring. When not recording, × exits without asking, so use － if you want to keep going.</p>
+        <p class="pcr-note">Staying in the notification area is meant to reduce mistakes. It does not prevent deliberate exit or force-closing from Task Manager.</p>
+        <div class="pcr-next"><a href="#settings">Next: Adjust detection and hours →</a><a href="#recordings">Check a test recording first →</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="settings">
+        <p class="pcr-label">04 / Settings</p><h2 id="settings">Adjust how much to keep and when to record</h2>
+        <div class="pcr-shots" role="group" aria-label="Settings">
+          <figure><a href="../docs/ninja40-settings-1.png"><img src="../docs/ninja40-settings-1.png" width="606" height="633" loading="lazy" alt="Settings window: camera to monitor, monitoring hours, detection sensitivity and seconds recorded before and after motion."></a><figcaption><b>Camera, hours and detection</b>While Anytime (いつでも) is selected, the day and time fields are not used.</figcaption></figure>
+          <figure><a href="../docs/ninja40-settings-2.png"><img src="../docs/ninja40-settings-2.png" width="606" height="633" loading="lazy" alt="Settings window: screen saver and display off, what happens when you close a laptop lid, and how recordings are made."></a><figcaption><b>Display off and lid</b>What happens when you close the laptop lid is set in Windows.</figcaption></figure>
+          <figure><a href="../docs/ninja40-settings-3.png"><img src="../docs/ninja40-settings-3.png" width="606" height="458" loading="lazy" alt="Part of the Settings window: automatic start at Windows sign-in and the button for managing your subscription."></a><figcaption><b>Start at sign-in and subscription</b>Includes automatic start and the subscription management button.</figcaption></figure>
+          <figure><a href="../docs/ninja40-settings-4.png"><img src="../docs/ninja40-settings-4.png" width="606" height="293" loading="lazy" alt="Part of the Settings window: fields for 30 days, 100 GB total and 10 GB minimum free space."></a><figcaption><b>Automatic deletion of old recordings</b>The values in the image are the initial settings.</figcaption></figure>
+        </div>
+        <p class="pcr-note">The Settings window is shown in order from top to bottom. Select an image to enlarge it.</p>
+        <p class="pcr-copy">Open Settings (設定) from the main window. After making changes, press Save (保存) and then Start (開始), and check with a short test recording.</p>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3>How much to keep before and after motion</h3>
+            <ol><li>Under Detection (検知), choose a sensitivity: Low (低い), Normal (ふつう) or High (高い). Try Normal first.</li><li>In “Keep ○ seconds before detection” (検知の○秒前から残す), enter how much to keep from before the motion was found.</li><li>In “Close the recording ○ seconds after motion stops” (動きが止まって○秒で録画を閉じる), enter how long to wait once things are quiet.</li></ol>
+            <p class="pcr-success"><b>What to check</b>Play the test recording and make sure the start and end of the action you want are there. If it picks up too many small movements, lower the sensitivity; if it misses things, raise it.</p>
+            <p class="pcr-note">Enter whole numbers: 0–30 seconds before detection and 1–300 seconds after motion stops. The actual time kept before detection may be shorter just after starting, or because of the camera’s video conditions or memory limits.</p>
+          </div>
+          <figure class="pcr-diagram"><div class="pcr-screen"><div class="pcr-titlebar"><b>Settings (設定) → Detection (検知)</b><span>Numbers are examples</span></div><div class="pcr-screen-content">
+            <div class="pcr-choice"><span>○ Low (低い)</span><span>◉ Normal (ふつう)</span><span>○ High (高い)</span></div>
+            <div class="pcr-ui-row"><span>Keep from</span><span class="pcr-input">2</span><span>seconds before detection</span></div>
+            <div class="pcr-ui-row"><span>Close after</span><span class="pcr-input">5</span><span>seconds without motion</span></div>
+          </div></div><figcaption>Figure 6 · Example with 2 seconds before and 5 seconds after. Enter digits (0–9) only.</figcaption></figure>
+        </div>
+        <figure class="pcr-diagram">
+          <div class="pcr-timeline"><div><b>Up to 2 s before motion</b><span>Includes footage from before motion</span></div><div><b>While moving</b><span>Detected and recorded</span></div><div><b>5 s after it stops</b><span>Waits, then closes</span></div></div>
+          <div class="pcr-timeline-band">All of this is kept as one recording</div>
+          <figcaption>Figure 7 · Timeline for the example settings. The lengths are not drawn to scale.</figcaption>
+        </figure>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3>Example: recording only at night</h3>
+            <ol><li>Under Monitoring hours (監視する時間帯), choose Set hours only (決めた時間だけ).</li><li>Check the days on which recording should begin.</li><li>Enter a start and end time, such as 18:00 and 08:00.</li></ol>
+            <p class="pcr-success"><b>Example with only Monday selected</b>Recording hours run from 18:00 Monday to 08:00 Tuesday. Choose the day on which the period starts.</p>
+            <p class="pcr-note">Outside these hours, video display and detection continue; only recording stops. This does not schedule the PC or app to start at a set time. You need to press Start (開始) and leave the app running.</p>
+          </div>
+          <figure class="pcr-diagram"><div class="pcr-screen"><div class="pcr-titlebar"><b>Settings (設定) → Monitoring hours (監視する時間帯)</b><span>Example: Monday night</span></div><div class="pcr-screen-content">
+            <div class="pcr-choice"><span>○ Anytime (いつでも)</span><span>◉ Set hours only (決めた時間だけ)</span></div>
+            <div class="pcr-choice"><span>☑ Mon (月)</span><span>□ Tue (火)</span><span>□ Wed (水)</span><span>□ Thu (木)</span><span>□ Fri (金)</span><span>□ Sat (土)</span><span>□ Sun (日)</span></div>
+            <div class="pcr-ui-row"><span class="pcr-input">18:00</span><span>〜</span><span class="pcr-input">08:00</span></div>
+            <p class="pcr-help">Monday evening → past midnight → Tuesday morning</p>
+          </div></div><figcaption>Figure 8 · Combine days and times. For every night, select all the days.</figcaption></figure>
+        </div>
+        <h3>Storage and settings for long sessions</h3>
+        <div class="pcr-small-grid">
+          <div><strong>Delete old recordings automatically</strong><p>The initial settings are 30 days, 100 GB total and 10 GB minimum free space. Copy recordings you want to keep longer to a separate folder.</p></div>
+          <div><strong>Keep monitoring while the screen is off</strong><p>If the video drops out during the screen saver, the app tries to reconnect to the camera. Also see <a href="#background-guide">screen lock and power states</a> below.</p></div>
+          <div><strong>If you close a laptop lid</strong><p>Use the button in Settings that opens the Windows lid-close setting (「カバーを閉じたときの動作」の設定を開く) to check it. For your first test, leave the lid open.</p></div>
+          <div><strong>Advanced: record using graphics features (グラフィックス機能を使って録画する)</strong><p>Normally, leave this off.</p></div>
+        </div>
+        <p class="pcr-note">With local storage, the app starts trying to delete old recordings before free space reaches the minimum. If it still falls below the minimum, the app closes the recording and stops monitoring. If the message says it will resume automatically (自動で再開します), the app then clears old recordings while waiting for space, and tries once to resume monitoring when space returns. In a dedicated recordings folder inside OneDrive, it neither clears files to make space nor resumes automatically. Automatic cleanup applies to recordings that still have the names this app gave them, including <code>NINJA_…</code> files in date folders. Renamed recordings are not deleted automatically.</p>
+        <h3>Checking, changing or canceling your subscription</h3>
+        <p class="pcr-copy">Press Settings (設定) → Subscription (サブスクリプション) → Manage subscription (サブスクリプションの管理) to open the Services &amp; subscriptions page of your Microsoft account in your default browser. Check it with the account you subscribed with. Cancellation is not done inside the app.</p>
+        <div class="pcr-step" id="background-guide">
+          <div class="pcr-instructions">
+            <h3>Keep monitoring while locked or during the screen saver</h3>
+            <ol><li>In Settings (設定), find Screen saver and display off (スクリーンセーバー・画面消灯中).</li><li>Make sure Keep monitoring while the screen is off (画面が消えている間も監視を続ける) is checked. It is on by default; if it was cleared, check it again.</li><li>Press Save (保存) and then Start (開始) to resume monitoring.</li></ol>
+            <p class="pcr-copy">With this on, the app tries to reconnect to the camera if the video drops out during the screen saver. With it off, it does not reconnect during the screen saver.</p>
+            <p class="pcr-copy">Monitoring continues while the screen is locked, regardless of this setting.</p>
+            <p class="pcr-success"><b>Worth trying once</b>Lock the screen for a short while, then check that an MP4 of the movement was saved.</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>Settings (設定) → Screen saver and display off (スクリーンセーバー・画面消灯中)</b><span>Selected items</span></div><div class="pcr-screen-content">
+              <div class="pcr-state pcr-ring">☑ Keep monitoring while the screen is off (画面が消えている間も監視を続ける)</div>
+              <p class="pcr-help">Video drops out during screen saver → tries to reconnect</p>
+              <div class="pcr-ui-row"><span class="pcr-ui-button primary">Save (保存)</span><span>→ then in the main window</span><span class="pcr-ui-button primary">Start (開始)</span></div>
+            </div></div>
+            <div class="pcr-environment"><div><b>Hiding or locking the screen</b><p>The PC stays on, so monitoring continues.</p></div><div><b>Sleep, hibernation or power off</b><p>Nothing is recorded during this time. This is different from locking the screen.</p></div></div>
+            <figcaption>Figure 9 · Hiding the screen and putting the PC to sleep are different things.</figcaption>
+          </figure>
+        </div>
+        <aside class="callout warning"><strong>Nothing can be recorded while the PC is asleep or powered off.</strong> For long sessions, plug in the AC adapter. The app holds off automatic sleep, but recording stops if you put the PC to sleep yourself, or if closing the lid puts it to sleep.</aside>
+        <p class="pcr-note">If your PC shows “Start monitoring automatically when I sign in” (サインインしたら自動で監視を始める), you can turn on automatic start. Unlike other settings, it takes effect as soon as you click it, and Cancel (キャンセル) does not undo it. At first, test with Start (開始) by hand.</p>
+        <div class="pcr-next"><a href="#recordings">Next: Open and check recordings →</a><a href="#monitor">Back to starting and stopping</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="recordings">
+        <p class="pcr-label">05 / Recordings</p><h2 id="recordings">Watch and keep your saved MP4s</h2>
+        <div class="pcr-step">
+          <div class="pcr-instructions">
+            <h3>Open the save location and play a video</h3>
+            <ol><li>To check your first test recording, press Stop (停止) and wait for the recording to be finished.</li><li>Press Open recordings folder (録画フォルダーを開く) in the main window. You do not need to open Settings.</li><li>In File Explorer, open the folder for the date the recording started (for example, <code>20261108</code>).</li><li>Double-click the <code>NINJA_date_time_number.mp4</code> file you want, and play it in a compatible video player.</li></ol>
+            <p class="pcr-success"><b>You are ready when…</b>The movement you made as a test plays back. Recordings have no sound, so silence is normal.</p>
+            <p class="pcr-note">The app has no recording list or playback screen. If file extensions are hidden, use the file type shown in File Explorer to find the MP4 videos. If you come across management files or folders, do not move or delete them.</p>
+          </div>
+          <figure class="pcr-diagram">
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>Main window</b><span>How to open recordings</span></div><div class="pcr-screen-content"><div class="pcr-ui-row"><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>Open recordings folder (録画フォルダーを開く)</span></div></div></div>
+            <div class="pcr-arrow" aria-hidden="true">↓</div>
+            <div class="pcr-folder"><div class="pcr-folder-title"><span class="pcr-no">2</span>File Explorer</div><p class="pcr-file">Save location → 20261108<br>NINJA_20261108_183000_0001.mp4<br><small>Date → time (hhmmss) → 4-digit number. Play the MP4 file.</small></p></div>
+            <figcaption>Figure 10 · Open the save location from the main window, then go into the date folder. The example is a recording started at 18:30 on November 8, 2026. Recordings in the same second are told apart by the number.</figcaption>
+          </figure>
+        </div>
+        <p class="pcr-copy">The app creates date folders automatically. A recording that runs past midnight stays in the folder for the day it started.</p>
+        <p class="pcr-note">Open recordings folder (録画フォルダーを開く) does not stop monitoring. You can open finished recordings while monitoring continues. If the save location does not exist yet, for example the first time, start monitoring to create it, then open it.</p>
+        <h3>Copy the moments you need to another folder</h3>
+        <p class="pcr-copy">Select and copy the MP4s you want to keep, and paste them into a separate folder away from the save location. Check that the copies play too. Before uninstalling, also copy any important recordings elsewhere.</p>
+        <aside class="callout"><strong>When you have finished checking, resume monitoring.</strong> If you pressed Stop (停止) to check, press Start (開始) in the main window. If you opened Settings, closing it with Save or Cancel does not resume monitoring.</aside>
+        <div class="pcr-next"><a href="#help">If nothing was recorded or a file will not open →</a><a href="#pccamera-guide">Back to top ↑</a></div>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="help">
+        <p class="pcr-label">06 / Troubleshooting</p><h2 id="help">Start from what is going wrong</h2>
+        <p class="pcr-copy">If an error appears, read the message on screen first. Below is a general order of checks. After finding the cause, if the app can be started, press Start (開始) and check the video and status. If you are told that saving failed, keep the files and find the cause.</p>
+        <div class="pcr-faq">
+          <details id="help-camera"><summary>Camera not found, or no video</summary><div><ol class="pcr-plain-list"><li>Check the USB connection and the camera’s physical shutter.</li><li>Close apps using the same camera, such as Teams, Zoom or the Windows Camera app.</li><li>Check the camera permissions in Windows. If webcam protection in your security software is blocking it, check that this app is allowed.</li><li>In this app, go to Settings (設定) → Camera to monitor (見張るカメラ), select your camera again, then press Save (保存) → Start (開始).</li></ol><p>If no video arrives after Start (開始), or it drops out partway, the app reconnects to the same camera automatically at intervals. The video may return once another app releases the camera. It does not switch to a different camera by itself. If there is still no picture after a while, press Stop (停止) and then Start (開始) again.</p><p>If video appears, the camera is connected. If the problem persists, note the camera model and the error message, and contact us.</p></div></details>
+          <details><summary>You can see video, but nothing is recorded</summary><div><ol class="pcr-plain-list"><li>Check that Monitoring hours (監視する時間帯) include the current day and time. For testing, choose Anytime (いつでも).</li><li>Check the save location and the free space on the drive.</li><li>Press Save (保存) then Start (開始), and move your hand in front of the camera.</li><li>When Recording… (録画中…) appears, stay still, and open the save location after the recording is finished.</li></ol><p>The Motion detected (動きを検知) message alone does not mean an MP4 was saved. Outside the set hours, motion is detected but not recorded, so check the recording status and the saved files.</p></div></details>
+          <details id="help-storage"><summary>Pressing Save (保存) shows a confirmation or error about the save location</summary><div><ol class="pcr-plain-list"><li>Read the reason shown. Choosing a location with Browse (参照) alone has not saved it yet.</li><li>If this is your first time, create a new, empty folder just for recordings somewhere writable on your PC.</li><li>Choose a location that is not synced by OneDrive or similar, and press Save (保存).</li></ol><p>Locations that cannot be confirmed as meant for this app’s recordings, and synced locations that cannot be identified, cannot be used. OneDrive can be used only if you choose an identifiable dedicated subfolder and accept the confirmation shown. Rather than deleting existing files to force it, follow the instructions on screen.</p></div></details>
+          <details><summary>Monitoring stopped because of low disk space</summary><div><p>With a normal save location, the status line may read: “Monitoring stopped because there is not enough free space. Old recordings are being cleared automatically, and monitoring will resume when space is available. Press [Stop] to cancel.” (空き容量が不足したため監視を停止しました。古い録画を自動で整理し、空きが回復すると自動で再開します。取り消すには［停止］を押してください。) This means the app is clearing old recordings and waiting for space. Nothing is recorded while it waits. When space returns, it tries once to resume monitoring. It also tries to resume if you free up space yourself by tidying unneeded files while it waits.</p><p>It does not resume automatically in the following cases. Check the free space on the drive, then press Start (開始).</p><ul style="list-style:disc;padding-left:1.4em;margin:0"><li>While it was waiting, you pressed Stop (停止), opened Settings or exited the app</li><li>You see: “Free space has recovered, but monitoring could not resume automatically. Press [Start].” (空き容量は回復しましたが、自動で再開できませんでした。［開始］を押してください。)</li><li>The message saying it will resume automatically (自動で再開します) did not appear (for example, with a dedicated recordings folder inside OneDrive)</li></ul><p>If the PC goes to sleep while waiting, the wait may be canceled or may continue, depending on the PC and the type of sleep. After waking it, check the status line, and press Start (開始) if monitoring has stopped.</p><p>If you press Start (開始) while space is still short, you see “No new recording has been started because there is not enough free space.” (空き容量が不足しているため、新しい録画を開始していません。) and nothing starts. Move the recordings you need elsewhere and tidy unneeded files, or change the save location to a dedicated folder on a drive with free space. Rather than lowering the minimum free space to force recording, free up space at the save location first. Inside OneDrive, the app neither clears files to make space nor resumes automatically.</p></div></details>
+          <details><summary>Too many recordings, or it misses movement you want</summary><div><p>Change the sensitivity one step at a time under Settings (設定) → Detection (検知). If it picks up too much, move toward Low (低い); if it misses things, toward High (高い). Then test with Save (保存) → Start (開始). Also check for changes in lighting and things that keep moving in view.</p><p>If too little is kept before and after, adjust “Keep ○ seconds before detection” (検知の○秒前から残す) and “Close the recording ○ seconds after motion stops” (動きが止まって○秒で録画を閉じる), and play the MP4 to check.</p></div></details>
+          <details><summary>An MP4 will not open, or has no sound</summary><div><p>While recording, or while “Finishing the recording file…” (録画ファイルを確定しています…) is shown, wait, and open the file after stopping is complete. Use a video player that supports MP4. The app does not record audio, so silence is normal.</p><p>If a finished file still will not open, do not delete or overwrite the original; note when it happened and what the screen showed.</p></div></details>
+          <details><summary>“Failed to save the recording” (録画の保存に失敗しました) appears</summary><div><p>To protect the files, monitoring may be prevented from resuming. Do not keep pressing Start (開始); leave the recording files as they are. Check the drive connection, free space, write permission and protection settings of the save location, and note the message on screen.</p><p>If you change the save location in Settings, choose a new dedicated recordings folder without deleting the original files.</p></div></details>
+          <details><summary>The video gets choppy in the dark</summary><div><p>In dim places, the camera’s automatic exposure and similar features can make video less smooth. The cause differs between PCs and cameras. Add light, and check the video, the recording status and the saved MP4. There is no infrared night-vision feature.</p></div></details>
+          <details><summary>The screen went off, or nothing was recorded after the PC woke up</summary><div><p>Monitoring continues while the screen is locked or the screen saver is on, but nothing can be recorded during sleep or hibernation. When the PC wakes, the app tries to reconnect to the camera and resume monitoring. Unlock the screen, check the status, and press Start (開始) if it has stopped.</p><p>Nothing is recorded either if the PC was shut down or restarted, or you signed out. Before long sessions, check the AC power, what closing the lid does and the Windows sleep settings.</p></div></details>
+        </div>
+        <p class="pcr-note">You can also check the app’s limitations under Help (ヘルプ). The version of your app is shown at the bottom left of the Help window. When contacting us, note this version, the type of PC and camera, the time it happened, the steps you took and the error message. Do not send recordings showing real rooms or people as they are.</p>
+        <p class="pcr-copy" style="overflow-wrap:anywhere">Contact: <a href="mailto:mtkstudio@satoken.onmicrosoft.com">mtkstudio@satoken.onmicrosoft.com</a> (MTKSTUDIO)<br>Please include the app version and what you were trying to do.</p>
+      </section>
+
+      <section class="pcr-section" aria-labelledby="requirements">
+        <h2 id="requirements">Requirements and limitations</h2>
+        <p class="pcr-copy">You need a Windows 11 PC (64-bit, x64), a built-in or USB camera and free space for recordings.</p>
+        <p class="pcr-note">Windows 10 is supported on version 22H2 with Extended Security Updates (ESU) applied. Enterprise LTSC is not supported.</p>
+        <aside class="callout warning"><strong>It does not replace dedicated security equipment.</strong> Nothing is recorded while the PC is stopped, and it offers no protection against failure, power cuts or theft of the PC. Do not use it where you need dependable 24-hour monitoring or legal evidence.</aside>
+        <h3 id="status">Availability</h3>
+        <p class="pcr-copy">We are preparing the release; downloads and sales have not started yet. We will announce the price and launch date once they are decided.</p>
+        <div class="pcr-next"><a href="#prepare">Start again from the top ↑</a><a href="/en/#projects">Back to Projects →</a></div>
+      </section>
+    </div>
+    <dl class="specimen-meta detail-meta"><div><dt>Stack</dt><dd>C# / .NET 10 / WPF</dd></div><div><dt>Since</dt><dd>2026</dd></div><div><dt>Status</dt><dd>Not yet available</dd></div></dl>
+  </article>
+</main>
+
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> MTKSTUDIO</span>
+  <span>Build Log — Apps and how they are built</span>
+</footer>
+
+<script src="../script.7bdef4c8.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

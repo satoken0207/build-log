@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihariban | Overview, instructions and development log — MTKSTUDIO / Build Log</title>
+<meta name="description" content="Mihariban shows video from ONVIF cameras, records on motion and lets you review it, all on Windows. Product overview, screens, instructions, requirements and development log for the upcoming release.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../styles.fa9f9e8b.css">
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/project-mihariban">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/project-mihariban">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <a class="brand" href="/en/">MTKSTUDIO</a>
+  <div class="nav-links">
+    <a href="/en/#projects">Projects</a>
+    <a href="/en/#about">About</a>
+    <a href="/en/#contact">Contact</a>
+    <a class="lang-switch" href="../project-mihariban.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <article class="detail">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="/en/#projects">Projects</a></li>
+        <li aria-current="page">Mihariban</li>
+      </ol>
+    </nav>
+
+    <nav class="product-nav" aria-label="Mihariban pages">
+      <a href="project-mihariban.html" aria-current="page">Overview</a>
+      <a href="mihariban-start.html">Getting started</a>
+      <a href="mihariban-use.html">Using the app</a>
+      <a href="mihariban-recordings.html">Recordings</a>
+      <a href="mihariban-help.html">Troubleshooting</a>
+    </nav>
+
+    <div class="detail-top">
+      <span class="specimen-tag">Windows · C#/.NET</span>
+      <span class="stamp stamp-wip">WIP</span>
+    </div>
+
+    <h1>Mihariban</h1>
+    <p class="detail-lead">
+      Watch, record and review your network cameras. A Windows app where you normally pick a camera found automatically, and add one by IP address only if it is not found. The app’s interface is in Japanese.
+    </p>
+
+    <p class="status-line">
+      <span>Release in preparation</span>
+      <span>Last updated 2026-08-16</span>
+      <span>Downloads and sales have not started yet</span>
+    </p>
+
+    <div class="hero-actions" aria-label="Open the manual">
+      <a class="btn btn-primary" href="mihariban-start.html">Getting started, with pictures</a>
+      <a class="btn btn-line" href="mihariban-help.html#requirements">Check requirements before buying</a>
+    </div>
+
+    <aside class="callout warning">
+      <strong>First, check that your setup is supported.</strong> You need 64-bit Windows 10 (1809 or later) or Windows 11, and a camera on the same LAN that supports ONVIF (GetProfiles / GetStreamUri available via Media1) and can output H.264. H.265-only cameras and USB cameras are not supported. So far, only one model, the TP-Link Tapo C520WS, has been confirmed from connection through recording. See the <a href="mihariban-help.html#requirements">requirements page</a> for how to check. After the release, we plan to offer all features free for 30 days.
+    </aside>
+
+    <figure class="detail-visual detail-product-shot">
+      <img src="../assets/mihariban/screens/09-monitor.webp" width="1500" height="950" alt="Illustration of Mihariban’s current monitoring screen, with sample camera video and buttons for recordings, settings, excluded areas and more.">
+      <figcaption>An illustration reproducing the layout and wording of the current screen with sample data. It is not a screenshot taken from the app. It contains no real cameras, addresses, IPs or accounts.</figcaption>
+    </figure>
+
+    <div class="detail-body">
+      <p class="section-kicker">Product overview</p>
+      <h2 id="overview">Find just the moments you need, later</h2>
+      <p>
+        Many security cameras on the market support a common standard called ONVIF. Yet connecting to them from PC software very often hits a wall. Finding the IP address, port number and how to create an ONVIF account differs by maker, and some models even ship with ONVIF turned off. “Supports the standard” and “connects” turned out to be different things.
+      </p>
+      <p>
+        Mihariban is an app that clears those hurdles one by one. When it starts, it automatically searches your network for cameras, shows their video and records only when something moves.
+      </p>
+
+      <dl class="detail-proof" aria-label="Test results so far">
+        <div><dt><strong>2560×1440</strong></dt><dd>25.00 fps saved without re-compression, confirmed on one real model</dd></div>
+        <div><dt><strong>19 h 17 min</strong></dt><dd>Continuous operation with no dropped frames or gaps (measured on another PC)</dd></div>
+        <div><dt><strong>1,278</strong></dt><dd>Automated tests, 0 failures (2026-08-16)</dd></div>
+        <div><dt><strong>0</strong></dt><dd>Usage data sent. All video stays on your PC</dd></div>
+      </dl>
+
+      <div class="feature-grid" aria-label="Main features of Mihariban">
+        <div class="feature-card">
+          <strong>Finds cameras automatically</strong>
+          <span>Searches the same network and lists candidates by maker and model.</span>
+        </div>
+        <div class="feature-card">
+          <strong>Records from before the motion</strong>
+          <span>Recording starts a little before motion is found, so you see the subject entering.</span>
+        </div>
+        <div class="feature-card">
+          <strong>Review recordings right away</strong>
+          <span>Play them from a list by date, and export the ones you need to separate files with date and time.</span>
+        </div>
+        <div class="feature-card">
+          <strong>Cut down on extra recordings</strong>
+          <span>Set excluded areas, sensitivity, and days and hours for each camera.</span>
+        </div>
+        <div class="feature-card feature-card-wide">
+          <strong>Manages storage automatically</strong>
+          <span>When free space runs low, old recordings are cleared first so that recording does not stop. You decide how much to keep in three ways: days, total size of recordings and free space to leave. Copy recordings you want to keep elsewhere. Automatic cleanup cannot be undone.</span>
+        </div>
+      </div>
+
+      <h2 id="privacy">Your video never leaves this PC</h2>
+      <p>
+        This product records inside homes, so we state this from measurement, not assumption. On August 16, 2026, we scanned all the product code and found only three places that make outbound requests (HttpClient), all three addressed to the user’s own cameras. There is no telemetry and no automatic contact with our servers (none, after reading the code).
+      </p>
+      <aside class="callout safe">
+        Recordings, settings and logs all stay on your PC. We never receive your video or data. The only things we receive are what you send us yourself when you contact us.
+      </aside>
+      <p>
+        To be honest, and not just show the favorable side: camera passwords are encrypted and saved for your Windows user, but <strong>the camera user ID is stored as plain text</strong>. Also, the trial start date and license key remain in the registry after uninstalling (the included documentation explains how to remove them).
+      </p>
+
+      <h2 id="manual">A manual you can follow screen by screen</h2>
+      <p>
+        Illustrations based on the layout and wording of the current screens are provided for each step. Select an image to view it at full size. No real IP addresses, IDs, passwords, license keys or private camera footage are used; everything is reproduced with sample data. These are not screenshots taken from the app.
+      </p>
+      <div class="guide-links">
+        <a class="guide-card" href="mihariban-start.html">
+          <strong>1. Getting started</strong>
+          <span>Extracting the ZIP, automatic search, connection account, picture quality and adding by IP.</span>
+        </a>
+        <a class="guide-card" href="mihariban-use.html">
+          <strong>2. Daily use</strong>
+          <span>Monitoring screen, tuning detection, excluded areas, hours, alarm sound and audio recording.</span>
+        </a>
+        <a class="guide-card" href="mihariban-recordings.html">
+          <strong>3. Recordings</strong>
+          <span>Playback, status marks, export with date and time, deleting, save location and cleanup.</span>
+        </a>
+        <a class="guide-card" href="mihariban-help.html">
+          <strong>4. Troubleshooting</strong>
+          <span>Requirements; camera not found, no video or no recording; safety and contact.</span>
+        </a>
+      </div>
+
+      <h2 id="quick-start">Four steps to get started</h2>
+      <ol class="steps">
+        <li><strong>Choose “Extract All” on the ZIP.</strong> Do not run it from inside; put it somewhere writable.</li>
+        <li><strong>Choose your camera.</strong> The automatic search starts on launch and shows maker and model.</li>
+        <li><strong>Enter the camera’s connection ID and password.</strong> These may differ from your smartphone app login.</li>
+        <li><strong>Choose the picture quality for recording.</strong> Monitoring starts once the video appears.</li>
+      </ol>
+
+      <h2 id="status">Current status</h2>
+      <p>
+        In pre-release testing. On August 16, 2026, automated tests on a clean working tree showed 1,278 tests, 0 failures and 0 skipped. Of 173 manual acceptance items, 84 are done (80 passed, 4 not applicable) and 89 remain. Automatic reconnection, detection of silent connections, recording across midnight and saving 2560×1440 at 25.00 fps without re-compression have been confirmed on real hardware. On another PC we also confirmed 19 h 17 min of continuous operation (571 recordings, all at 25.00 fps, no dropped frames or gaps), but that measurement is separate from the formal 24-hour soak test required for release, which has not been run yet.
+      </p>
+      <p>
+        On the other hand, <strong>only one camera model has been confirmed to work on real hardware so far</strong> (TP-Link C520WS). The second camera was H.265 only, so instead of a compatibility result it became a real example of an unsupported camera that informed the design. The list of URL formats includes other makers’ styles, but those are untested. We would rather state honestly what we have checked than make the list of supported models look broad.
+      </p>
+      <p>
+        Some things are still outstanding. The first release will be distributed unsigned, so Windows may show a warning when you install it (we plan to publish a value for verifying the file instead). License protection is likewise implemented to let honest users in normal use buy properly, not to block every malicious attack.
+      </p>
+      <p>
+        We plan to release it on Vector, a Japanese software download site, and the license agreement and trial period features are in place. Author registration with Vector was completed on August 16, 2026 (applied August 7; the first of three stages). Registering (listing) the software itself, the second stage, has not been started. Distribution will follow once the official sales ZIP, the formal 24-hour soak test, the remaining 89 acceptance items that need human eyes and ears, and checks on another PC are done.
+      </p>
+      <p class="devlog-teaser">
+        For the connection design, the recording engine and the technical issues that remain, see the <a href="mihariban-devlog.html">development log</a>.
+      </p>
+    </div>
+
+    <dl class="specimen-meta detail-meta">
+      <div><dt>Stack</dt><dd>C# / WPF (.NET 10)</dd></div>
+      <div><dt>Since</dt><dd>2026</dd></div>
+    </dl>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="mihariban-start.html">Get started →</a>
+      <a class="btn btn-line" href="mihariban-help.html#requirements">See requirements</a>
+      <a class="btn btn-line" href="/en/#projects">← Back to Projects</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> MTKSTUDIO</span>
+  <span>Build Log — Apps and how they are built</span>
+</footer>
+
+<script src="../script.7bdef4c8.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

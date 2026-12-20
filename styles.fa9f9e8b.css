@@ -435,3 +435,32 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   .nav-links { gap: 16px; }
   .layout { grid-template-columns: 1fr; }
 }
+
+/* 日英の切り替えボタン(ナビ右端) */
+.nav { flex-wrap: wrap; gap: 10px 16px; }
+.nav-links { align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.nav-links a.lang-switch {
+  border: 1px solid var(--line); border-radius: 999px; padding: 5px 14px;
+  color: var(--ink); line-height: 1.5; white-space: nowrap;
+}
+.nav-links a.lang-switch:hover, .nav-links a.lang-switch:focus-visible { border-color: var(--ink); }
+.stamp { white-space: nowrap; }
+/* 狭い画面では、ボタンを右上に置き、メニューは次の段へ */
+@media (max-width: 560px) {
+  .nav { position: relative; }
+  .nav-links { flex-basis: 100%; justify-content: flex-start; gap: 18px; }
+  .nav-links a.lang-switch { position: absolute; top: 23px; right: clamp(20px, 4vw, 40px); }
+}
+/* 英語ページ: かっこ内の短い日本語を途中で改行しない */
+html[lang="en"] body { word-break: keep-all; overflow-wrap: break-word; }
+@media (max-width: 360px) {
+  .nav-links { gap: 14px; }
+  .nav-links a { font-size: 0.84rem; }
+}
+/* 説明書ページが狭い画面で横にはみ出さないように */
+@media (max-width: 860px) { .manual-layout { grid-template-columns: minmax(0, 1fr); } }
+.manual-copy { min-width: 0; }
+@media (max-width: 560px) {
+  .manual-copy table { display: block; max-width: 100%; overflow-x: auto; }
+  code { overflow-wrap: anywhere; }
+}

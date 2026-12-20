@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihariban daily use | Monitoring, detection, hours and audio — MTKSTUDIO / Build Log</title>
+<meta name="description" content="The monitoring screen, detection view, excluded areas, sensitivity, monitoring hours, alarm sound and audio recording, with illustrations based on the current screens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../styles.fa9f9e8b.css">
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/mihariban-use">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/mihariban-use">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <a class="brand" href="/en/">MTKSTUDIO</a>
+  <div class="nav-links">
+    <a href="/en/#projects">Projects</a>
+    <a href="/en/#about">About</a>
+    <a href="/en/#contact">Contact</a>
+    <a class="lang-switch" href="../mihariban-use.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <article class="detail manual-page">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="/en/#projects">Projects</a></li>
+        <li><a href="project-mihariban.html">Mihariban</a></li>
+        <li aria-current="page">Using the app</li>
+      </ol>
+    </nav>
+
+    <nav class="product-nav" aria-label="Mihariban pages">
+      <a href="project-mihariban.html">Overview</a>
+      <a href="mihariban-start.html">Getting started</a>
+      <a href="mihariban-use.html" aria-current="page">Using the app</a>
+      <a href="mihariban-recordings.html">Recordings</a>
+      <a href="mihariban-help.html">Troubleshooting</a>
+    </nav>
+
+    <div class="detail-top"><span class="specimen-tag">Manual 02</span><span class="stamp stamp-wip">Release in preparation</span></div>
+    <h1>Daily use</h1>
+    <p class="detail-lead">From reading the monitoring screen to reducing extra recordings and misses, setting days and hours, alarm sounds and audio recording. The app’s screens are in Japanese; button names are given in English with the Japanese in parentheses.</p>
+    <p class="status-line"><span>Illustrations reproducing the layout and wording of the current screens</span><span>These are not screenshots taken from the app</span><span>Sample video is used</span></p>
+
+    <div class="manual-layout">
+      <nav class="manual-toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#monitor">Monitoring screen</a></li>
+          <li><a href="#status">Status messages</a></li>
+          <li><a href="#detection">Tune detection</a></li>
+          <li><a href="#exclusion">Excluded areas</a></li>
+          <li><a href="#settings">Settings</a></li>
+          <li><a href="#schedule">Days and hours</a></li>
+          <li><a href="#alarm">Alarm sound</a></li>
+          <li><a href="#audio">Audio recording</a></li>
+        </ol>
+      </nav>
+
+      <div class="manual-copy">
+        <section id="monitor">
+          <p class="section-kicker">Main screen</p>
+          <h2>The monitoring screen is where you watch, stop and adjust</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/09-monitor.webp" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/09-monitor.webp" width="1500" height="950" alt="Mihariban’s monitoring screen with live video and control buttons" loading="eager">
+              </a>
+              <figcaption>The screen you use every day. Select an image to view it at full size.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li><strong>Watch recordings (録画を見る)</strong> — opens the list of recordings by date in a separate window. Monitoring continues.</li>
+              <li><strong>License / About this app (ライセンス／このアプリについて)</strong> — shows trial status, version and contact address.</li>
+              <li><strong>Video and status</strong> — recording, audio, camera name and connection status are shown over the video.</li>
+              <li><strong>Controls for each camera</strong> — stop, settings, excluded areas, detection view and the recording folder.</li>
+            </ol>
+          </div>
+          <aside class="callout warning">
+            <strong>Nothing is recorded while the status is Stopped (停止中).</strong> Stopping applies to each camera separately. Restarting the app normally resumes monitoring of registered cameras.
+          </aside>
+        </section>
+
+        <section id="status">
+          <p class="section-kicker">Status</p>
+          <h2>The status messages, shown in Japanese, tell you the current monitoring and recording status</h2>
+          <div class="table-wrap">
+            <table class="manual-table">
+              <caption>Main statuses on the monitoring screen</caption>
+              <thead><tr><th scope="col">Mark</th><th scope="col">Meaning</th><th scope="col">What to check next</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Monitoring (監視中)</th><td>Video is being received and watched for motion.</td><td>Whether it changes to Recording (録画中) when something moves.</td></tr>
+                <tr><th scope="row">Recording (録画中)</th><td>Motion was detected and is being written to a file.</td><td>When recording ends, you can play it from the list.</td></tr>
+                <tr><th scope="row">Outside monitoring hours (監視時間外)</th><td>Video is shown, but detection and recording are off.</td><td>The day and time settings.</td></tr>
+                <tr><th scope="row">Stopped (停止中)</th><td>Monitoring of that camera was stopped by hand.</td><td>Press Start monitoring (監視を開始).</td></tr>
+                <tr><th scope="row">Cannot connect (接続できません)</th><td>No video is arriving from the camera.</td><td>Power, same LAN, simultaneous viewing on a phone, ID and password.</td></tr>
+                <tr><th scope="row">Cannot save recording (録画を保存できません)</th><td>You can see the video, but it cannot be written to the save location.</td><td>Save location, free space and permissions.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="detection">
+          <p class="section-kicker">Tune detection</p>
+          <h2>Use the detection view (検知の様子) to see what triggers it while you adjust</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/10-detection.webp" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/10-detection.webp" width="1500" height="950" alt="Monitoring screen with red detection boxes over a gray excluded area" loading="lazy">
+              </a>
+              <figcaption>Turning on the detection view shows what the video reacts to and the sensitivity control together.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>Red boxes mark what is currently treated as motion. The number of boxes is not the number of people or cars.</li>
+              <li>Gray areas are excluded from detection. They are not removed from the video or recordings.</li>
+              <li>For sensitivity, <strong>a larger number means less sensitive</strong>. The default is 10; if there are too many recordings outdoors, raise it little by little.</li>
+              <li>Before saving, watch the video and confirm it reacts when a person walks past.</li>
+            </ol>
+          </div>
+
+          <h3>Adjust in this order</h3>
+          <ol class="steps">
+            <li>Press the detection view (検知の様子) button and see what gets a red box.</li>
+            <li>Set excluded areas (検知しない場所) over unwanted movement such as roads, trees or clock displays.</li>
+            <li>If there are still too many recordings, raise the sensitivity number from 10 one step at a time.</li>
+            <li>To ignore momentary movement such as insects, make the required motion duration (動きが続く時間) a little longer.</li>
+            <li>Run it for about half a day, then adjust again based on what the recordings show, not how many there are.</li>
+          </ol>
+        </section>
+
+        <section id="exclusion">
+          <p class="section-kicker">Exclude areas</p>
+          <h2>Exclude roads and trees from detection</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/12-exclusion.webp" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/12-exclusion.webp" width="1263" height="875" alt="Screen for dragging a box around places such as roads to exclude them from motion detection" loading="lazy">
+              </a>
+              <figcaption>The video is frozen on this screen, so you can place areas over the still background.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>Drag over the video to box in places that should not trigger recording.</li>
+              <li>To remove an area, right-click on it.</li>
+              <li>To start over, press Clear all (すべて消す).</li>
+              <li>Press Save and close (保存して閉じる) to apply. Each camera has its own areas.</li>
+            </ol>
+          </div>
+          <aside class="callout warning">
+            <strong>This is not a privacy mask.</strong> Boxed areas still appear in the live view and recordings. If there is something you should not film, such as a neighbor’s home, change the camera angle or use the camera’s privacy feature.
+          </aside>
+        </section>
+
+        <section id="settings">
+          <p class="section-kicker">Settings</p>
+          <h2>The long settings screen, from top to bottom</h2>
+          <p>The settings screen has a lot on it, so it is shown as three images instead of one shrunken one.</p>
+
+          <div class="shot-gallery">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/11-settings-detection.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/11-settings-detection.png" width="950" height="825" alt="Settings for motion detection, recording quality and audio recording" loading="lazy">
+              </a>
+              <figcaption>Required motion duration, recording quality and audio recording. Sensitivity is adjusted on the monitoring screen.</figcaption>
+            </figure>
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/11-settings-audio-storage.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/11-settings-audio-storage.png" width="950" height="825" alt="Settings for the alarm sound and on-screen display" loading="lazy">
+              </a>
+              <figcaption>Alarm sound, volume, WAV file, camera name and the start of the retention days. Size and minimum free space are summarized under Current status (いまの状態) in the next image.</figcaption>
+            </figure>
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/11-settings-schedule-app.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/11-settings-schedule-app.png" width="950" height="825" alt="Settings for checking and changing recording storage, monitoring hours and startup" loading="lazy">
+              </a>
+              <figcaption>Current status (いまの状態) of retention days, size and minimum free space; days and hours; searching for the camera again; desktop icon and automatic startup.</figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section id="schedule">
+          <p class="section-kicker">Schedule</p>
+          <h2>Days and hours to monitor</h2>
+          <ul>
+            <li>The default is Always monitor (いつでも監視する).</li>
+            <li>Outside the set hours the video is still shown; only motion detection and recording stop.</li>
+            <li>A period that crosses midnight, such as 10 p.m. to 6 a.m., can be set in a single line.</li>
+            <li>If you uncheck Always monitor (いつでも監視する) but add no time period, the app stays on the safe side and monitors all the time.</li>
+          </ul>
+        </section>
+
+        <section id="alarm">
+          <p class="section-kicker">Alarm</p>
+          <h2>Alarm sound when motion is found</h2>
+          <p>The alarm sounds from the <strong>PC’s speakers</strong>, not from the camera. By default it is silent.</p>
+          <ul>
+            <li>Choose a beep, a siren or your own WAV file.</li>
+            <li>With Test sound (鳴らしてみる), you can check the sound and volume before saving.</li>
+            <li>It sounds once when recording starts, and not again for 10 seconds.</li>
+            <li>Only WAV files can be used as custom sounds. MP3 is not available.</li>
+          </ul>
+        </section>
+
+        <section id="audio">
+          <p class="section-kicker">Audio</p>
+          <h2>Audio recording is off by default</h2>
+          <p>
+            Only recordings made after you turn on Record audio too (音声も録る) have sound. It cannot be added to past recordings. If the camera sends no audio, no sound is recorded even when this option is on.
+          </p>
+          <aside class="callout warning">
+            <strong>The first two seconds or so of a recording have no sound.</strong> Video can reach back to before motion was found, but audio cannot. Also, always confirm first that recording sound is permitted where you are.
+          </aside>
+          <div class="manual-next">
+            <a class="btn btn-line" href="mihariban-start.html">← Getting started</a>
+            <a class="btn btn-primary" href="mihariban-recordings.html">Next: Recordings →</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><span>© <span id="year"></span> MTKSTUDIO</span><span>Mihariban online manual</span></footer>
+<script src="../script.7bdef4c8.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

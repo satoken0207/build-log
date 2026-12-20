@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihariban getting started | First-time setup with pictures — MTKSTUDIO / Build Log</title>
+<meta name="description" content="From extracting the Mihariban ZIP through automatic camera search, connection ID and password, picture quality and adding by IP address, with illustrations based on the current screens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../styles.fa9f9e8b.css">
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/mihariban-start">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/mihariban-start">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <a class="brand" href="/en/">MTKSTUDIO</a>
+  <div class="nav-links">
+    <a href="/en/#projects">Projects</a>
+    <a href="/en/#about">About</a>
+    <a href="/en/#contact">Contact</a>
+    <a class="lang-switch" href="../mihariban-start.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <article class="detail manual-page">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="/en/#projects">Projects</a></li>
+        <li><a href="project-mihariban.html">Mihariban</a></li>
+        <li aria-current="page">Getting started</li>
+      </ol>
+    </nav>
+
+    <nav class="product-nav" aria-label="Mihariban pages">
+      <a href="project-mihariban.html">Overview</a>
+      <a href="mihariban-start.html" aria-current="page">Getting started</a>
+      <a href="mihariban-use.html">Using the app</a>
+      <a href="mihariban-recordings.html">Recordings</a>
+      <a href="mihariban-help.html">Troubleshooting</a>
+    </nav>
+
+    <div class="detail-top">
+      <span class="specimen-tag">Manual 01</span>
+      <span class="stamp stamp-wip">Release in preparation</span>
+    </div>
+    <h1>Getting started</h1>
+    <p class="detail-lead">From extracting the ZIP to seeing your camera’s video. Eight screens in all: four for automatic setup, and four for connection failures and manual setup. The app’s screens are in Japanese; button names are given in English with the Japanese in parentheses.</p>
+    <p class="status-line"><span>Illustrations reproducing the layout and wording of the current screens</span><span>These are not screenshots taken from the app</span><span>Cameras, IP addresses and accounts in the images are sample data</span></p>
+
+    <aside class="callout warning">
+      <strong>Do not run the app from inside the ZIP.</strong> First right-click it and choose “Extract All.” If you run it without extracting, the location used for settings and automatic startup changes, and the app may fail to start next time.
+    </aside>
+
+    <div class="manual-layout">
+      <nav class="manual-toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#prepare">What you need</a></li>
+          <li><a href="#extract">Extract the ZIP</a></li>
+          <li><a href="#search">Automatic search</a></li>
+          <li><a href="#account">Connection account</a></li>
+          <li><a href="#quality">Picture quality</a></li>
+          <li><a href="#problem">If it cannot connect</a></li>
+          <li><a href="#manual-add">Add by IP address</a></li>
+          <li><a href="#finish">Start monitoring</a></li>
+        </ol>
+      </nav>
+
+      <div class="manual-copy">
+        <section id="prepare">
+          <p class="section-kicker">Before you start</p>
+          <h2>What you need</h2>
+          <ul>
+            <li>A 64-bit PC running Windows 10 version 1809 or later, or Windows 11</li>
+            <li>A network camera that supports ONVIF and can send H.264 video</li>
+            <li>A PC connected to the same home network as the camera</li>
+            <li>The ID and password for connecting to the camera itself</li>
+          </ul>
+          <p class="callout">
+            The email address you use to sign in to the camera’s smartphone app may differ from the ID used to connect to the camera. On Tapo, for example, you create it under “Camera Account” in the camera settings.
+          </p>
+        </section>
+
+        <section id="extract">
+          <p class="section-kicker">Step 0</p>
+          <h2>Extract the ZIP and start the app</h2>
+          <ol class="steps">
+            <li>Right-click the downloaded ZIP and choose <strong>“Extract All.”</strong></li>
+            <li>Put the extracted folder somewhere you can write to, such as Documents or the Desktop. <strong>Do not put it inside Program Files.</strong></li>
+            <li>Run Mihariban (見張り番) in the extracted folder. You do not need to install .NET separately.</li>
+            <li>If Windows shows a warning, make sure the file came from an official source before deciding. Mihariban is currently not code-signed.</li>
+          </ol>
+        </section>
+
+        <section id="search">
+          <p class="section-kicker">Step 1–2</p>
+          <h2>Search for your camera and select it</h2>
+
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/01-searching.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/01-searching.png" width="1100" height="850" alt="Mihariban searching the network for cameras" loading="eager">
+              </a>
+              <figcaption>The search starts automatically when the app opens. Select an image to view it at full size.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>Progress is shown. Just wait here.</li>
+              <li>Check that the camera is powered on and on the same Wi‑Fi or LAN as the PC.</li>
+              <li>It may not be found on guest Wi‑Fi or through a VPN.</li>
+            </ol>
+          </div>
+
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/02-camera-list.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/02-camera-list.png" width="880" height="680" alt="Screen for choosing a found camera by maker and model" loading="lazy">
+              </a>
+              <figcaption>You can tell cameras apart by maker and model, not just numbers.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>Check your camera’s maker and model.</li>
+              <li>Press Add this camera (このカメラを追加).</li>
+              <li>If it does not appear, check the camera’s ONVIF setting and press Search again (もう一度さがす).</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="account">
+          <p class="section-kicker">Step 3</p>
+          <h2>Enter the camera’s connection ID and password</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/03-credentials.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/03-credentials.png" width="880" height="680" alt="Screen for entering the ID and password used to connect to the camera" loading="lazy">
+              </a>
+              <figcaption>Above the input fields, the app explains where each maker lets you create them.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>Read the yellow box to see how to create the camera connection account.</li>
+              <li>Enter the ID and password. In the sample image, both are made up or left blank.</li>
+              <li>Press Connect (接続する). For registered cameras, the app can use the details saved with Windows encryption.</li>
+            </ol>
+          </div>
+          <aside class="callout safe">
+            <strong>Passwords are not stored as plain text.</strong> They are encrypted with Windows so that only this Windows user can read them. Do not send your ID or password when you contact us.
+          </aside>
+        </section>
+
+        <section id="quality">
+          <p class="section-kicker">Step 4</p>
+          <h2>Choose the picture quality for recording</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/04-quality.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/04-quality.png" width="880" height="680" alt="Screen for choosing the resolution and video format of the connected camera" loading="lazy">
+              </a>
+              <figcaption>The available H.264 streams are listed by size.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>Check the resolution, such as 2560×1440, and the H264 label.</li>
+              <li>Choose a lower resolution to reduce processing load and storage use.</li>
+              <li>Choose a larger resolution to capture people and fine detail. It uses more of your PC and storage.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="problem">
+          <p class="section-kicker">If connection fails</p>
+          <h2>If it cannot connect, you are told the cause and what to do next</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/05-problem.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/05-problem.png" width="880" height="680" alt="Screen showing why the camera cannot connect and what to do" loading="lazy">
+              </a>
+              <figcaption>The advice depends on the type of cause: authentication, clock, ONVIF, network and so on.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>The red heading shows which step failed.</li>
+              <li>Work through the advice in the white box from the top.</li>
+              <li>For a camera that does not answer automatic search, go to Add by IP address (IPアドレスを指定して追加する).</li>
+            </ol>
+          </div>
+          <p>For detailed troubleshooting, see <a href="mihariban-help.html#camera-not-found">Camera not found</a>.</p>
+        </section>
+
+        <section id="manual-add">
+          <p class="section-kicker">Manual route</p>
+          <h2>Add a camera by IP address when it is not found automatically</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/06-manual-ip.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/06-manual-ip.png" width="880" height="680" alt="Screen for adding by IP address a camera that was not found automatically" loading="lazy">
+              </a>
+              <figcaption>The image uses an IP address reserved for documentation; no real destination is shown.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>Enter the camera’s IP address. You can find it in the device information of the camera app or on your router.</li>
+              <li>Enter the camera’s connection ID and password.</li>
+              <li>Press Search (さがす), and Mihariban tries common ways of getting the video one after another.</li>
+            </ol>
+          </div>
+
+          <div class="shot-gallery">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/07-stream-candidates.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/07-stream-candidates.png" width="880" height="680" alt="Screen for choosing among the video streams found by IP address" loading="lazy">
+              </a>
+              <figcaption>Streams that were found. Choose an H.264 one.</figcaption>
+            </figure>
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/08-manual-confirming.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/08-manual-confirming.png" width="880" height="680" alt="Confirmation screen before monitoring a manually chosen stream" loading="lazy">
+              </a>
+              <figcaption>Finally, check the resolution, format and stream path used for recording.</figcaption>
+            </figure>
+          </div>
+          <aside class="callout warning">
+            For cameras added by IP address, you may not be able to change the picture quality later. To change it, add the camera again.
+          </aside>
+        </section>
+
+        <section id="finish">
+          <p class="section-kicker">Ready</p>
+          <h2>Setup is complete when the video appears</h2>
+          <p>
+            When the monitoring screen opens and the status reads Monitoring (監視中), first-time setup is done. The first time only, you are asked about a desktop icon and starting with Windows. You can change both later on the settings screen.
+          </p>
+          <div class="manual-next">
+            <a class="btn btn-line" href="project-mihariban.html">← Overview</a>
+            <a class="btn btn-primary" href="mihariban-use.html">Next: Daily use →</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> MTKSTUDIO</span>
+  <span>Mihariban online manual</span>
+</footer>
+
+<script src="../script.7bdef4c8.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

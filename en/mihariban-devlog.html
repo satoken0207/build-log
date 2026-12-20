@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihariban | Development log — MTKSTUDIO / Build Log</title>
+<meta name="description" content="A development log on how Mihariban’s connection design, recording engine and recovery were built. It openly covers what we learned on real cameras and the technical issues that remain.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../styles.fa9f9e8b.css">
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/mihariban-devlog">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/mihariban-devlog">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <a class="brand" href="/en/">MTKSTUDIO</a>
+  <div class="nav-links">
+    <a href="/en/#projects">Projects</a>
+    <a href="/en/#about">About</a>
+    <a href="/en/#contact">Contact</a>
+    <a class="lang-switch" href="../mihariban-devlog.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <article class="detail">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="/en/#projects">Projects</a></li>
+        <li><a href="project-mihariban.html">Mihariban</a></li>
+        <li aria-current="page">Development log</li>
+      </ol>
+    </nav>
+
+    <div class="detail-top">
+      <span class="specimen-tag">Windows · C#/.NET</span>
+      <span class="stamp stamp-wip">WIP</span>
+    </div>
+
+    <h1>Mihariban development log</h1>
+    <p class="detail-lead">
+      Technical notes on how connection, recording quality and recovery were built. For the product overview and requirements, see the <a href="project-mihariban.html">Mihariban product page</a>. This page is for those who are curious.
+    </p>
+
+    <div class="detail-body">
+      <h2 id="connection-design">Designing the path to a working connection</h2>
+      <p>
+        As soon as the app starts, it searches for cameras with WS-Discovery and lists what it finds by maker and model. The user does not have to press anything. Cameras are not listed by IP address, because people cannot tell which one is theirs from that.
+      </p>
+      <p>
+        ONVIF authentication fails if the camera’s clock and the PC’s clock differ by just a few seconds. So before authenticating, the app always reads the camera’s time and factors the difference into the signature. Until we added this, some units refused to connect even with the correct password.
+      </p>
+      <p>
+        When a connection fails, the app does not stop at “connection error”; it shows, in Japanese, the likely causes and what to do next. The message changes with the kind of problem: ONVIF turned off, no dedicated account created, a different network segment, and so on. Maker-specific guidance is kept in an external file. It currently has two entries: TP-Link (Tapo / VIGI), and general guidance for when the model cannot be identified. Our rule is to add only facts confirmed on real hardware.
+      </p>
+
+      <h2>A manual route for cameras that do not answer ONVIF discovery</h2>
+      <p>
+        Some cameras support ONVIF but do not respond to automatic discovery. For these, there is a manual route: you enter the IP address, ID and password, and the app looks for H.264 video available over RTSP.
+      </p>
+      <p>
+        It never asks you to “enter the RTSP URL,” though. Most buyers do not know what such a URL looks like, it differs from model to model, and they have no way to look it up. The app asks only for the IP address, ID and password, then tries 28 URL formats used by various makers, one after another. When one works, it is offered as a picture quality option. In our setup, this takes about 2.4 seconds.
+      </p>
+
+      <h2>What real hardware taught us</h2>
+      <p>
+        Even with every unit test passing, assumptions break once you connect a real camera. Closing that gap took most of the time spent on this product.
+      </p>
+      <p>
+        <strong>A 401 does not always mean “wrong password.”</strong> One camera returned 401, not 404, even for URLs it did not know. Because the app gave up after a single 401, it wrongly reported “Wrong password” when the path simply did not exist. Yet retrying without limit would lock the account. Now, only while no attempt has ever succeeded, the app allows a few more tries before giving up.
+      </p>
+      <p>
+        <strong>Some cameras really cannot be switched to H.264.</strong> Mihariban supports H.264 only. For H.265 cameras, the app used to say “change the compression format to H.264 in the settings,” but our second test camera could not. Reading and writing its settings through the camera’s own protocol showed that it supported only one format, H.265, and rejected requests for H.264. Its settings screen has no codec option at all. So we added a sentence: “If you cannot find the setting, the camera is H.265 only and cannot be used.” We decided that sending people to hunt for a setting that does not exist is less helpful than showing no picture.
+      </p>
+      <p>
+        <strong>A connection can drop without raising an exception.</strong> Automatic reconnection assumes that a lost connection raises an exception. But if the other end simply goes silent, the read waits forever and nothing is raised. With no exception there is no reconnection: the screen still says “Monitoring” while recording has stopped. For a product that runs unattended, that is a worse failure than not starting at all. The app now gives up after 10 seconds without incoming data and reconnects. We verified this by placing a relay in front of a real camera and stopping only the traffic.
+      </p>
+
+      <h2>Fixing gaps and time jumps without hiding or inventing anything</h2>
+      <p>
+        Investigating gaps and time jumps in recordings showed that simply packing frames together was not the answer. A camera clock that suddenly jumps and a real network outage look alike but mean different things. Smoothing over a real gap would erase a fact that security footage ought to keep.
+      </p>
+      <p>
+        So the camera’s RTP timestamps are normally used, and only abnormal jumps confirmed by measurement are replaced with the receive interval. Lost packets and stops remain as gaps. When part of a split H.264 frame goes missing, the app does not force a broken picture together; it recovers from the next IDR frame. Audio is aligned to the same timeline.
+      </p>
+      <p>
+        The uncorrected RTP time and receive time are kept in a companion record. The goal is not only a tidy picture but also the ability to trace later why a time ended up as it did.
+      </p>
+
+      <h2>How recording works</h2>
+      <p>
+        Recording is triggered by motion detection. It normally starts about two seconds before the detection, so you see the person entering the frame. Just after connecting, or depending on network conditions, that look-back may be shorter. A clip ends 5 seconds after motion stops, and long events are split every 5 minutes.
+      </p>
+      <p>
+        To reduce false detections, parts of the picture can be excluded. You draw rectangles around places where movement can be ignored, such as roads, trees or blinking signs. Monitoring hours can be set for each day of the week; outside them the app shows the picture without recording. For the detection sound you can choose a built-in beep or siren, or your own WAV file. No sound files are bundled; the waveforms are generated on the spot.
+      </p>
+      <p>
+        On the high-quality side, the H.264 stream from the camera is saved without re-compression. On a real camera we confirmed 2560×1440 at 249 frames / 9.96 s = 25.00 fps with no dropped frames. It has improved to the point where license plate details can be read from recordings. The quality options are worded so that the benefit and the cost are clear at a glance: “Light recording” and “High-quality recording (uses more of your PC).”
+      </p>
+
+      <h2>No external runtimes</h2>
+      <p>
+        Neither FFmpeg nor OpenCV is bundled. H.264 decoding and encoding call Media Foundation, which is built into Windows, directly. This meant defining COM interfaces by hand, and we tripped several times over the order of the virtual function table. We still preferred not adding a single native DLL to the package, and leaving H.264 licensing to the operating system.
+      </p>
+      <p>
+        It is distributed as a self-contained .NET 10 build. Users do not need to install .NET: extract the whole ZIP with “Extract All” and run it. The executable is a single file of 62,134,601 bytes. The product code depends directly on just one external library, <code>System.Security.Cryptography.ProtectedData</code> (six test-only libraries are not shipped). ONVIF and RTSP are our own implementations, and <code>dotnet list package --vulnerable</code> reports no vulnerable dependencies.
+      </p>
+
+      <ul class="tag-list">
+        <li>ONVIF / WS-Discovery</li>
+        <li>RTSP / RTP over TCP</li>
+        <li>H.264</li>
+        <li>Media Foundation</li>
+        <li>WPF</li>
+        <li>DPAPI</li>
+      </ul>
+
+      <h2 id="known-issues">Weak spots that testing revealed</h2>
+      <p>
+        We have moved on to the release decision, but three issues remain that we want to state openly.
+      </p>
+      <p>
+        <strong>The app is not code-signed.</strong> For the first release we decided not to sign it, for reasons of cost and resources. As a result, Windows may show a warning when you run the file. We plan to publish the file’s SHA-256 hash instead (not done yet).
+      </p>
+      <p>
+        <strong>Forged license keys cannot be prevented.</strong> The information used for validation is inside the executable, so someone who analyzes it could make keys. The mechanism is meant to let honest users buy properly, not to stop a determined attacker.
+      </p>
+      <p>
+        <strong>One timing test fails when tests run in parallel.</strong> It compares how long it takes to drop a stalled connection with and without load. We are investigating why dropping it is delayed under heavy load. We have moved to the release decision knowing this is unresolved.
+      </p>
+    </div>
+
+    <dl class="specimen-meta detail-meta">
+      <div><dt>Stack</dt><dd>C# / WPF (.NET 10)</dd></div>
+      <div><dt>Since</dt><dd>2026</dd></div>
+    </dl>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="project-mihariban.html">← Back to the Mihariban overview</a>
+      <a class="btn btn-line" href="/en/#projects">← Back to Projects</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> MTKSTUDIO</span>
+  <span>Build Log — Apps and how they are built</span>
+</footer>
+
+<script src="../script.7bdef4c8.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

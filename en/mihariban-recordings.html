@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihariban recordings | Playback, export and storage — MTKSTUDIO / Build Log</title>
+<meta name="description" content="Mihariban’s recording list, playback, status marks, export with date and time, deleting, save location and automatic cleanup, explained with illustrations based on the current screens.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../styles.fa9f9e8b.css">
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/mihariban-recordings">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/mihariban-recordings">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <a class="brand" href="/en/">MTKSTUDIO</a>
+  <div class="nav-links">
+    <a href="/en/#projects">Projects</a>
+    <a href="/en/#about">About</a>
+    <a href="/en/#contact">Contact</a>
+    <a class="lang-switch" href="../mihariban-recordings.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <article class="detail manual-page">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="/en/#projects">Projects</a></li>
+        <li><a href="project-mihariban.html">Mihariban</a></li>
+        <li aria-current="page">Recordings</li>
+      </ol>
+    </nav>
+
+    <nav class="product-nav" aria-label="Mihariban pages">
+      <a href="project-mihariban.html">Overview</a>
+      <a href="mihariban-start.html">Getting started</a>
+      <a href="mihariban-use.html">Using the app</a>
+      <a href="mihariban-recordings.html" aria-current="page">Recordings</a>
+      <a href="mihariban-help.html">Troubleshooting</a>
+    </nav>
+
+    <div class="detail-top"><span class="specimen-tag">Manual 03</span><span class="stamp stamp-wip">Release in preparation</span></div>
+    <h1>Watch and keep recordings</h1>
+    <p class="detail-lead">Find recordings by date, play them and export the scenes you need. Also covers storage space and automatic cleanup. The app’s screens are in Japanese; button names are given in English with the Japanese in parentheses.</p>
+    <p class="status-line"><span>Illustrations reproducing the layout and wording of the current screens</span><span>These are not screenshots taken from the app</span><span>Recordings and camera names are sample data</span></p>
+
+    <div class="manual-layout">
+      <nav class="manual-toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#open">Open the recording list</a></li>
+          <li><a href="#marks">Status marks</a></li>
+          <li><a href="#play">Play</a></li>
+          <li><a href="#export">Export with date and time</a></li>
+          <li><a href="#delete">Delete</a></li>
+          <li><a href="#files">MP4 and JSON</a></li>
+          <li><a href="#retention">Automatic cleanup</a></li>
+          <li><a href="#capacity">Storage estimates</a></li>
+        </ol>
+      </nav>
+
+      <div class="manual-copy">
+        <section id="open">
+          <p class="section-kicker">Recording browser</p>
+          <h2>Open the recording list without stopping monitoring</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/13-recordings.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/13-recordings.png" width="1350" height="875" alt="Screen with recordings listed by date beside the playback area" loading="eager">
+              </a>
+              <figcaption>Open it with Watch recordings (録画を見る) on the monitoring screen. Select an image to view it at full size.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li><strong>Refresh (最新の状態にする)</strong> — reloads the list to include recordings added since you opened it.</li>
+              <li><strong>Open save folder (保存フォルダを開く)</strong> — opens the recordings folder in Windows File Explorer.</li>
+              <li><strong>List by date</strong> — newest day and newest time first. With several cameras, their names are shown too.</li>
+              <li><strong>Playback area</strong> — plays the recording selected in the list.</li>
+              <li><strong>Export with date and time (日時を入れて書き出す)</strong> — creates a separate copy to hand over, leaving the original untouched.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="marks">
+          <p class="section-kicker">Recording state</p>
+          <h2>The status marks show whether a recording is complete and usable</h2>
+          <div class="table-wrap">
+            <table class="manual-table">
+              <caption>Main marks in the recording list</caption>
+              <thead><tr><th scope="col">Mark</th><th scope="col">Meaning</th><th scope="col">What you can do</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">No mark</th><td>A recording completed normally.</td><td>You can play, export and copy it.</td></tr>
+                <tr><th scope="row">Recording (録画中です)</th><td>The file is still being written.</td><td>It cannot be played until recording ends.</td></tr>
+                <tr><th scope="row">Partly missing (一部が欠けています)</th><td>Gaps such as network dropouts are recorded.</td><td>It can be played, but the previous picture may appear frozen during a gap.</td></tr>
+                <tr><th scope="row">Cannot play (再生できません)</th><td>No video can be extracted from this recording.</td><td>If you need it, contact us with the JSON file of the same name.</td></tr>
+                <tr><th scope="row">Date and time added (日時入り)</th><td>A separate file exported by the app with the date and time added.</td><td>It is kept apart from the original.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Mihariban does not pass off an incomplete recording as complete. It shows what is usable and keeps the original data.</p>
+        </section>
+
+        <section id="play">
+          <p class="section-kicker">Playback</p>
+          <h2>Select a recording and play it</h2>
+          <ol class="steps">
+            <li>In the list on the left, select the recording by date and time.</li>
+            <li>Playback starts on the right. You can play, pause, restart from the beginning and adjust the volume.</li>
+            <li>If the video does not open, check the mark in the list and the warning. Selecting another, healthy recording clears the previous warning.</li>
+          </ol>
+          <aside class="callout warning">
+            If the PC loses power while recording, the one file being written at that moment may become unplayable. Close Mihariban before shutting down Windows.
+          </aside>
+        </section>
+
+        <section id="export">
+          <p class="section-kicker">Export</p>
+          <h2>Make a dated copy of just the recordings you need</h2>
+          <ol class="steps">
+            <li>Select one recording and press Export with date and time (日時を入れて書き出す).</li>
+            <li>On the confirmation screen, check the date and time, that the original will be kept, and the output name.</li>
+            <li>An MP4 is created in the same folder, with _日時入り (“dated”) added to the original name.</li>
+          </ol>
+          <ul>
+            <li>The original recording is not changed.</li>
+            <li>If the camera already stamps the date and time, it will appear twice.</li>
+            <li>When you export a recording that has sound, the exported file keeps it.</li>
+            <li>If the app cannot determine when a file was recorded, it stops rather than adding a wrong date and time.</li>
+          </ul>
+        </section>
+
+        <section id="delete">
+          <p class="section-kicker">Delete safely</p>
+          <h2>Deleting: check the date and time, then it goes to the Recycle Bin</h2>
+          <p>
+            Press Delete (削除) in the list, confirm the date and time, and the recording moves to the Windows Recycle Bin. It is not permanently deleted right away. To restore it, bring back both the MP4 and the JSON file of the same name.
+          </p>
+          <aside class="callout warning">
+            <strong>Do not put your own videos in Mihariban’s recording folder.</strong> Automatic cleanup does not tell old files apart by type, so even treasured videos could be deleted.
+          </aside>
+        </section>
+
+        <section id="files">
+          <p class="section-kicker">Files</p>
+          <h2>The MP4 and the JSON with the same name belong together</h2>
+          <p>
+            The JSON file next to each MP4, with the same name, is a small companion file that records the periods missing from the video and the state of the recording. When you move a recording, restore it from the Recycle Bin or attach it to an inquiry, keep the two together.
+          </p>
+          <ul>
+            <li>Do not rename recording files or date folders. The recording time may become unknown, and exporting with date and time may stop working.</li>
+            <li>Changing the save location does not move past recordings. To move them, close Mihariban and move the date folders as they are.</li>
+            <li>Copy recordings you cannot afford to lose to another folder or external drive that automatic cleanup does not touch, and do it early.</li>
+          </ul>
+        </section>
+
+        <section id="retention">
+          <p class="section-kicker">Retention</p>
+          <h2>Old recordings are cleaned up automatically under three conditions</h2>
+          <p>By default, old recordings are deleted first, according to <strong>whichever condition is met first</strong>.</p>
+          <div class="feature-grid">
+            <div class="feature-card"><strong>30 days</strong><span>Recordings older than the retention period</span></div>
+            <div class="feature-card"><strong>100GB</strong><span>The amount by which total recordings exceed the limit</span></div>
+            <div class="feature-card"><strong>10 GB free</strong><span>When free space on the drive falls below the minimum</span></div>
+            <div class="feature-card"><strong>Oldest first</strong><span>New recordings are kept; old ones are cleared first</span></div>
+          </div>
+          <aside class="callout warning">
+            Lowering a limit may delete many recordings at the next cleanup. Check the expected deletions shown on the settings screen, and move the recordings you need elsewhere first.
+          </aside>
+        </section>
+
+        <section id="capacity">
+          <p class="section-kicker">Capacity guide</p>
+          <h2>Measured storage estimates</h2>
+          <div class="table-wrap">
+            <table class="manual-table">
+              <caption>Measured with one camera at one location. Results vary greatly with the amount of motion and the picture quality.</caption>
+              <thead><tr><th scope="col">Activity around the camera</th><th scope="col">Recording time per day</th><th scope="col">Space per day</th><th scope="col">Estimate for 30 days</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Quiet day</th><td>About 15 min</td><td>About 130 MB</td><td>About 4 GB</td></tr>
+                <tr><th scope="row">Some foot traffic</th><td>About 1 hour</td><td>About 550 MB</td><td>About 16 GB</td></tr>
+                <tr><th scope="row">Busy day</th><td>About 2 h 20 min</td><td>About 1.4 GB</td><td>About 42 GB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Even at the same spot, days differed by about nine times. With more cameras, the total limit is reached sooner.</p>
+          <div class="manual-next">
+            <a class="btn btn-line" href="mihariban-use.html">← Daily use</a>
+            <a class="btn btn-primary" href="mihariban-help.html">Next: Troubleshooting →</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><span>© <span id="year"></span> MTKSTUDIO</span><span>Mihariban online manual</span></footer>
+<script src="../script.7bdef4c8.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

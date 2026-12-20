@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihariban help | Requirements, connection and safety — MTKSTUDIO / Build Log</title>
+<meta name="description" content="Mihariban requirements, tested cameras, what to do when a camera is not found, shows no video or does not record, SmartScreen and antivirus warnings, and how to contact us.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../styles.fa9f9e8b.css">
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/mihariban-help">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/mihariban-help">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <a class="brand" href="/en/">MTKSTUDIO</a>
+  <div class="nav-links">
+    <a href="/en/#projects">Projects</a>
+    <a href="/en/#about">About</a>
+    <a href="/en/#contact">Contact</a>
+    <a class="lang-switch" href="../mihariban-help.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</nav>
+
+<main id="main" tabindex="-1">
+  <article class="detail manual-page">
+    <nav class="detail-breadcrumb" aria-label="Breadcrumb">
+      <ol class="breadcrumb-list">
+        <li><a href="/en/#projects">Projects</a></li>
+        <li><a href="project-mihariban.html">Mihariban</a></li>
+        <li aria-current="page">Troubleshooting</li>
+      </ol>
+    </nav>
+
+    <nav class="product-nav" aria-label="Mihariban pages">
+      <a href="project-mihariban.html">Overview</a>
+      <a href="mihariban-start.html">Getting started</a>
+      <a href="mihariban-use.html">Using the app</a>
+      <a href="mihariban-recordings.html">Recordings</a>
+      <a href="mihariban-help.html" aria-current="page">Troubleshooting</a>
+    </nav>
+
+    <div class="detail-top"><span class="specimen-tag">Manual 04</span><span class="stamp stamp-wip">Release in preparation</span></div>
+    <h1>Requirements and troubleshooting</h1>
+    <p class="detail-lead">What to check before buying, and how to narrow down camera, video, recording and warning problems step by step, starting from the symptom. The app’s screens are in Japanese; button names are given in English with the Japanese in parentheses.</p>
+    <p class="status-line"><span>Illustrations reproducing the layout and wording of the current screens</span><span>These are not screenshots taken from the app</span><span>Keys, versions and contact examples are sample data</span></p>
+
+    <aside class="callout warning">
+      <strong>Final checks before release are under way.</strong> Downloads and sales have not started yet. After the release, please try your own camera during the 30-day trial before buying.
+    </aside>
+
+    <div class="manual-layout">
+      <nav class="manual-toc" aria-label="On this page">
+        <strong>On this page</strong>
+        <ol>
+          <li><a href="#requirements">Before you buy</a></li>
+          <li><a href="#compatibility">Tested cameras</a></li>
+          <li><a href="#limits">Not supported</a></li>
+          <li><a href="#camera-not-found">Camera not found</a></li>
+          <li><a href="#video">No video</a></li>
+          <li><a href="#recording">Not recording</a></li>
+          <li><a href="#playback">Playback and saving</a></li>
+          <li><a href="#security">Windows warnings</a></li>
+          <li><a href="#license">Trial and license</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ol>
+      </nav>
+
+      <div class="manual-copy">
+        <section id="requirements">
+          <p class="section-kicker">Before purchase</p>
+          <h2>What to check before buying</h2>
+          <p>There are requirements for the <strong>PC</strong> and for the <strong>camera</strong>. Both must be met.</p>
+
+          <h3>1. PC (Windows) requirements</h3>
+          <div class="table-wrap">
+            <table class="manual-table">
+              <caption>PC system requirements</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Requirement</th><th scope="col">How to check</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">OS</th><td>Windows 10 version 1809 or later, or Windows 11. <strong>64-bit</strong>.</td><td>Settings → System → About.</td></tr>
+                <tr><th scope="row">Screen</th><td>1280×720 or higher recommended.</td><td>Settings → System → Display.</td></tr>
+                <tr><th scope="row">Free space</th><td>About 60 MB for the app. <strong>Recordings need additional space.</strong></td><td>Measured examples over 30 days: from about 4 GB for one quiet camera to about 42 GB with frequent motion.</td></tr>
+                <tr><th scope="row">Runtime</th><td><strong>Nothing extra</strong> to install. Extract the ZIP and run it.</td><td>You do not need to install .NET or codecs separately.</td></tr>
+                <tr><th scope="row">Network</th><td>The PC must be on the <strong>same home network</strong> as the camera.</td><td>Try without guest Wi‑Fi, VPN or network isolation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>2. Camera requirements</h3>
+          <div class="table-wrap">
+            <table class="manual-table">
+              <caption>Camera system requirements</caption>
+              <thead><tr><th scope="col">Item</th><th scope="col">Requirement</th><th scope="col">How to check</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Type</th><td>A <strong>network camera (IP camera)</strong>. USB webcams are not supported.</td><td>A product that joins your network by LAN cable or Wi‑Fi.</td></tr>
+                <tr><th scope="row">Standard</th><td><strong>ONVIF</strong> support. The app gets video using ONVIF Media1 (GetProfiles / GetStreamUri).</td><td>The maker’s specifications, and the connection screen of the trial version.</td></tr>
+                <tr><th scope="row">Video format</th><td>Must be able to send <strong>H.264</strong>. <strong>Models that send only H.265 (HEVC) cannot be used.</strong></td><td>Check whether the camera settings let you change the compression to H.264. If there is no such option, it is H.265 only.</td></tr>
+                <tr><th scope="row">ONVIF settings</th><td>On some models you need to <strong>enable ONVIF</strong> on the camera and create an <strong>ID and password for ONVIF</strong>.</td><td>The camera’s app or settings screen (this may differ from your smartphone app login).</td></tr>
+                <tr><th scope="row">Audio (optional)</th><td>Needed only if you want sound: the camera must be able to send audio. Audio is off by default.</td><td>If the camera does not support audio, no sound is recorded even when audio recording is turned on.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="callout">
+            <strong>Even cameras labeled “ONVIF compatible” differ from maker to maker.</strong> Only the one model below has been confirmed to work. After the release, use the 30-day trial to check live view and recording with your own camera.
+          </aside>
+        </section>
+
+        <section id="compatibility">
+          <p class="section-kicker">Compatibility</p>
+          <h2>What has been confirmed on real hardware</h2>
+          <div class="table-wrap">
+            <table class="manual-table">
+              <caption>As of August 9, 2026. Only confirmed facts are listed.</caption>
+              <thead><tr><th scope="col">Camera</th><th scope="col">Result</th><th scope="col">What was checked</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">TP-Link Tapo C520WS</th><td>Confirmed</td><td>Automatic discovery, connection, live view and motion-triggered recording. Measured in daytime: 2560×1440 at 25.00 fps.</td></tr>
+                <tr><th scope="row">X3-WR-V-BL</th><td>Not supported</td><td>It is H.265 only and cannot be changed to H.264.</td></tr>
+                <tr><th scope="row">Other ONVIF models</th><td>Not tested</td><td>Even with the same standard, implementations differ between makers. Please check with the trial.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="callout">
+            “ONVIF compatible” alone does not guarantee that a camera will work. After the release, use the 30-day trial to check not only the live view but also recording and playback with real motion.
+          </aside>
+        </section>
+
+        <section id="limits">
+          <p class="section-kicker">Limits</p>
+          <h2>What it cannot do at present</h2>
+          <ul>
+            <li>Use cameras that send only H.265 (HEVC)</li>
+            <li>Use USB webcams</li>
+            <li>Let you watch over the internet while away from home</li>
+            <li>Send notifications by email, LINE or other external services</li>
+            <li>Sound an alarm from the camera’s own speaker</li>
+            <li>Guarantee that every ONVIF model works</li>
+            <li>Record sound when the camera sends no audio</li>
+            <li>Change the picture quality later for cameras added by IP address</li>
+            <li>Use MP3 for the alarm sound (WAV only)</li>
+          </ul>
+        </section>
+
+        <section id="camera-not-found">
+          <p class="section-kicker">Troubleshooting 01</p>
+          <h2>Camera not found</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/05-problem.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/05-problem.png" width="880" height="680" alt="Screen showing why the camera cannot connect and what to do" loading="lazy">
+              </a>
+              <figcaption>The app also shows advice that matches the cause.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>On the camera, enable ONVIF or the camera account for external connections.</li>
+              <li>Connect the PC and camera to the same network. Avoid guest Wi‑Fi and VPNs.</li>
+              <li>Set the Windows network to Private and allow Mihariban through the firewall.</li>
+              <li>If the camera does not answer automatic discovery, add it by IP address.</li>
+            </ol>
+          </div>
+        </section>
+
+        <section id="video">
+          <p class="section-kicker">Troubleshooting 02</p>
+          <h2>No video even after entering the ID and password</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>“Wrong ID or password” appears</summary>
+              <div>
+                <p>Make sure it is the account for connecting to the camera itself, not your smartphone app login. Check capital letters and any spaces before or after.</p>
+                <p>If you have reset a registered camera, the saved details may be out of date. Enter them again.</p>
+              </div>
+            </details>
+            <details>
+              <summary>The camera is reported as H.265 or HEVC</summary>
+              <div><p>Change the camera’s compression format to H.264. If there is no such option, the camera is H.265 only and cannot be used.</p></div>
+            </details>
+            <details>
+              <summary>The video freezes partway</summary>
+              <div>
+                <p>Some models allow only one connection to a stream. If the maker’s smartphone app has the same video open, close it and check again.</p>
+                <p>Depending on the network and camera, the live view may lag by a few seconds.</p>
+              </div>
+            </details>
+          </div>
+        </section>
+
+        <section id="recording">
+          <p class="section-kicker">Troubleshooting 03</p>
+          <h2>Video appears but nothing is recorded</h2>
+          <ol class="steps">
+            <li>Check whether Recording (録画中) appears at the top right.</li>
+            <li>Check that the status is not Stopped (停止中).</li>
+            <li>Check that the maker’s smartphone app does not have the same video open.</li>
+            <li>Check for the message that the recording cannot be saved (録画を保存できません).</li>
+            <li>Check the monitoring hours, excluded areas, sensitivity and how long the motion lasts.</li>
+            <li>Check that the live video itself has not frozen.</li>
+            <li>Check that the 30-day trial has not ended.</li>
+          </ol>
+          <p>If there are too many recordings, follow the <a href="mihariban-use.html#detection">order for tuning detection</a>, starting with excluded areas.</p>
+        </section>
+
+        <section id="playback">
+          <p class="section-kicker">Troubleshooting 04</p>
+          <h2>Recordings will not open, or the drive is full</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>The list says a recording cannot be played (再生できません)</summary>
+              <div><p>The power may have failed during recording, or the file may be damaged. If you need it, contact us with the MP4 and the JSON file of the same name.</p></div>
+            </details>
+            <details>
+              <summary>A recording does not appear in the list</summary>
+              <div><p>Press Refresh (最新の状態にする). If you changed the save location, earlier recordings are not moved there automatically.</p></div>
+            </details>
+            <details>
+              <summary>The drive is running low on space</summary>
+              <div><p>By default, old recordings are cleared when free space falls below 10 GB. Copy the recordings you want to keep elsewhere, then review the retention days, total size and save location.</p></div>
+            </details>
+          </div>
+        </section>
+
+        <section id="security">
+          <p class="section-kicker">Windows security</p>
+          <h2>SmartScreen and antivirus warnings</h2>
+          <p>
+            Mihariban is not currently code-signed. It also receives camera video continuously, searches your home network and can start with Windows, so warnings or false detections are possible.
+          </p>
+          <aside class="callout warning">
+            <strong>Do not ignore warnings without checking.</strong> Make sure the file came from an official source, and note the detection name and version shown. If in doubt, do not run it; contact us.
+          </aside>
+          <ul>
+            <li>In SmartScreen, choose “More info” and check the publisher and file name before deciding.</li>
+            <li>If the file was quarantined, confirm it came from an official source, then restore or allow it at your own discretion.</li>
+            <li>The app communicates only with cameras on the same LAN. It does not collect usage data, show ads or send information over the internet.</li>
+          </ul>
+        </section>
+
+        <section id="license">
+          <p class="section-kicker">Trial & license</p>
+          <h2>30-day trial and license</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/14-license.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/14-license.png" width="775" height="550" alt="Screen for registering the license key received at purchase" loading="lazy">
+              </a>
+              <figcaption>The key field in the sample image is empty. Never publish or send your actual key.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>The upper area shows whether you are in the trial, near its end, expired or registered.</li>
+              <li>After the release, paste the key from your purchase email.</li>
+              <li>Press Register (登録する). Capitalization and hyphens do not matter.</li>
+            </ol>
+          </div>
+          <p>
+            All features are available during the trial. When it ends, new recording stops but the live view continues. Existing recordings are not deleted, and you can still play them and export them with date and time.
+          </p>
+        </section>
+
+        <section id="contact">
+          <p class="section-kicker">Support</p>
+          <h2>Before contacting us, note the version and time</h2>
+          <div class="screen-guide">
+            <figure class="screen-shot">
+              <a class="shot-link" href="../assets/mihariban/screens/15-about.png" target="_blank" rel="noopener">
+                <img src="../assets/mihariban/screens/15-about.png" width="775" height="650" alt="Screen showing the Mihariban version, contact address and third-party licenses" loading="lazy">
+              </a>
+              <figcaption>Open this from About this app (このアプリについて) at the top of the monitoring screen.</figcaption>
+            </figure>
+            <ol class="screen-key">
+              <li>In About this app (このアプリについて), check the version and record number.</li>
+              <li>Note the date, time and time zone of the problem, your Windows version, and the camera’s maker and model.</li>
+              <li>For recording problems, prepare only the one recording concerned and the JSON file of the same name.</li>
+              <li>Contact <a href="mailto:mtkstudio@satoken.onmicrosoft.com">mtkstudio@satoken.onmicrosoft.com</a>.</li>
+            </ol>
+          </div>
+          <aside class="callout warning">
+            <strong>Do not send:</strong> license.json, cameras.json, camera IDs or passwords, the whole settings folder, or recordings unrelated to the problem. Recordings can contain private video and sound, so send only what is necessary.
+          </aside>
+          <div class="manual-next">
+            <a class="btn btn-line" href="mihariban-recordings.html">← Recordings</a>
+            <a class="btn btn-primary" href="project-mihariban.html">Back to the overview</a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer"><span>© <span id="year"></span> MTKSTUDIO</span><span>Mihariban online manual</span></footer>
+<script src="../script.7bdef4c8.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

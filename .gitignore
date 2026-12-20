@@ -4,3 +4,4 @@ Thumbs.db
 .claude/
 .playwright-mcp/
 /*.png
+.wrangler/

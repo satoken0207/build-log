@@ -3,13 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PC Camera Recorder｜図でわかる使い方 — Build Log</title>
-<meta name="description" content="子どもの成長や猫の様子を、手持ちのノートPCのカメラで残すために。動きがあった前後をPCへ保存するWindowsアプリの利用例と詳しい操作ガイド。開発中・未配布。">
+<title>Ninja Camera｜製品紹介・操作ガイド — MTKSTUDIO</title>
+<link rel="canonical" href="https://mtkstudio.buildlog-site.workers.dev/project-pccamera">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MTKSTUDIO">
+<meta property="og:title" content="Ninja Camera｜製品紹介・操作ガイド — MTKSTUDIO">
+<meta property="og:description" content="動いたら録る。ロック中も録る。古い録画は自動で整理。子どもの成長やペットの様子を、手持ちのPCのカメラで残すWindowsアプリです。">
+<meta property="og:url" content="https://mtkstudio.buildlog-site.workers.dev/project-pccamera">
+<meta name="description" content="動きを検知して自動録画。画面をロックしても監視を続け、古い録画は自動で整理するWindowsアプリ Ninja Camera の紹介と使い方。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#ffffff">
-<link rel="stylesheet" href="styles.a72ed539.css">
+<link rel="stylesheet" href="styles.fa9f9e8b.css">
 <style>
-/* PC Camera Recorderの説明図とガイド専用。共通スタイルは変更しない。 */
+/* Ninja Cameraの説明図とガイド専用。共通スタイルは変更しない。 */
 #pccamera-guide{max-width:1040px}
 #pccamera-guide *{min-width:0}
 #pccamera-guide h2,#pccamera-guide h3{scroll-margin-top:28px}
@@ -112,8 +118,28 @@
 #pccamera-guide .pcr-environment>div:last-child{background:#fff1f4;border-color:#efd6df}
 #pccamera-guide .pcr-environment b{display:block;margin-bottom:8px}
 #pccamera-guide .pcr-environment p{font-size:.88rem;color:var(--dim)}
+#pccamera-guide .pcr-highlights{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pccamera-guide .pcr-highlight:nth-child(3){border-color:var(--line);border-top-color:var(--ink);background:var(--wash)}
+#pccamera-guide .pcr-highlight a{margin-top:auto}
+#pccamera-guide .pcr-quick{display:flex;flex-wrap:wrap;gap:10px}
+#pccamera-guide .pcr-quick a{padding:9px 18px;border:1px solid var(--line);border-radius:999px;background:var(--wash);font-size:.88rem;font-weight:700;text-decoration:none;color:var(--ink)}
+#pccamera-guide .pcr-quick a:hover{border-color:var(--blue-text)}
 @media(max-width:760px){#pccamera-guide .pcr-highlights{grid-template-columns:1fr}}
 @media(max-width:460px){#pccamera-guide .pcr-environment{grid-template-columns:1fr}}
+#pccamera-guide .pcr-lock{display:flex;flex-direction:column;gap:16px;padding-top:26px;border-top:1px solid var(--line)}
+#pccamera-guide .pcr-lock h2{font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.6;margin:0}
+#pccamera-guide .pcr-lock>a{font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+#pccamera-guide .pcr-lock-figure{margin:0;display:flex;flex-direction:column;gap:10px}
+#pccamera-guide .pcr-lock-figure figcaption{font-size:.8rem;line-height:1.7;color:var(--faint)}
+#pccamera-guide .pcr-lock-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pccamera-guide .pcr-lock-grid li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:18px 16px;border:1px solid #c7e3d2;border-top:4px solid var(--green-text);border-radius:16px;background:#f0f8f3}
+#pccamera-guide .pcr-lock-grid li.is-off{border-color:#efd6df;border-top-color:#a8324d;background:#fff1f4}
+#pccamera-guide .pcr-lock-grid svg{width:100%;max-width:170px;height:auto;display:block}
+#pccamera-guide .pcr-lock-grid b{font-size:1.02rem;line-height:1.5}
+#pccamera-guide .pcr-lock-chip{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--green-text);color:#fff;font-size:.82rem;font-weight:800;line-height:1.6}
+#pccamera-guide .pcr-lock-grid li.is-off .pcr-lock-chip{background:#a8324d}
+#pccamera-guide .pcr-lock-grid p{font-size:.88rem;color:var(--dim);align-self:stretch}
+@media(max-width:760px){#pccamera-guide .pcr-lock-grid{grid-template-columns:1fr}}
 #pccamera-guide .pcr-origin{display:flex;flex-direction:column;gap:16px;max-width:76ch}
 #pccamera-guide .pcr-origin h2,#pccamera-guide .pcr-use-case h2{font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.6;margin:0}
 #pccamera-guide .pcr-origin p:not(.pcr-label),#pccamera-guide .pcr-use-case-copy p:not(.pcr-label){color:var(--dim)}
@@ -123,29 +149,151 @@
 #pccamera-guide .pcr-family-flow{width:100%;max-width:680px;margin-inline:auto}
 #pccamera-guide .pcr-family-photo img{width:100%;height:auto;display:block}
 @media(max-width:760px){#pccamera-guide .pcr-use-case{grid-template-columns:1fr;gap:20px}}
+#pccamera-guide .pcr-shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;padding:22px;background:#15171b;border-radius:20px}
+#pccamera-guide .pcr-shots figure{margin:0;display:flex;flex-direction:column;gap:10px}
+#pccamera-guide .pcr-shots img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px #3a3f48}
+#pccamera-guide .pcr-shots figcaption{font-size:.8rem;line-height:1.7;color:#aeb6c3}
+#pccamera-guide .pcr-shots figcaption b{display:block;color:#fff;font-size:.9rem}
+@media(max-width:640px){#pccamera-guide .pcr-shots{grid-template-columns:1fr;padding:14px}}
+/* 3つの特長(動体検知・ロック中も・容量の管理) */
+#pccamera-guide .pcr-catch{font-size:clamp(1.5rem,4.6vw,2.5rem);font-weight:800;line-height:1.55;letter-spacing:.01em;color:var(--ink)}
+#pccamera-guide .pcr-catch span{display:block}
+#pccamera-guide .pcr-catch{line-height:1.4}
+#pccamera-guide .pcr-catch span+span{margin-top:.3em}
+#pccamera-guide .pcr-catch em{font-style:normal;background:linear-gradient(transparent 64%,#d5e4fb 64%)}
+#pccamera-guide .pcr-catch span:nth-child(2) em{background-image:linear-gradient(transparent 64%,#cdeada 64%)}
+#pccamera-guide .pcr-catch span:nth-child(3) em{background-image:linear-gradient(transparent 64%,#fbe3b4 64%)}
+#pccamera-guide .pcr-highlight .pcr-kicker{font-size:.8rem;font-weight:800;letter-spacing:.05em;color:var(--blue-text)}
+#pccamera-guide .pcr-highlight:nth-child(2) .pcr-kicker{color:var(--green-text)}
+#pccamera-guide .pcr-highlight:nth-child(3){border-color:#efdcb4;border-top-color:#9a6200;background:#fdf7ea}
+#pccamera-guide .pcr-highlight:nth-child(3) .pcr-kicker{color:#855400}
+#pccamera-guide .pcr-highlight h2{font-size:1.28rem}
+#pccamera-guide .pcr-feature{display:flex;flex-direction:column;gap:16px;padding-top:26px;border-top:1px solid var(--line)}
+#pccamera-guide .pcr-feature h2{font-size:clamp(1.25rem,2.6vw,1.55rem);line-height:1.6;margin:0}
+#pccamera-guide .pcr-feature>a{font-size:.88rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;align-self:flex-start}
+#pccamera-guide .pcr-limits{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#pccamera-guide .pcr-limits li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 16px;border:1px solid #efdcb4;border-top:4px solid #9a6200;border-radius:16px;background:#fdf7ea}
+#pccamera-guide .pcr-limits b{font-size:.95rem}
+#pccamera-guide .pcr-limits strong{font-size:clamp(2rem,5vw,2.8rem);line-height:1.2;color:#855400}
+#pccamera-guide .pcr-limits span{font-size:.86rem;color:var(--dim)}
+@media(max-width:760px){#pccamera-guide .pcr-limits{grid-template-columns:1fr}}
+#pccamera-guide .pcr-origin{padding-top:26px;border-top:1px solid var(--line);max-width:none}
+#pccamera-guide .pcr-origin p{max-width:76ch}
+#pccamera-guide #lock-example .pcr-label{color:var(--green-text)}
+#pccamera-guide #storage-feature .pcr-label{color:#855400}
+#pccamera-guide #motion-feature .pcr-timeline>div{background:#eef4fd;color:#174e96}
+#pccamera-guide #motion-feature .pcr-timeline>div:nth-child(2){background:#d9e7fc}
 </style>
 
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/project-pccamera">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/project-pccamera">
 </head>
 <body>
 
 <a class="skip-link" href="#main">本文へスキップ</a>
 
 <nav class="nav">
-  <a class="brand" href="/">Build Log</a>
+    <a class="brand" href="/">MTKSTUDIO</a>
   <div class="nav-links">
     <a href="/#projects">Projects</a>
     <a href="/#about">About</a>
     <a href="/#contact">Contact</a>
+    <a class="lang-switch" href="en/project-pccamera.html" hreflang="en" lang="en">English</a>
   </div>
 </nav>
 
 <main id="main" tabindex="-1">
   <article class="detail" id="pccamera-guide">
-    <nav class="detail-breadcrumb" aria-label="パンくず"><ol class="breadcrumb-list"><li><a href="/#projects">Projects</a></li><li aria-current="page">PC Camera Recorder</li></ol></nav>
-    <div class="detail-top"><span class="specimen-tag">Windows · 内蔵 / USBカメラ</span><span class="stamp stamp-wip">WIP</span></div>
-    <h1>PC Camera Recorder</h1>
+    <nav class="detail-breadcrumb" aria-label="パンくず"><ol class="breadcrumb-list"><li><a href="/#projects">Projects</a></li><li aria-current="page">Ninja Camera</li></ol></nav>
+    <div class="detail-top"><span class="specimen-tag">Windows · 内蔵 / USBカメラ</span><span class="stamp stamp-wip">準備中</span></div>
+    <h1>Ninja Camera</h1>
+    <p class="pcr-catch"><span><em>動いたら</em>、録る。</span><span><em>ロック中も</em>、録る。</span><span><em>古い録画</em>は、自動で整理。</span></p>
     <p class="detail-lead">子どもの小さな成長を、手持ちのノートPCで残したい。<br>内蔵カメラやUSBカメラに動きがあった前後を、音声なしのMP4でPCに保存するアプリです。</p>
-    <p class="status-line"><span>開発中</span><span>ダウンロード・販売はまだ開始していません</span></p>
+    <p class="status-line"><span>ダウンロード・販売はまだ開始していません</span></p>
+    <nav class="pcr-quick" aria-label="よく見る項目"><a href="#prepare">使い方</a><a href="#help">困ったとき</a><a href="#requirements">対応環境</a></nav>
+
+    <div class="pcr-highlights" aria-label="Ninja Cameraの特長">
+      <section class="pcr-highlight" aria-labelledby="record-feature">
+        <p class="pcr-kicker">動体検知</p>
+        <h2 id="record-feature">動きを見つけて、<br>自動で録画</h2>
+        <p>動いた少し前から残すので、録画ボタンを構えて待つ必要はありません。</p>
+        <a href="#motion-feature">くわしく見る →</a>
+      </section>
+      <section class="pcr-highlight" aria-labelledby="away-feature">
+        <p class="pcr-kicker">画面ロック・スクリーンセーバー</p>
+        <h2 id="away-feature">画面を隠しても、<br>動いたら録画</h2>
+        <p>席を離れるときに画面をロックしても、監視はそのまま続きます。</p>
+        <a href="#lock-example">くわしく見る →</a>
+      </section>
+      <section class="pcr-highlight" aria-labelledby="cleanup-feature">
+        <p class="pcr-kicker">容量の管理</p>
+        <h2 id="cleanup-feature">録画の容量管理を、<br>自動で。</h2>
+        <p>日数・合計容量・空き容量の条件で、古い録画から自動で消します。</p>
+        <a href="#storage-feature">くわしく見る →</a>
+      </section>
+    </div>
+
+    <figure class="detail-visual pcr-hero pcr-family-photo">
+      <a href="docs/pccamera-family-photo.png" aria-label="家族とノートPCの利用イメージを原寸で開く"><img src="docs/pccamera-family-photo.png" width="1536" height="1024" fetchpriority="high" alt="保護者がそばで見守る中、ソファにつかまって立つ子ども。離れた棚にはロック画面を表示したノートPCがある。"></a>
+      <figcaption>生成した利用イメージです。</figcaption>
+    </figure>
+
+    <section class="pcr-feature" id="motion-feature" aria-labelledby="motion-feature-title">
+      <p class="pcr-label">特長 01 / 動体検知</p>
+      <h2 id="motion-feature-title">動いた場面を、少し前から残す</h2>
+      <p class="pcr-copy">カメラの映像を見張り、動きを見つけたら録画します。何も起きない時間は録らないので、見返す手間も保存する容量も抑えられます。</p>
+      <div class="pcr-timeline">
+        <div><b>動く前</b><span>最大30秒前から残せる設定</span></div>
+        <div><b>動いている間</b><span>自動で録画</span></div>
+        <div><b>止まったあと</b><span>決めた秒数で録画を閉じる</span></div>
+      </div>
+      <p class="pcr-note">感度は3段階。録画する曜日と時間帯も指定できます。起動直後などは、さかのぼれる時間が短くなることがあります。</p>
+      <a href="#settings">検知の設定を見る →</a>
+    </section>
+
+    <section class="pcr-lock" id="lock-example" aria-labelledby="lock-example-title">
+      <p class="pcr-label">特長 02 / 画面ロック・スクリーンセーバー</p>
+      <h2 id="lock-example-title">画面をロックしても、見守りは続く</h2>
+      <p class="pcr-copy">監視を始めたら、席を離れるときはいつもどおり画面をロックできます。スクリーンセーバー中も監視を続けます。</p>
+      <figure class="pcr-lock-figure">
+        <ul class="pcr-lock-grid">
+          <li>
+            <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><rect x="14" y="74" width="132" height="9" rx="4.5" fill="#c9ced9"/><rect x="30" y="6" width="100" height="68" rx="6" fill="#1f2430" stroke="#3b4252" stroke-width="2"/><circle cx="80" cy="12" r="2.2" fill="#7fb2ff"/><path d="M72 40v-6a8 8 0 0 1 16 0v6" fill="none" stroke="#e8edf5" stroke-width="4" stroke-linecap="round"/><rect x="66" y="40" width="28" height="20" rx="3" fill="#e8edf5"/><circle cx="80" cy="49" r="2.6" fill="#1f2430"/><rect x="79" y="50" width="2" height="5" rx="1" fill="#1f2430"/><circle cx="118" cy="20" r="4.5" fill="#ff4d5e"/></svg>
+            <b>画面ロック中</b>
+            <span class="pcr-lock-chip">監視を続ける</span>
+            <p>監視中に画面をロックしても、動きを検知して録画します。</p>
+          </li>
+          <li>
+            <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><rect x="14" y="74" width="132" height="9" rx="4.5" fill="#c9ced9"/><rect x="30" y="6" width="100" height="68" rx="6" fill="#1f2430" stroke="#3b4252" stroke-width="2"/><circle cx="80" cy="12" r="2.2" fill="#7fb2ff"/><circle cx="74" cy="42" r="15" fill="#f5e6a8"/><circle cx="82" cy="37" r="13" fill="#1f2430"/><circle cx="104" cy="30" r="2" fill="#f5e6a8"/><circle cx="110" cy="52" r="1.5" fill="#f5e6a8"/><circle cx="52" cy="26" r="1.5" fill="#f5e6a8"/><circle cx="118" cy="20" r="4.5" fill="#ff4d5e"/></svg>
+            <b>スクリーンセーバー中</b>
+            <span class="pcr-lock-chip">監視を続ける</span>
+            <p>画面が消えて映像が途切れた場合は、自動で接続し直します（設定は初めからオンです）。</p>
+          </li>
+          <li class="is-off">
+            <svg viewBox="0 0 160 100" aria-hidden="true" focusable="false"><rect x="14" y="74" width="132" height="9" rx="4.5" fill="#c9ced9"/><rect x="30" y="6" width="100" height="68" rx="6" fill="#0f1218" stroke="#3b4252" stroke-width="2"/><circle cx="80" cy="12" r="2.2" fill="#4a5262"/><path d="M58 54h10l-10 12h10M76 40h14l-14 16h14M98 28h8l-8 10h8" fill="none" stroke="#8793a7" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="118" cy="20" r="4.5" fill="#4a5262"/></svg>
+            <b>スリープ・休止・電源オフ</b>
+            <span class="pcr-lock-chip">録画できない</span>
+            <p>PCが眠っている間や、電源が切れている間は録画できません。</p>
+          </li>
+        </ul>
+      </figure>
+      <a href="#background-guide">設定を確認する →</a>
+    </section>
+
+    <section class="pcr-feature" id="storage-feature" aria-labelledby="storage-feature-title">
+      <p class="pcr-label">特長 03 / 容量の管理</p>
+      <h2 id="storage-feature-title">録画がたまっても、古いものから自動で整理</h2>
+      <p class="pcr-copy">3つの条件をアプリが見張り、古い録画から順に消します。難しい準備はなく、初めの設定のままで使えます。</p>
+      <p class="pcr-note">下の数字は初期設定の例です（変更できます）。</p>
+      <ul class="pcr-limits">
+        <li><b>保存する日数</b><strong>30日</strong><span>期限を過ぎた録画を消します</span></li>
+        <li><b>録画の合計容量</b><strong>100GB</strong><span>超えた分は古い順に消します</span></li>
+        <li><b>最低空き容量の設定値</b><strong>10GB</strong><span>下回る前から、古い録画の削除を試みます</span></li>
+      </ul>
+      <p class="pcr-copy">容量や空きの条件によって、30日より前に消すことがあります。空きが足りずに止まった場合も、「自動で再開します」の案内が出ていれば、空きが戻ったときに再開を1回試みます。</p>
+      <p class="pcr-note">自動で消すのは、このアプリが付けた名前のままの録画だけです。ずっと残したい録画は、別のフォルダーへコピーしてください。OneDrive内の保存先では、空きを増やすための前倒し削除と自動の再開は行いません。日数と合計容量での整理は行います。</p>
+      <a href="#settings">容量の設定を見る →</a>
+    </section>
 
     <section class="pcr-origin" id="overview" aria-labelledby="origin-title">
       <p class="pcr-label">このアプリを作ったきっかけ</p>
@@ -153,36 +301,17 @@
       <p>子どもが生まれて、初めて立ったり歩いたりする瞬間を見届けたいと思うようになりました。でも、仕事で家を空けることも多く、その場にいられるとは限りません。</p>
       <p>新しくカメラを買わなくても、手元のノートPCと内蔵カメラで、日常のひとこまを残せないか。それが、このアプリを作り始めたきっかけです。</p>
     </section>
-    <figure class="detail-visual pcr-hero pcr-family-photo">
-      <a href="docs/pccamera-family-photo.png" aria-label="家族とノートPCの利用イメージを原寸で開く"><img src="docs/pccamera-family-photo.png" width="1536" height="1024" fetchpriority="high" alt="保護者がそばで見守る中、ソファにつかまって立つ子ども。離れた棚にはロック画面を表示したノートPCがある。"></a>
-      <figcaption>家族とノートPCのある暮らしを描いた生成画像です。実際の撮影記録や動作検証の写真ではありません。画像を押すと大きく見られます。</figcaption>
-    </figure>
-
-    <div class="pcr-highlights" aria-label="PC Camera Recorderの特長">
-      <section class="pcr-highlight" aria-labelledby="tray-feature">
-        <h2 id="tray-feature">通知領域に収めて、<br>うっかり終了を防ぎやすく</h2>
-        <p>最小化すると、タスクバーから隠れて通知領域に収まります。監視はそのまま続くので、ほかの作業中にタスクバーから間違えて閉じる操作を避けやすくなります。</p>
-        <a href="#tray-guide">最小化と、画面に戻る手順 →</a>
-      </section>
-      <section class="pcr-highlight" aria-labelledby="background-feature">
-        <h2 id="background-feature">スクリーンセーバー・ロック中も<br>見守りを続ける設計</h2>
-        <p>画面ロック中の継続は一部の実機で確認しています。スクリーンセーバー中の映像途切れにも、設定に応じて再接続を試みます。スリープとは別の動作です。</p>
-        <p class="pcr-note">スクリーンセーバー中の継続は実機検証中です。使うPCとカメラでの確認が必要です。</p>
-        <a href="#background-guide">継続する設定と、電源状態の違い →</a>
-      </section>
-    </div>
-
     <section class="pcr-use-case" id="family-example" aria-labelledby="family-example-title">
       <div class="pcr-use-case-copy">
         <p class="pcr-label">利用例 01 / 子どもの成長記録</p>
         <h2 id="family-example-title">家族がそばにいる時間を、あとから一緒に振り返る</h2>
         <p>たとえば、家族がそばで見守るリビング。安全な場所にノートPCを置き、子どもが映る向きにして「開始」を押します。立ち上がろうとする姿や、おもちゃへ手を伸ばす動きがカメラに映れば、その前後を残すきっかけになります。</p>
-        <p>仕事から帰ってきたら、残ったMP4を家族と一緒に見る。ずっと手でカメラを構えなくても、普段の様子を記録できる形を目指しています。</p>
-        <p class="pcr-note">人の目による見守りの代わりにはなりません。保護者がそばにいる状況で使ってください。「初歩き」を識別する機能や、撮りたい瞬間を必ず残せる保証はありません。</p>
+        <p>仕事から帰ってきたら、残ったMP4を家族と一緒に見る。ずっと手でカメラを構えなくても、普段の様子を残せます。</p>
+        <p class="pcr-note">人の目による見守りの代わりにはなりません。保護者がそばにいる状況で使ってください。</p>
       </div>
       <figure class="detail-visual pcr-hero pcr-family-flow">
         <a href="docs/pccamera-family-flow.png" aria-label="子どもの動きを録画して保存する説明図を原寸で開く"><img src="docs/pccamera-family-flow.png" width="1254" height="1254" loading="lazy" alt="PCのカメラで子どもの動きを検知し、自動録画したMP4をPCに保存する3段階の流れ。"></a>
-        <figcaption>動きを検知 → 自動録画 → PCに保存。録画は音声なしのMP4です。生成画像による説明図で、実際の画面や撮影記録ではありません。</figcaption>
+        <figcaption>動きを検知 → 自動録画 → PCに保存（生成したイメージ図）</figcaption>
       </figure>
     </section>
 
@@ -194,8 +323,8 @@
         <p>遊んでいる前後を少し長めに残したい場合は、「検知の○秒前から残す」と「動きが止まって○秒で録画を閉じる」を調整します。<a href="#settings">設定例と手順はこちら</a>。</p>
       </div>
       <figure class="detail-visual pcr-hero">
-        <a href="docs/pccamera-overview.webp" aria-label="猫を使った利用イメージを原寸で開く"><img src="docs/pccamera-overview.webp" width="1440" height="810" loading="lazy" alt="猫の動きを検知し、自動録画したMP4をPCに保存する流れを描いた利用イメージ。"></a>
-        <figcaption>猫の利用イメージです。室内と猫は生成画像、画像内のアプリ画面はモックアップで、実際の撮影記録ではありません。画像を押すと大きく見られます。</figcaption>
+        <a href="docs/pccamera-overview.webp" aria-label="猫を使った利用イメージを原寸で開く"><img src="docs/pccamera-overview.webp" width="1440" height="810" loading="lazy" alt="猫の動きを見つけてMP4に保存するイメージ。"></a>
+        <figcaption>生成した利用イメージです。画像内の画面は、実際のアプリとは異なります。</figcaption>
       </figure>
     </section>
     <p class="pcr-copy">使えるのはPCの内蔵カメラとUSBカメラです。外出先から映像を見る機能はありません。ネットワークカメラを使う場合は、<a href="project-mihariban.html">見張り番</a>をご覧ください。</p>
@@ -209,13 +338,14 @@
       <a href="#recordings"><span class="pcr-no">5</span>録画を見る・残す</a>
       <a href="#help"><span class="pcr-no">6</span>困ったときに確認する</a>
     </nav>
-    <aside class="callout">このガイドは、開発中の画面・操作に沿っています。下の操作図は現行のボタン名と項目を抜き出して描いた説明図で、スクリーンショットではありません。配布開始までに画面が変わる場合があります。</aside>
+
+    <p class="pcr-note">図2〜10は操作を説明するための図で、実際の画面とは見た目が異なります。</p>
 
     <div class="pcr-body manual-copy">
       <section class="pcr-section" aria-labelledby="prepare">
         <p class="pcr-label">01 / 準備</p><h2 id="prepare">PCとカメラを用意して、起動する</h2>
         <ul class="pcr-checklist">
-          <li><strong>Windows PC</strong><span>x64版のWindows 11が対象です。Windows 10の条件は<a href="#requirements">対応条件</a>で確認してください。</span></li>
+          <li><strong>Windows 11のPC</strong><span>64bit版（x64）が対象です。そのほかは<a href="#requirements">対応環境</a>をご覧ください。</span></li>
           <li><strong>内蔵カメラ、またはUSBカメラ</strong><span>USBカメラは先に接続します。同じカメラを使っている通話アプリなどは閉じておきます。</span></li>
           <li><strong>録画を置く空き容量</strong><span>まずは、PC内に録画専用の新しい空フォルダーを用意すると分かりやすくなります。</span></li>
           <li><strong>電源と明かり</strong><span>長時間使うならAC電源につなぎます。撮りたい範囲に明かりがあることも確認します。</span></li>
@@ -223,20 +353,12 @@
         <div class="pcr-step">
           <div class="pcr-instructions">
             <h3><span class="pcr-no">1</span>アプリを開き、最初の注意を読む</h3>
-            <p class="pcr-copy">起動できる開発版が手元にある場合は、<code>PCCamera.exe</code>を開きます。初回は「はじめにお読みください — このアプリにできないこと」が表示されます。内容を読み、下の「閉じる」を押します。</p>
-            <p class="pcr-success"><b>ここまでできればOK</b>メイン画面に「開始」「停止」「設定」「ヘルプ」が見えます。映像がまだ出ていなくても正常です。</p>
-            <p class="pcr-note">一般向けの配布はまだ始まっていません。ダウンロード先やインストール手順は、配布時に案内します。</p>
+            <p class="pcr-copy">Ninja Cameraを開きます。初回は「はじめにお読みください — このアプリにできないこと」が表示されます。内容を読み、下の「閉じる」を押します。</p>
+            <p class="pcr-success"><b>ここまでできればOK</b>メイン画面に「開始」「停止」「設定」「ヘルプ」「録画フォルダーを開く」と「左右反転」が見えます。映像がまだ出ていなくても正常です。</p>
           </div>
           <figure class="pcr-diagram">
-            <div class="pcr-screen">
-              <div class="pcr-titlebar"><b>メイン画面</b><span>開始前の説明図</span></div>
-              <div class="pcr-screen-content">
-                <div class="pcr-stats"><span>カメラ <b>—</b></span><span>形式 <b>—</b></span><span>検知 <b>—</b></span><span>実効fps <b>—</b></span></div>
-                <div class="pcr-preview">「開始」を押すと<br>カメラの映像が出ます</div>
-                <div class="pcr-main-controls"><div class="pcr-ui-row"><span class="pcr-ui-button">開始</span><span class="pcr-ui-button muted">停止</span><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">2</span>設定</span><span class="pcr-ui-button">ヘルプ</span></div><div class="pcr-state">待機中</div></div>
-              </div>
-            </div>
-            <figcaption>図1 · メイン画面の要点。上にカメラ情報、中央に映像、下に操作ボタンと状態があります。まず「設定」へ進みます。</figcaption>
+            <a href="docs/ninja-main.png"><img src="docs/ninja-main.png" width="986" height="555" style="width:100%;height:auto" alt="メイン画面の下側。待機中で、下に開始、停止、設定、ヘルプ、録画フォルダーを開く、左右反転が並ぶ。"></a>
+            <figcaption>図1 · メイン画面の下側を抜き出しています。中央が黒いのは、まだカメラを開始していないためです。まず下の「設定」を押します。</figcaption>
           </figure>
         </div>
         <div class="pcr-next"><a href="#start">次へ：カメラと保存先を選ぶ →</a><a href="#help-camera">起動したが映像が出ないとき</a></div>
@@ -266,8 +388,8 @@
           <div class="pcr-instructions">
             <h3><span class="pcr-no">3</span>保存先を選び、「保存」を押す</h3>
             <ol><li>設定画面を下へスクロールし、「保存」の中の「保存先」を見つけます。</li><li>「参照」を押すと、フォルダー選択画面が開きます。PC内の同期対象外の録画用フォルダーを選んで確定し、設定画面に戻ります。</li><li>選んだ場所が入力欄に出たら、画面下の「保存」を押します。</li></ol>
-            <p class="pcr-success"><b>ここまでできればOK</b>警告が出ずに設定画面が閉じ、メイン画面に戻ります。「参照」で場所を選んだだけでは保存されません。</p>
-            <p class="pcr-note">「開く」は入力欄のフォルダーをエクスプローラーで開くボタンです。場所を選び直すときは「参照」を使います。</p>
+            <p class="pcr-success"><b>ここまでできればOK</b>必要な確認を終え、設定画面が閉じてメイン画面に戻ります。保存に失敗した場合は、画面の案内を確認してください。「参照」で場所を選んだだけでは保存されません。</p>
+            <p class="pcr-note">「開く」は入力欄のフォルダーをエクスプローラーで開くボタンです。場所を選び直すときは「参照」を使います。初めの保存先は「ビデオ」の <code>Ninja</code> フォルダー内です。</p>
           </div>
           <figure class="pcr-diagram">
             <div class="pcr-screen"><div class="pcr-titlebar"><b>設定</b><span>下の方 / 保存先の説明図</span></div><div class="pcr-screen-content">
@@ -281,7 +403,11 @@
             <figcaption>図3 · 「参照」は選択、「保存」は確定。操作の順番を示すため、途中の設定項目は省いています。</figcaption>
           </figure>
         </div>
-        <aside class="callout warning"><strong>保存先の確認が出たら、内容を読んでから進めてください。</strong> このアプリの録画用と確認できない場所や、検出されたクラウド同期フォルダーなどは使えません。最初は同期対象外の新しい空フォルダーを用意すると進めやすくなります。<a href="#help-storage">保存先で止まったときの手順</a></aside>
+        <aside class="callout warning"><strong>保存先の確認が出たら、内容を読んでから進めてください。</strong> 最初はPC内の同期対象外に、新しい空の録画専用フォルダーを用意してください。OneDriveを使う場合の条件と注意は、下の保存先の説明を確認してください。このアプリの録画用と確認できない場所を、既存ファイルの削除で無理に通さないでください。<a href="#help-storage">保存先で止まったときの手順</a></aside>
+        <h3>保存先を変える場合・OneDriveを使う場合</h3>
+        <p class="pcr-copy">保存先を変更しても、以前の録画は移動しません。新しい録画先は次の「開始」から使います。以前の保存先に残した録画は、新しい保存先に対する自動整理の対象にはなりません。</p>
+        <p class="pcr-copy">OneDrive内では、アプリが識別できる録画専用のサブフォルダーを選び、「保存」の際に出る確認を読んで同意した場合に利用できます。OneDriveの同期ルートそのものや、同期先かどうか見分けられない場所は使えません。確認を断った場合は、その保存先への変更は確定しません。</p>
+        <p class="pcr-note">OneDriveへの同期はOneDrive側が行います。録画の削除も同期されるため、クラウドに残り続ける保管方法ではありません。アプリは同期の完了を保証しません。OneDrive内では空き容量を増やすための前倒し削除を行わず、最低空き容量を下回ると監視を停止します。保存日数・合計容量による整理は行います。</p>
         <div class="pcr-next"><a href="#monitor">次へ：監視を始める →</a><a href="#pccamera-guide">ページ上部へ ↑</a></div>
       </section>
 
@@ -309,13 +435,16 @@
           <div class="pcr-flow-card"><b>動きを見つけて録画</b><p>子どもが体を動かす、猫が歩くなどの変化を検知すると、その前後の映像を残します。</p></div><span class="pcr-arrow" aria-hidden="true">→</span>
           <div class="pcr-flow-card"><b>静かになったらMP4を確定</b><p>指定した秒数だけ動きがないと録画を閉じ、次の動きを待ちます。</p></div>
         </div>
+        <h3>映像と録画の左右を反転する</h3>
+        <ol class="pcr-plain-list"><li>監視中なら「停止」を押し、停止が完了するまで待ちます。</li><li>メイン画面の「左右反転」をオンまたはオフにします。変更はその場で保存されます。</li><li>「開始」を押し、映像の向きと試し録りを確認します。</li></ol>
+        <p class="pcr-note">左右反転は次の開始から、表示と新しい録画の両方に反映されます。監視中・録画中・カメラの再接続待ちには切り替えられません。既に保存したMP4の向きは変わりません。</p>
         <h3>終わるときは「停止」。設定の後も「開始」を忘れずに</h3>
         <p class="pcr-copy">止めるときは「停止」を押し、「録画ファイルを確定しています…」と出たら待ちます。「停止しました。」にフレーム数・検知回数が続く表示になれば停止完了です。</p>
         <aside class="callout warning"><strong>「設定」を開くと、監視はいったん止まります。</strong> 「保存」「キャンセル」のどちらで閉じても自動では再開しません。設定を終えたら、メイン画面の「開始」を押してください。</aside>
         <div class="pcr-step" id="tray-guide">
           <div class="pcr-instructions">
-            <h3>通知領域に収めて、間違えて閉じにくくする</h3>
-            <ol><li>「開始」で監視を始め、映像と状態を確認します。</li><li>ウィンドウ右上の最小化ボタン「－」を押します。閉じる「×」ではありません。</li><li>画面とタスクバーのボタンが隠れ、通知領域のアイコンだけになります。監視・録画は続きます。</li></ol>
+            <h3 id="tray-feature">通知領域に収めて、間違えて閉じにくくする</h3>
+            <ol><li>「開始」で監視を始め、映像と状態を確認します。</li><li>ウィンドウ右上の最小化ボタン「－」を押します。閉じる「×」ではありません。</li><li>画面とタスクバーのボタンが隠れ、通知領域の手裏剣アイコンだけになります。監視・録画は続きます。</li></ol>
             <p class="pcr-success"><b>ここまでできればOK</b>タスクバーにアプリのウィンドウが出ていなくても、通知領域のアイコンで監視・録画の状態を確認できます。</p>
             <p class="pcr-copy">画面を戻すときは、通知領域のアイコンをダブルクリックするか、右クリックして「開く」を選びます。見つからない場合は、通知領域の隠れているアイコンも確認してください。</p>
           </div>
@@ -338,7 +467,14 @@
 
       <section class="pcr-section" aria-labelledby="settings">
         <p class="pcr-label">04 / 設定の使い分け</p><h2 id="settings">残す長さと、録画する時間を調整する</h2>
-        <p class="pcr-copy">メイン画面の「設定」を開きます。以下の数値は説明用の設定例です。変更後は「保存」→「開始」の順に押し、短く試し録りして結果を確認してください。</p>
+        <div class="pcr-shots" role="group" aria-label="設定画面">
+          <figure><a href="docs/ninja40-settings-1.png"><img src="docs/ninja40-settings-1.png" width="606" height="633" loading="lazy" alt="設定画面。見張るカメラ、監視する時間帯、検知の感度と録画前後の秒数。"></a><figcaption><b>カメラ・時間帯・検知</b>「いつでも」を選んでいる間、曜日と時刻の欄は使いません。</figcaption></figure>
+          <figure><a href="docs/ninja40-settings-2.png"><img src="docs/ninja40-settings-2.png" width="606" height="633" loading="lazy" alt="設定画面。スクリーンセーバー・画面消灯中、ノートPCのカバーを閉じたときの動作、録画の作り方。"></a><figcaption><b>画面が消えている間・カバー</b>ノートPCのカバーを閉じたときの動作は、Windows側の設定です。</figcaption></figure>
+          <figure><a href="docs/ninja40-settings-3.png"><img src="docs/ninja40-settings-3.png" width="606" height="458" loading="lazy" alt="設定画面の一部。Windowsへのサインイン時の自動開始と、サブスクリプションの管理ボタン。"></a><figcaption><b>サインイン時の自動開始・契約</b>自動開始と、契約の管理ボタンがあります。</figcaption></figure>
+          <figure><a href="docs/ninja40-settings-4.png"><img src="docs/ninja40-settings-4.png" width="606" height="293" loading="lazy" alt="設定画面の一部。30日、合計100GB、最低空き容量10GBの設定欄。"></a><figcaption><b>古い録画の自動削除</b>画像の値は、初めの設定です。</figcaption></figure>
+        </div>
+        <p class="pcr-note">設定画面を上から順に並べています。画像を押すと大きく表示します。</p>
+        <p class="pcr-copy">メイン画面の「設定」を開きます。変更したら「保存」→「開始」の順に押し、短く試し録りして確認してください。</p>
         <div class="pcr-step">
           <div class="pcr-instructions">
             <h3>動きの前後を、どれだけ残すか</h3>
@@ -350,7 +486,7 @@
             <div class="pcr-choice"><span>○ 低い</span><span>◉ ふつう</span><span>○ 高い</span></div>
             <div class="pcr-ui-row"><span>検知の</span><span class="pcr-input">2</span><span>秒前から残す</span></div>
             <div class="pcr-ui-row"><span>動きが止まって</span><span class="pcr-input">5</span><span>秒で録画を閉じる</span></div>
-          </div></div><figcaption>図6 · 前を2秒、後を5秒にした例。数字だけを入力します。</figcaption></figure>
+          </div></div><figcaption>図6 · 前を2秒、後を5秒にした例。半角の数字だけを入力します。</figcaption></figure>
         </div>
         <figure class="pcr-diagram">
           <div class="pcr-timeline"><div><b>動く前の最大2秒</b><span>さかのぼって残す</span></div><div><b>動いている間</b><span>検知して録画を続ける</span></div><div><b>止まってから5秒</b><span>待ってから閉じる</span></div></div>
@@ -373,18 +509,21 @@
         </div>
         <h3>保存容量と、長時間使うときの設定</h3>
         <div class="pcr-small-grid">
-          <div><strong>古い録画を自動で消す</strong><p>保存日数・録画の合計容量・ドライブの空き容量を設定します。長く残したい録画は、整理の対象になる前に別のフォルダーへコピーしてください。</p></div>
-          <div><strong>画面が消えている間も監視を続ける</strong><p>スクリーンセーバー中に映像が途切れた場合も、再接続を試みる設定です。下の<a href="#background-guide">画面ロック・電源状態の説明</a>も確認してください。</p></div>
+          <div><strong>古い録画を自動で消す</strong><p>初めの設定は「30日」「合計100GB」「最低空き容量10GB」です。長く残したい録画は別の保管用フォルダーへコピーしてください。</p></div>
+          <div><strong>画面が消えている間も監視を続ける</strong><p>スクリーンセーバー中に映像が途切れても、カメラへのつなぎ直しを試みます。下の<a href="#background-guide">画面ロック・電源状態の説明</a>も確認してください。</p></div>
           <div><strong>ノートPCのカバーを閉じる場合</strong><p>設定内の「『カバーを閉じたときの動作』の設定を開く」からWindows側の設定を確認できます。初めて試すときは、カバーを開けたまま動作確認してください。</p></div>
-          <div><strong>グラフィックス機能を使って録画する</strong><p>上級者向けの項目は、通常はオフのまま使います。オンにすると一部のPCで、録画を繰り返すうちにシステム資源が増え続ける問題があります。</p></div>
+          <div><strong>グラフィックス機能を使って録画する（上級者向け）</strong><p>ふだんはオフのまま使います。</p></div>
         </div>
+        <p class="pcr-note">ローカル保存では、最低空き容量に達する前から古い録画の削除を試みます。それでも最低空き容量を下回ると、録画を閉じて監視を停止します。「自動で再開します」の案内が出たときは、そのあと古い録画を整理しながら空きの回復を待ち、空きが戻ると監視の再開を自動で1回試みます。OneDrive内の録画専用フォルダーでは、空きを増やすための整理と自動の再開は行いません。自動整理の対象は、このアプリが付けた名前のままの録画です。日付フォルダー内の <code>NINJA_…</code> も対象です。名前を変えた録画は自動削除されません。</p>
+        <h3>契約の確認・変更・解約</h3>
+        <p class="pcr-copy">「設定」→「サブスクリプション」→「サブスクリプションの管理」を押すと、既定のブラウザーでMicrosoftアカウントのサービスとサブスクリプションのページを開きます。契約したアカウントで確認してください。アプリ内で解約手続きは行いません。</p>
         <div class="pcr-step" id="background-guide">
           <div class="pcr-instructions">
-            <h3>スクリーンセーバー・画面ロック中も見守る</h3>
-            <ol><li>「設定」の「スクリーンセーバー・画面消灯中」を見つけます。</li><li>「画面が消えている間も監視を続ける」にチェックを入れます。</li><li>「保存」→「開始」の順に押して、監視を再開します。</li></ol>
-            <p class="pcr-copy">この設定をオンにすると、スクリーンセーバー中に映像が途切れた場合も再接続を試みます。オフでも直ちに監視を止める設定ではなく、スクリーンセーバー中の再接続を見送ります。</p>
-            <p class="pcr-copy">画面ロックはスクリーンセーバーとは別です。ロックしただけでは監視を止めず、この設定がオフでもロック中の映像途切れには再接続を試みます。</p>
-            <p class="pcr-success"><b>使い始める前の確認</b>使うPCとカメラで短時間試し、画面を戻した後に動きのあった時間帯のMP4が残っているか確認してください。ロック中の継続には実機記録がありますが、映像のなめらかさが下がった例もあり、全機種での連続録画を保証するものではありません。</p>
+            <h3>ロック中・スクリーンセーバー中も監視を続ける</h3>
+            <ol><li>「設定」の「スクリーンセーバー・画面消灯中」を見つけます。</li><li>「画面が消えている間も監視を続ける」にチェックが入っているか確認します。初期値はオンです。外している場合は入れ直します。</li><li>「保存」→「開始」の順に押して、監視を再開します。</li></ol>
+            <p class="pcr-copy">オンにしておくと、スクリーンセーバー中に映像が途切れた場合も、カメラへのつなぎ直しを試みます。オフにすると、スクリーンセーバー中はつなぎ直しをしません。</p>
+            <p class="pcr-copy">画面ロックは、この設定に関係なく監視を続けます。</p>
+            <p class="pcr-success"><b>一度試しておくと安心です</b>少しの間ロックして、戻ったあとに、動いた場面のMP4が残っているか確認してください。</p>
           </div>
           <figure class="pcr-diagram">
             <div class="pcr-screen"><div class="pcr-titlebar"><b>設定 → スクリーンセーバー・画面消灯中</b><span>項目の抜粋</span></div><div class="pcr-screen-content">
@@ -392,11 +531,11 @@
               <p class="pcr-help">スクリーンセーバー中の映像途切れ → 再接続を試みる</p>
               <div class="pcr-ui-row"><span class="pcr-ui-button primary">保存</span><span>→ メイン画面で</span><span class="pcr-ui-button primary">開始</span></div>
             </div></div>
-            <div class="pcr-environment"><div><b>画面を隠す・ロックする</b><p>PCは起動したまま。監視の継続と、映像が途切れた場合の復旧を試みます。</p></div><div><b>スリープ・休止・電源を切る</b><p>その間は録画できません。画面のロックとは違います。</p></div></div>
-            <figcaption>図9 · 画面の状態とPCの電源状態を区別します。スクリーンセーバー中の継続は実装済みですが、実機検証は未完です。</figcaption>
+            <div class="pcr-environment"><div><b>画面を隠す・ロックする</b><p>PCは起動したままなので、監視を続けます。</p></div><div><b>スリープ・休止・電源を切る</b><p>その間は録画できません。画面のロックとは違います。</p></div></div>
+            <figcaption>図9 · 画面を隠すことと、PCを眠らせることは違います。</figcaption>
           </figure>
         </div>
-        <aside class="callout warning"><strong>電源が切れたり、PCがスリープしたりしている間は録画できません。</strong> 長時間使うときはAC電源につなぎ、短い時間で試してから使ってください。アプリによる自動スリープの抑止は、すべての電源状態での継続を保証するものではありません。</aside>
+        <aside class="callout warning"><strong>PCがスリープしている間や、電源が切れている間は録画できません。</strong> 長時間使うときはAC電源につなぎます。アプリは自動スリープを抑えますが、手動でスリープした場合や、カバーを閉じてPCが眠った場合は録画が止まります。</aside>
         <p class="pcr-note">「サインインしたら自動で監視を始める」が表示される環境では、自動開始も選べます。この項目だけは操作した時点ですぐ反映され、「キャンセル」では元に戻りません。最初は手動の「開始」で動作を確認してください。</p>
         <div class="pcr-next"><a href="#recordings">次へ：録画を開いて確認する →</a><a href="#monitor">開始・停止の手順へ戻る</a></div>
       </section>
@@ -406,20 +545,22 @@
         <div class="pcr-step">
           <div class="pcr-instructions">
             <h3>保存先を開き、動画を再生する</h3>
-            <ol><li>「停止」を押し、録画の確定が終わるのを待ちます。</li><li>「設定」を開き、下へスクロールして「保存先」の「開く」を押します。</li><li>エクスプローラーで保存フォルダーが開いたら、見たいMP4をダブルクリックします。対応する動画プレーヤーで再生してください。</li></ol>
+            <ol><li>最初の試し録りを確かめるときは「停止」を押し、録画の確定が終わるのを待ちます。</li><li>メイン画面の「録画フォルダーを開く」を押します。設定画面を開く必要はありません。</li><li>エクスプローラーで、録画を開始した日付のフォルダー（例：<code>20261108</code>）を開きます。</li><li>見たい <code>NINJA_日付_時間_番号.mp4</code> をダブルクリックし、対応する動画プレーヤーで再生します。</li></ol>
             <p class="pcr-success"><b>ここまでできればOK</b>試しに動かした場面が再生されます。録画は音声なしなので、音が出ないのは正常です。</p>
-            <p class="pcr-note">アプリ内に録画一覧・再生画面はありません。拡張子が見えない設定では、エクスプローラーのファイルの種類でMP4動画を確認してください。隣にあるJSONや管理用のフォルダーは、そのまま残します。</p>
+            <p class="pcr-note">アプリ内に録画一覧・再生画面はありません。拡張子が見えない設定では、エクスプローラーのファイルの種類でMP4動画を確認してください。管理用のファイルやフォルダーを見つけても、移動・削除しないでください。</p>
           </div>
           <figure class="pcr-diagram">
-            <div class="pcr-screen"><div class="pcr-titlebar"><b>設定 → 保存先</b><span>録画を開く手順</span></div><div class="pcr-screen-content"><div class="pcr-input">設定済みの録画用フォルダー</div><div class="pcr-ui-row"><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>開く</span><span class="pcr-ui-button">参照</span></div></div></div>
+            <div class="pcr-screen"><div class="pcr-titlebar"><b>メイン画面</b><span>録画を開く手順</span></div><div class="pcr-screen-content"><div class="pcr-ui-row"><span class="pcr-ui-button primary pcr-ring"><span class="pcr-no">1</span>録画フォルダーを開く</span></div></div></div>
             <div class="pcr-arrow" aria-hidden="true">↓</div>
-            <div class="pcr-folder"><div class="pcr-folder-title"><span class="pcr-no">2</span>エクスプローラー</div><p class="pcr-file">pccamera_20261002-183000-123_… .mp4<br><small>ファイル名を省略した例。再生するのはMP4です。</small></p></div>
-            <figcaption>図10 · 「開く」から保存フォルダーへ。ファイル名の日時は2026年10月2日18時30分の例です。長い識別子は省略しています。</figcaption>
+            <div class="pcr-folder"><div class="pcr-folder-title"><span class="pcr-no">2</span>エクスプローラー</div><p class="pcr-file">保存先 → 20261108<br>NINJA_20261108_183000_0001.mp4<br><small>日付 → 時刻（時分秒）→ 4桁の番号。再生するのはMP4です。</small></p></div>
+            <figcaption>図10 · メイン画面から保存先を開き、日付フォルダーへ進みます。例は2026年11月8日18時30分に開始した録画です。同じ秒の録画は番号を進めて区別します。</figcaption>
           </figure>
         </div>
+        <p class="pcr-copy">日付フォルダーはアプリが自動で作ります。日付をまたぐ録画は、開始した日のフォルダーに残ります。</p>
+        <p class="pcr-note">「録画フォルダーを開く」だけでは監視は止まりません。監視を続けたまま、確定済みの録画を開くこともできます。初回など保存先がまだない場合は、監視を開始して作成してから開いてください。</p>
         <h3>必要な場面は、別のフォルダーにコピー</h3>
-        <p class="pcr-copy">残したいMP4を選んでコピーし、録画保存先とは別の保管用フォルダーへ貼り付けます。コピーした方も再生できるか確認してください。アプリをアンインストールしても、保存した録画は残ります。</p>
-        <aside class="callout"><strong>確認を終えたら、監視を再開します。</strong> 動画プレーヤーと設定画面を閉じ、メイン画面で「開始」を押してください。保存・キャンセルだけでは監視は再開しません。</aside>
+        <p class="pcr-copy">残したいMP4を選んでコピーし、録画保存先とは別の保管用フォルダーへ貼り付けます。コピーした方も再生できるか確認してください。アンインストールする前にも、大切な録画は別の場所へコピーしてください。</p>
+        <aside class="callout"><strong>確認を終えたら、監視を再開します。</strong> 確認のため「停止」を押した場合は、メイン画面で「開始」を押してください。設定画面を開いた場合も、保存・キャンセルだけでは監視は再開しません。</aside>
         <div class="pcr-next"><a href="#help">録れていない・開けないとき →</a><a href="#pccamera-guide">ページ上部へ ↑</a></div>
       </section>
 
@@ -427,38 +568,41 @@
         <p class="pcr-label">06 / 困ったとき</p><h2 id="help">うまくいかないところから確認する</h2>
         <p class="pcr-copy">エラーが出た場合は、まず画面の案内を読んでください。以下は一般的な確認の順番です。原因を確認した後、開始できる状態なら「開始」を押し、映像と状態表示を確かめます。保存失敗の案内が出たときは、ファイルを残して原因を確認してください。</p>
         <div class="pcr-faq">
-          <details id="help-camera"><summary>カメラが見つからない・映像が出ない</summary><div><ol class="pcr-plain-list"><li>USB接続と、カメラの物理シャッターを確認します。</li><li>Teams、Zoom、Windowsの「カメラ」など、同じカメラを使っているアプリを閉じます。</li><li>Windowsのカメラへのアクセス許可を確認します。セキュリティソフトのWebカメラ保護で止められている場合は、このアプリへの許可を確認します。</li><li>このアプリの「設定」→「見張るカメラ」で、使うカメラを選び直し、「保存」→「開始」を押します。</li></ol><p>映像が出れば接続できています。解決しない場合は、カメラの機種・ドライバーと画面のエラー文を確認してください。すべてのカメラとの組み合わせを確認済みではありません。</p></div></details>
+          <details id="help-camera"><summary>カメラが見つからない・映像が出ない</summary><div><ol class="pcr-plain-list"><li>USB接続と、カメラの物理シャッターを確認します。</li><li>Teams、Zoom、Windowsの「カメラ」など、同じカメラを使っているアプリを閉じます。</li><li>Windowsのカメラへのアクセス許可を確認します。セキュリティソフトのWebカメラ保護で止められている場合は、このアプリへの許可を確認します。</li><li>このアプリの「設定」→「見張るカメラ」で、使うカメラを選び直し、「保存」→「開始」を押します。</li></ol><p>「開始」のあと映像が届かないときや、途中で映像が途切れたときは、同じカメラに間をおいて自動で接続し直します。ほかのアプリがカメラを離すと、映像が戻ることがあります。ほかのカメラへは自動で切り替えません。しばらくしても映らないときは「停止」を押してから、もう一度「開始」を押してください。</p><p>映像が出れば接続できています。解決しない場合は、カメラの機種と画面のエラー文を控えて、お問い合わせください。</p></div></details>
           <details><summary>映像は見えるのに、録画が残らない</summary><div><ol class="pcr-plain-list"><li>「監視する時間帯」が現在の曜日・時刻を含むか確認します。試すときは「いつでも」にします。</li><li>保存先とドライブの空き容量を確認します。</li><li>「保存」→「開始」の順に押し、カメラの前で手を動かします。</li><li>「録画中…」が出たら動きを止め、録画が確定してから保存先を開きます。</li></ol><p>「動きを検知」の表示だけでは、MP4が保存されたとは限りません。時間外は検知しても録画しないため、録画中の状態表示と保存したファイルを確認します。</p></div></details>
-          <details id="help-storage"><summary>「保存」を押すと、保存先の確認やエラーが出る</summary><div><ol class="pcr-plain-list"><li>表示された理由を確認します。「参照」で場所を選んだだけでは、保存はまだ完了していません。</li><li>初めて使う場合は、PC内の書き込める場所に録画専用の新しい空フォルダーを作ります。</li><li>OneDriveなどの同期対象に含まれない場所を選び、「保存」を押します。</li></ol><p>検出されたクラウド同期フォルダーや、このアプリの録画用として確認できない場所は拒否されます。既存ファイルを消して無理に通そうとせず、画面の案内に従って別の空フォルダーを選んでください。</p></div></details>
+          <details id="help-storage"><summary>「保存」を押すと、保存先の確認やエラーが出る</summary><div><ol class="pcr-plain-list"><li>表示された理由を確認します。「参照」で場所を選んだだけでは、保存はまだ完了していません。</li><li>初めて使う場合は、PC内の書き込める場所に録画専用の新しい空フォルダーを作ります。</li><li>OneDriveなどの同期対象に含まれない場所を選び、「保存」を押します。</li></ol><p>このアプリの録画用として確認できない場所や、識別できない同期先は使えません。OneDriveは、識別できる専用サブフォルダーを選び、表示された確認に同意した場合だけ利用できます。既存ファイルを消して無理に通そうとせず、画面の案内に従ってください。</p></div></details>
+          <details><summary>空き容量が足りず監視が止まった</summary><div><p>通常の保存先で、状態欄に「空き容量が不足したため監視を停止しました。古い録画を自動で整理し、空きが回復すると自動で再開します。取り消すには［停止］を押してください。」と出ているときは、アプリが古い録画を整理しながら空きの回復を待っています。待っている間は録画しません。空きが戻ると、監視の再開を自動で1回試みます。待っている間に自分で不要なファイルを整理して空きを増やした場合も、自動で再開を試みます。</p><p>次のときは自動で再開しません。保存先ドライブの空き容量を確認してから「開始」を押してください。</p><ul style="list-style:disc;padding-left:1.4em;margin:0"><li>待っている間に「停止」を押した、設定を開いた、アプリを終了した</li><li>「空き容量は回復しましたが、自動で再開できませんでした。［開始］を押してください。」と表示された</li><li>上の「自動で再開します」の案内が出ていない（OneDrive内の録画専用フォルダーなど）</li></ul><p>待っている間にPCがスリープした場合は、PCやスリープの種類によって、待ちが取り消されることも、続くこともあります。復帰後は状態欄を確認し、止まっていれば「開始」を押してください。</p><p>空きが足りないまま「開始」を押すと「空き容量が不足しているため、新しい録画を開始していません。」と出て、始まりません。必要な録画を別の場所へ保管し、不要なファイルを整理するか、空きのあるドライブの録画専用フォルダーへ保存先を変更してください。最低空き容量を下げて無理に録画を続けるのではなく、まず保存先の空きを確保してください。OneDrive内では、空きを増やすための自動の整理も、自動の再開も行いません。</p></div></details>
           <details><summary>録画が多すぎる・見たい動きを拾わない</summary><div><p>「設定」→「検知」で感度を1段階ずつ変えます。拾いすぎるときは「低い」へ、見逃すときは「高い」へ変え、「保存」→「開始」で試します。照明の変化や画面内で動き続けるものも確認してください。</p><p>録画の前後が短い場合は「検知の○秒前から残す」「動きが止まって○秒で録画を閉じる」を調整し、MP4を再生して確認します。</p></div></details>
           <details><summary>MP4が開けない・音が出ない</summary><div><p>録画中や「録画ファイルを確定しています…」の間は待ち、停止が完了したファイルを開きます。MP4に対応した動画プレーヤーで確認してください。音声は録音しないため、無音は正常です。</p><p>確定後のファイルでも開けない場合は、元のファイルを消したり上書きしたりせず、発生時刻と画面の状態を控えてください。</p></div></details>
           <details><summary>「録画の保存に失敗しました」と表示された</summary><div><p>ファイルを保護するため、監視を再開できなくなる場合があります。「開始」を繰り返し押さず、録画ファイルをそのまま残してください。保存先ドライブの接続、空き容量、書き込み権限や保護の状態を確認し、画面の案内を控えます。</p><p>設定で保存先を変える場合も、元のファイルを消さずに、新しい録画専用フォルダーを選んでください。</p></div></details>
-          <details><summary>暗くなったら映像がカクカクする</summary><div><p>カメラの自動露出によって、暗い場所では映像のなめらかさが下がる場合があります。このときも検知・録画は続きます。撮りたい場所の明かりを増やして確認してください。赤外線による暗所撮影の機能はありません。</p></div></details>
-          <details><summary>画面が消えた・PCの復帰後に録れていない</summary><div><p>画面ロックやスクリーンセーバーだけだったのか、スリープ・休止などに入っていたのかを確認します。前者では監視を続ける設計ですが、後者の間は録画できません。まず画面を戻して必要ならサインインし、アプリの画面と状態を確認します。停止していたら「開始」を押し、映像と短い試し録りを確かめてください。カメラの切り替えやスリープ・休止からの復帰は、実機での確認がまだ残っています。</p><p>PCの電源断、再起動、スリープ、サインアウト中などは録画できません。使う前に、AC電源、カバーを閉じたときの動作、Windowsのスリープ設定を確認してください。</p></div></details>
+          <details><summary>暗くなったら映像がカクカクする</summary><div><p>暗い場所では、カメラの自動露出などによって映像のなめらかさが下がる場合があります。原因はPCやカメラによって異なります。明かりを増やし、映像・録画中の表示と保存したMP4を確認してください。赤外線による暗所撮影の機能はありません。</p></div></details>
+          <details><summary>画面が消えた・PCの復帰後に録れていない</summary><div><p>画面ロックやスクリーンセーバーの間は監視を続けますが、スリープや休止の間は録画できません。復帰すると、アプリはカメラにつなぎ直して監視の再開を試みます。画面を戻して状態を確認し、止まっていれば「開始」を押してください。</p><p>電源を切った、再起動した、サインアウトした場合も録画できません。長く使う前に、AC電源、カバーを閉じたときの動作、Windowsのスリープ設定を確認してください。</p></div></details>
         </div>
-        <p class="pcr-note">アプリの「ヘルプ」でも利用上の制限を確認できます。問い合わせる場合は、PC・カメラの種類、発生時刻、操作順、エラー文を控えてください。実際の部屋や人が写った録画は、そのまま送らないでください。</p>
+        <p class="pcr-note">アプリの「ヘルプ」でも利用上の制限を確認できます。ヘルプの窓の左下に、使っているアプリのバージョンが表示されます。問い合わせる場合は、このバージョンと、PC・カメラの種類、発生時刻、操作順、エラー文を控えてください。実際の部屋や人が写った録画は、そのまま送らないでください。</p>
+        <p class="pcr-copy" style="overflow-wrap:anywhere">お問い合わせ：<a href="mailto:mtkstudio@satoken.onmicrosoft.com">mtkstudio@satoken.onmicrosoft.com</a>（MTKSTUDIO）<br>アプリのバージョンと、困っている操作を添えてお知らせください。</p>
       </section>
 
       <section class="pcr-section" aria-labelledby="requirements">
-        <h2 id="requirements">対応条件と、できないこと</h2>
-        <p class="pcr-copy">対応対象はWindows 11の64bit版（x64）です。Windows 10は22H2以降で、その端末・エディションに有効なESU（延長セキュリティ更新）が適用されている場合に限り、Enterprise LTSCは対象外です。内蔵またはUSBカメラと、録画用の空き容量が必要です。</p>
-        <aside class="callout warning"><strong>専用の防犯設備と同じ働きをするものではありません。</strong> PCが止まっている間は録画できず、故障・停電・持ち去りに備えた録画の保全もできません。24時間の高信頼な監視や法的な証跡を必要とする用途は対象外です。</aside>
-        <h3 id="status">まだ開発中です</h3>
-        <p class="pcr-copy">実機での最終確認、署名、Microsoft Storeへの申請が残っています。ダウンロード・販売はまだ始めていません。ここでは現時点の操作を案内しており、公開時には製品の状態に合わせて更新します。</p>
+        <h2 id="requirements">対応環境と、できないこと</h2>
+        <p class="pcr-copy">Windows 11（64bit版・x64）のPCと、内蔵カメラまたはUSBカメラ、録画を置く空き容量が必要です。</p>
+        <p class="pcr-note">Windows 10は、バージョン22H2でESU（延長セキュリティ更新）が適用されている場合に対応します。Enterprise LTSCは対象外です。</p>
+        <aside class="callout warning"><strong>専用の防犯設備の代わりにはなりません。</strong> PCが止まっている間は録画できず、故障・停電・持ち去りには備えられません。24時間の確実な監視や、法的な証拠が必要な用途には使えません。</aside>
+        <h3 id="status">提供について</h3>
+        <p class="pcr-copy">現在、提供の準備中で、ダウンロード・販売はまだ開始していません。価格と提供開始日は、決まりしだいお知らせします。</p>
         <div class="pcr-next"><a href="#prepare">はじめから確認する ↑</a><a href="/#projects">Projects に戻る →</a></div>
       </section>
     </div>
-    <dl class="specimen-meta detail-meta"><div><dt>Stack</dt><dd>C# / .NET 10 / WPF</dd></div><div><dt>Since</dt><dd>2026</dd></div><div><dt>Status</dt><dd>開発中 / 配布準備中</dd></div></dl>
+    <dl class="specimen-meta detail-meta"><div><dt>Stack</dt><dd>C# / .NET 10 / WPF</dd></div><div><dt>Since</dt><dd>2026</dd></div><div><dt>Status</dt><dd>準備中</dd></div></dl>
   </article>
 </main>
 
 
 <footer class="site-footer">
-  <span>© <span id="year"></span> Build Log</span>
-  <span>個人の趣味プロジェクトです</span>
+  <span>© <span id="year"></span> MTKSTUDIO</span>
+  <span>Build Log — アプリと開発の記録</span>
 </footer>
 
-<script src="script.ad246078.js"></script>
+<script src="script.7bdef4c8.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
 <!-- End Cloudflare Web Analytics -->

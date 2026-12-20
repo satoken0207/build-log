@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MV Maker — MTKSTUDIO / Build Log</title>
+<meta name="description" content="A tool that automatically creates lyric videos with beat-synced captions from an audio track and its lyrics.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="../styles.fa9f9e8b.css">
+<link rel="alternate" hreflang="ja" href="https://mtkstudio.buildlog-site.workers.dev/project-mvmaker">
+<link rel="alternate" hreflang="en" href="https://mtkstudio.buildlog-site.workers.dev/en/project-mvmaker">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<nav class="nav">
+  <a class="brand" href="/en/">MTKSTUDIO</a>
+  <div class="nav-links">
+    <a href="/en/#projects">Projects</a>
+    <a href="/en/#about">About</a>
+    <a href="/en/#contact">Contact</a>
+    <a class="lang-switch" href="../project-mvmaker.html" hreflang="ja" lang="ja">日本語</a>
+  </div>
+</nav>
+
+<main id="main">
+  <article class="detail">
+    <p class="detail-breadcrumb"><a href="/en/#projects">Projects</a> / MV Maker</p>
+
+    <div class="detail-top">
+      <span class="specimen-tag">Python · Desktop</span>
+      <span class="stamp stamp-live">Making-of and usage notes</span>
+    </div>
+
+    <h1>MV Maker</h1>
+    <p class="detail-lead">
+      A tool that automatically creates lyric videos with beat-synced captions from an audio track and its lyrics.
+    </p>
+
+    <div class="detail-visual" aria-hidden="true"><span>screenshot placeholder</span></div>
+
+    <div class="detail-body">
+      <p>
+        A tool built with Tkinter that automatically assembles a captioned lyric video (a music-video-style clip) from three inputs: an audio track, a lyrics text file and a background video (or image). Whisper analyzes the timing of the lyrics from the audio, librosa detects the beat, and the caption changes are snapped to the beat, so they feel more at one with the music than text that simply scrolls by.
+      </p>
+      <p>
+        There are three sync modes: AUTO, hold during interludes (間奏キープ; captions pause during instrumental breaks) and continuous vocals (連続歌唱; for songs where the singing never stops). There are two caption styles: smart (スマート; automatically shaped into one or two lines) and classic (クラシック; always two lines). The combination changes the impression. For when you cannot decide, there is also a mode that generates all variants (絨毯爆撃モード): all six patterns (3 sync modes × 2 caption styles) at once for comparison.
+      </p>
+      <p>
+        A QA check automatically looks for overlapping captions, too many lines and overly long stretches without captions, so you notice right after generating. It is meant for queuing several songs and leaving them to generate in an overnight batch.
+      </p>
+      <p>
+        The window title reads “爆速キャッシュ&amp;全パターン絨毯爆撃対応・至高のMV Maker” (roughly, “The Ultimate MV Maker, with blazing-fast cache and all-pattern “carpet bombing””). In both name and features, it is a tool made unapologetically for myself.
+      </p>
+      <p>
+        Videos actually made with it are on YouTube.
+      </p>
+    </div>
+
+    <dl class="specimen-meta detail-meta">
+      <div><dt>Stack</dt><dd>Python / Whisper / librosa / Tkinter</dd></div>
+      <div><dt>Since</dt><dd>2026</dd></div>
+    </dl>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/@Smitsuki-1127" target="_blank" rel="noopener">Watch on YouTube</a>
+      <a class="btn btn-line" href="/en/#projects">← Back to Projects</a>
+    </div>
+  </article>
+</main>
+
+<footer class="site-footer">
+  <span>© <span id="year"></span> MTKSTUDIO</span>
+  <span>Build Log — Apps and how they are built</span>
+</footer>
+
+<script src="../script.7bdef4c8.js"></script>
+<!-- Cloudflare Web Analytics -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
+<!-- End Cloudflare Web Analytics -->
+</body>
+</html>

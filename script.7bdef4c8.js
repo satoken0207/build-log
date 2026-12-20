@@ -30,3 +30,10 @@ window.addEventListener("pageshow", (e) => {
     });
   }
 });
+
+// 言語を切り替えても、読んでいた見出しの位置へ移る
+document.querySelectorAll(".lang-switch").forEach((link) => {
+  link.addEventListener("click", () => {
+    if (window.location.hash) link.hash = window.location.hash;
+  });
+});
