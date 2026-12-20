@@ -1,7 +1,8 @@
-# MTKSTUDIO / Build Log
+# MTKSTUDIO
 
-MTKSTUDIOのアプリ紹介と開発記録のサイト（静的HTML/CSS/JS、ビルド不要）。
-Build Logは開発記録の名称として継続します。
+MTKSTUDIO（Windowsアプリの開発・提供を行う日本の個人事業）の公式サイト（静的HTML/CSS/JS、ビルド不要）。
+トップは製品（Ninja Camera、見張り番）と事業者情報・サポート窓口を中心にし、試作ツールと開発ノートは「Labs」に置いています。
+自宅住所・電話番号は掲載しません。問い合わせ先は info@mtkstudio.net（#contact）です。
 
 現在の公開URL: https://mtkstudio.net/ （Worker mtkstudio。旧 workers.dev のURLでも同じ内容）
 問い合わせ先: info@mtkstudio.net
