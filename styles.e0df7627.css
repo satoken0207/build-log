@@ -464,3 +464,4 @@ html[lang="en"] body { word-break: keep-all; overflow-wrap: break-word; }
   .manual-copy table { display: block; max-width: 100%; overflow-x: auto; }
   code { overflow-wrap: anywhere; }
 }
+.footer-legal a { text-decoration: underline; text-underline-offset: 3px; }
