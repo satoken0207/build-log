@@ -23,6 +23,10 @@
 .studio-feature.is-mihariban { background:#f1f5ff; }
 .studio-feature h3.product-name { font-size:clamp(2rem,4vw,3rem); line-height:1.25; margin:12px 0; }
 .studio-feature .feature-lead { font-size:1.24rem; font-weight:700; margin-bottom:16px; }
+.studio-feature .feature-lead + .feature-sub { margin:-8px 0 16px; font-weight:700; color:var(--dim); }
+.feature-shot { margin:0 0 22px; max-width:460px; padding:12px; background:#15171b; border-radius:16px; }
+.feature-shot img { width:100%; height:auto; display:block; border-radius:6px; }
+.feature-shot figcaption { margin-top:8px; font-size:.78rem; color:#aeb6c3; }
 .studio-feature .feature-copy { color:var(--dim); margin-bottom:22px; max-width:42ch; }
 .studio-feature .actions { margin:20px 0 14px; }
 .feature-points { list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0 0 18px; }
@@ -97,10 +101,12 @@
       <div>
         <span class="tag-status is-wip">Not yet available · Windows</span>
         <h3 class="product-name">Ninja Camera</h3>
-        <p class="feature-lead">Record moments of movement on your PC.</p>
-        <ul class="feature-points"><li>Records when it spots motion</li><li>Records motion while locked</li><li>Automatic storage management</li></ul>
+        <p class="feature-lead">Your laptop's camera is all you need to start keeping watch today.</p>
+        <p class="feature-sub">Records when something moves. Keeps recording while locked. Clears old recordings automatically.</p>
+        <ul class="feature-points"><li>No need to buy a USB camera (the built-in camera works)</li><li>Records while locked or during the screen saver</li><li>Manages the space used by the recordings folder automatically</li><li>Stays in the notification area</li></ul>
         <p class="feature-copy">A Windows app that uses your PC’s built-in camera or a USB camera to record the moments before and after it detects motion. It is a way to look back on time with your family and your pet’s daily life. The app’s interface is in Japanese.</p>
-        <p class="studio-note">It is not a substitute for supervision by a person or for dedicated security equipment.</p>
+        <figure class="feature-shot"><a href="project-pccamera"><img src="../docs/ninja-main.png" width="986" height="555" loading="lazy" alt="The Ninja Camera main window on standby, with the Start, Stop, Settings, Help and Open recordings folder buttons along the bottom."></a><figcaption>Ninja Camera main window (standby)</figcaption></figure>
+        <p class="studio-note">It is not a substitute for supervision by a person or for dedicated monitoring equipment.</p>
         <div class="actions"><a class="btn btn-primary" href="project-pccamera">See features and how to use it →</a></div>
         <p class="studio-note">Downloads and sales have not started yet. We will announce the terms once they are decided.</p>
       </div>

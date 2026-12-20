@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MTKSTUDIO">
 <meta property="og:title" content="Ninja Camera | Overview and user guide — MTKSTUDIO">
-<meta property="og:description" content="Records when something moves, even while the screen is locked, and clears old recordings automatically. A Windows app that captures your child’s growth and your pet’s daily life with the camera on the PC you already have.">
+<meta property="og:description" content="Your laptop's camera is all you need to start keeping watch today. Records when something moves, even while the screen is locked, and clears old recordings automatically. A Windows app that captures your child’s growth and your pet’s daily life with the camera on the PC you already have.">
 <meta property="og:url" content="https://mtkstudio.net/en/project-pccamera">
 <meta name="description" content="Overview and user guide for Ninja Camera, a Windows app that records when it detects motion, keeps monitoring while the screen is locked and clears old recordings automatically.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%23f0518c'/%3E%3C/svg%3E">
@@ -163,6 +163,17 @@
 #pccamera-guide .pcr-catch em{font-style:normal;background:linear-gradient(transparent 64%,#d5e4fb 64%)}
 #pccamera-guide .pcr-catch span:nth-child(2) em{background-image:linear-gradient(transparent 64%,#cdeada 64%)}
 #pccamera-guide .pcr-catch span:nth-child(3) em{background-image:linear-gradient(transparent 64%,#fbe3b4 64%)}
+/* 冒頭の一行目と、売りの一覧 */
+#pccamera-guide .pcr-catch-lead{font-size:clamp(1.6rem,5vw,2.75rem);font-weight:800;line-height:1.4;letter-spacing:.01em;color:var(--ink)}
+#pccamera-guide .pcr-catch-lead span{display:inline-block}
+#pccamera-guide .pcr-catch-lead+.pcr-catch{font-size:clamp(1.15rem,3.2vw,1.6rem)}
+#pccamera-guide .pcr-points{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#pccamera-guide .pcr-points li{padding:7px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:.9rem;font-weight:800;line-height:1.5}
+#pccamera-guide .pcr-points small{font-size:.8rem;font-weight:700;color:var(--dim)}
+#pccamera-guide .pcr-appshot{margin:0;width:100%;max-width:760px;padding:18px;background:#15171b;border-radius:20px;display:flex;flex-direction:column;gap:10px}
+#pccamera-guide .pcr-appshot img{width:100%;height:auto;display:block;border-radius:8px;box-shadow:0 0 0 1px #3a3f48}
+#pccamera-guide .pcr-appshot figcaption{font-size:.8rem;line-height:1.7;color:#aeb6c3}
+@media(max-width:640px){#pccamera-guide .pcr-appshot{padding:12px}}
 #pccamera-guide .pcr-highlight .pcr-kicker{font-size:.8rem;font-weight:800;letter-spacing:.05em;color:var(--blue-text)}
 #pccamera-guide .pcr-highlight:nth-child(2) .pcr-kicker{color:var(--green-text)}
 #pccamera-guide .pcr-highlight:nth-child(3){border-color:#efdcb4;border-top-color:#9a6200;background:#fdf7ea}
@@ -207,10 +218,22 @@
     <nav class="detail-breadcrumb" aria-label="Breadcrumb"><ol class="breadcrumb-list"><li><a href="/en/#projects">Projects</a></li><li aria-current="page">Ninja Camera</li></ol></nav>
     <div class="detail-top"><span class="specimen-tag">Windows · Built-in / USB camera</span><span class="stamp stamp-wip">Not yet available</span></div>
     <h1>Ninja Camera</h1>
+    <p class="pcr-catch-lead"><span>Your laptop's camera is all you need</span><span>to start keeping watch today.</span></p>
     <p class="pcr-catch"><span><em>Records motion</em> automatically.</span><span>Even with your <em>screen locked</em>.</span><span><em>Deletes old recordings</em> automatically.</span></p>
+    <ul class="pcr-points" aria-label="Ninja Camera highlights">
+      <li>No need to buy a USB camera <small>(the built-in camera works)</small></li>
+      <li>Records while locked or during the screen saver</li>
+      <li>Manages the space used by the recordings folder automatically</li>
+      <li>Stays in the notification area</li>
+    </ul>
     <p class="detail-lead">I want to capture the little ways my child grows, using the laptop I already have.<br>This app saves the moments before and after motion on a built-in or USB camera to your PC as MP4 video without sound.</p>
     <p class="status-line"><span>Downloads and sales have not started yet</span></p>
     <nav class="pcr-quick" aria-label="Quick links"><a href="#prepare">Using the app</a><a href="#help">Troubleshooting</a><a href="#requirements">Requirements</a></nav>
+
+    <figure class="pcr-appshot">
+      <a href="../docs/ninja-main.png"><img src="../docs/ninja-main.png" width="986" height="555" loading="lazy" alt="The Ninja Camera main window on standby, with the Start, Stop, Settings, Help and Open recordings folder buttons along the bottom."></a>
+      <figcaption>The Ninja Camera main window on standby. Press Start (開始) and the camera image appears.</figcaption>
+    </figure>
 
     <div class="pcr-highlights" aria-label="Ninja Camera features">
       <section class="pcr-highlight" aria-labelledby="record-feature">
@@ -586,7 +609,7 @@
         <h2 id="requirements">Requirements and limitations</h2>
         <p class="pcr-copy">You need a Windows 11 PC (64-bit, x64), a built-in or USB camera and free space for recordings.</p>
         <p class="pcr-note">Windows 10 is supported on version 22H2 with Extended Security Updates (ESU) applied. Enterprise LTSC is not supported.</p>
-        <aside class="callout warning"><strong>It does not replace dedicated security equipment.</strong> Nothing is recorded while the PC is stopped, and it offers no protection against failure, power cuts or theft of the PC. Do not use it where you need dependable 24-hour monitoring or legal evidence.</aside>
+        <aside class="callout warning"><strong>It does not replace dedicated monitoring equipment.</strong> Nothing is recorded while the PC is stopped, and it offers no protection against failure, power cuts or theft of the PC. Do not use it where you need dependable 24-hour monitoring or legal evidence.</aside>
         <h3 id="status">Availability</h3>
         <p class="pcr-copy">We are preparing the release; downloads and sales have not started yet. We will announce the price and launch date once they are decided.</p>
         <div class="pcr-next"><a href="#prepare">Start again from the top ↑</a><a href="/en/#projects">Back to Projects →</a></div>

@@ -23,6 +23,10 @@
 .studio-feature.is-mihariban { background:#f1f5ff; }
 .studio-feature h3.product-name { font-size:clamp(2rem,4vw,3rem); line-height:1.25; margin:12px 0; }
 .studio-feature .feature-lead { font-size:1.24rem; font-weight:700; margin-bottom:16px; }
+.studio-feature .feature-lead + .feature-sub { margin:-8px 0 16px; font-weight:700; color:var(--dim); }
+.feature-shot { margin:0 0 22px; max-width:460px; padding:12px; background:#15171b; border-radius:16px; }
+.feature-shot img { width:100%; height:auto; display:block; border-radius:6px; }
+.feature-shot figcaption { margin-top:8px; font-size:.78rem; color:#aeb6c3; }
 .studio-feature .feature-copy { color:var(--dim); margin-bottom:22px; max-width:42ch; }
 .studio-feature .actions { margin:20px 0 14px; }
 .feature-points { list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0 0 18px; }
@@ -97,10 +101,12 @@
       <div>
         <span class="tag-status is-wip">提供準備中 · Windows</span>
         <h3 class="product-name">Ninja Camera</h3>
-        <p class="feature-lead">動いた場面を、PCに残す。</p>
-        <ul class="feature-points"><li>動きを見つけて自動録画</li><li>画面ロック中も録画</li><li>保存容量を自動管理</li></ul>
+        <p class="feature-lead">ノートPCのカメラだけで、今日から見張りカメラに。</p>
+        <p class="feature-sub">動いたら、録る。ロック中も、録る。古い録画は、自動で整理。</p>
+        <ul class="feature-points"><li>USBカメラの買い足し不要（内蔵カメラでOK）</li><li>ロック中・スクリーンセーバー中も録画</li><li>保存フォルダの容量を自動管理</li><li>通知領域に常駐</li></ul>
         <p class="feature-copy">PCの内蔵カメラやUSBカメラを使い、動きを検知した前後を録画するWindowsアプリ。家族がそばにいる時間や、ペットの日常を振り返るための道具です。</p>
-        <p class="studio-note">人の目による見守りや専用の防犯設備の代わりにはなりません。</p>
+        <figure class="feature-shot"><a href="project-pccamera"><img src="docs/ninja-main.png" width="986" height="555" loading="lazy" alt="Ninja Cameraのメイン画面。待機中で、下に開始、停止、設定、ヘルプ、録画フォルダーを開くのボタンが並ぶ。"></a><figcaption>Ninja Cameraのメイン画面（待機中）</figcaption></figure>
+        <p class="studio-note">人の目による見守りや専用の監視設備の代わりにはなりません。</p>
         <div class="actions"><a class="btn btn-primary" href="project-pccamera">特長・使い方を見る →</a></div>
         <p class="studio-note">ダウンロード・販売はまだ開始していません。提供条件は決まり次第お知らせします。</p>
       </div>

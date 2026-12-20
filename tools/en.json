@@ -1180,5 +1180,21 @@
  "MTKSTUDIOのアプリ（Ninja Camera、見張り番）の利用条件。Microsoft Storeでの購入とサブスクリプション、免責、準拠法について。": "Terms of use for MTKSTUDIO’s apps (Ninja Camera and Mihariban), covering Microsoft Store purchases and subscriptions, disclaimers and governing law.",
  "<a href=\"/\">MTKSTUDIO</a> / 利用規約": "<a href=\"/\">MTKSTUDIO</a> / Terms of Use",
  "利用規約": "Terms of Use",
- "この利用規約（以下「本規約」）は、MTKSTUDIO（以下「当事業者」）が提供するWindowsアプリ「Ninja Camera」「見張り番」（以下「本アプリ」）の利用条件を定めるものです。本アプリをインストールまたは利用した時点で、本規約に同意したものとみなします。": "These Terms of Use (the “Terms”) set out the conditions for using the Windows apps “Ninja Camera” and “Mihariban” (the “Apps”) provided by MTKSTUDIO (“we” or “us”). By installing or using the Apps, you agree to these Terms."
+ "この利用規約（以下「本規約」）は、MTKSTUDIO（以下「当事業者」）が提供するWindowsアプリ「Ninja Camera」「見張り番」（以下「本アプリ」）の利用条件を定めるものです。本アプリをインストールまたは利用した時点で、本規約に同意したものとみなします。": "These Terms of Use (the “Terms”) set out the conditions for using the Windows apps “Ninja Camera” and “Mihariban” (the “Apps”) provided by MTKSTUDIO (“we” or “us”). By installing or using the Apps, you agree to these Terms.",
+ "Ninja Cameraのメイン画面。待機中で、下に開始、停止、設定、ヘルプ、録画フォルダーを開くのボタンが並ぶ。": "The Ninja Camera main window on standby, with the Start, Stop, Settings, Help and Open recordings folder buttons along the bottom.",
+ "ノートPCのカメラだけで、今日から見張りカメラに。": "Your laptop's camera is all you need to start keeping watch today.",
+ "動いたら、録る。ロック中も、録る。古い録画は、自動で整理。": "Records when something moves. Keeps recording while locked. Clears old recordings automatically.",
+ "USBカメラの買い足し不要（内蔵カメラでOK）": "No need to buy a USB camera (the built-in camera works)",
+ "ロック中・スクリーンセーバー中も録画": "Records while locked or during the screen saver",
+ "保存フォルダの容量を自動管理": "Manages the space used by the recordings folder automatically",
+ "通知領域に常駐": "Stays in the notification area",
+ "Ninja Cameraのメイン画面（待機中）": "Ninja Camera main window (standby)",
+ "人の目による見守りや専用の監視設備の代わりにはなりません。": "It is not a substitute for supervision by a person or for dedicated monitoring equipment.",
+ "ノートPCのカメラだけで、今日から見張りカメラに。動いたら録る。ロック中も録る。古い録画は自動で整理。子どもの成長やペットの様子を、手持ちのPCのカメラで残すWindowsアプリです。": "Your laptop's camera is all you need to start keeping watch today. Records when something moves, even while the screen is locked, and clears old recordings automatically. A Windows app that captures your child’s growth and your pet’s daily life with the camera on the PC you already have.",
+ "Ninja Cameraの売り": "Ninja Camera highlights",
+ "ノートPCのカメラだけで、": "Your laptop's camera is all you need",
+ "今日から見張りカメラに。": "to start keeping watch today.",
+ "USBカメラの買い足し不要 <small>（内蔵カメラでOK）</small>": "No need to buy a USB camera <small>(the built-in camera works)</small>",
+ "Ninja Cameraのメイン画面（待機中）。「開始」を押すと、カメラの映像が出ます。": "The Ninja Camera main window on standby. Press Start (開始) and the camera image appears.",
+ "<strong>専用の監視設備の代わりにはなりません。</strong> PCが止まっている間は録画できず、故障・停電・持ち去りには備えられません。24時間の確実な監視や、法的な証拠が必要な用途には使えません。": "<strong>It does not replace dedicated monitoring equipment.</strong> Nothing is recorded while the PC is stopped, and it offers no protection against failure, power cuts or theft of the PC. Do not use it where you need dependable 24-hour monitoring or legal evidence."
 }
