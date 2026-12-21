@@ -62,6 +62,12 @@ import sys
         "ファイル": re.compile(r"^script\.([0-9a-f]{8})\.js$"),
         "参照": re.compile(r'src="script\.([0-9a-f]{8})\.js"'),
     },
+    # トップページ(製品カードの動き)だけが読み込む。読み込まないページは見ない。
+    "script.cards.js": {
+        "ファイル": re.compile(r"^script\.cards\.([0-9a-f]{8})\.js$"),
+        "参照": re.compile(r'src="script\.cards\.([0-9a-f]{8})\.js"'),
+        "一部のページだけ": True,
+    },
 }
 
 
@@ -118,7 +124,8 @@ def main() -> int:
         for name, pat in 対象.items():
             マッチ = list(pat["参照"].finditer(html))
             if not マッチ:
-                ずれ.append(f"{page}: {name} への参照が無い")
+                if not pat.get("一部のページだけ"):
+                    ずれ.append(f"{page}: {name} への参照が無い")
                 continue
             for m in マッチ:
                 見た += 1

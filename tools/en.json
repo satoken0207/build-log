@@ -1191,5 +1191,7 @@
  "ノートPCのカメラだけで、": "Your laptop's camera is all you need",
  "今日から見張りカメラに。": "to start keeping watch today.",
  "USBカメラの買い足し不要 <small>（内蔵カメラでOK）</small>": "No need to buy a USB camera <small>(the built-in camera works)</small>",
- "<strong>専用の監視設備の代わりにはなりません。</strong> PCが止まっている間は録画できず、故障・停電・持ち去りには備えられません。24時間の確実な監視や、法的な証拠が必要な用途には使えません。": "<strong>It does not replace dedicated monitoring equipment.</strong> Nothing is recorded while the PC is stopped, and it offers no protection against failure, power cuts or theft of the PC. Do not use it where you need dependable 24-hour monitoring or legal evidence."
+ "<strong>専用の監視設備の代わりにはなりません。</strong> PCが止まっている間は録画できず、故障・停電・持ち去りには備えられません。24時間の確実な監視や、法的な証拠が必要な用途には使えません。": "<strong>It does not replace dedicated monitoring equipment.</strong> Nothing is recorded while the PC is stopped, and it offers no protection against failure, power cuts or theft of the PC. Do not use it where you need dependable 24-hour monitoring or legal evidence.",
+ "閉じる": "Close",
+ "内蔵 / USBカメラ": "Built-in / USB camera"
 }

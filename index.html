@@ -18,14 +18,45 @@
 .brand small { display:block; font-size:.64rem; letter-spacing:.08em; color:var(--dim); font-weight:600; }
 .hero h1 .hl { background:#b0165a; }
 .stickers { height:112px; }
-.studio-feature { border:2px solid var(--ink); border-radius:24px; background:#fff9ed; padding:clamp(24px,4vw,42px); display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:32px; box-shadow:6px 6px 0 var(--ink); }
-.studio-feature + .studio-feature { margin-top:28px; }
-.studio-feature.is-mihariban { background:#f1f5ff; }
-.studio-feature h3.product-name { font-size:clamp(2rem,4vw,3rem); line-height:1.25; margin:12px 0; }
-.studio-feature .feature-lead { font-size:1.24rem; font-weight:700; margin-bottom:16px; }
-.studio-feature .feature-lead + .feature-sub { margin:-8px 0 16px; font-weight:700; color:var(--dim); }
-.studio-feature .feature-copy { color:var(--dim); margin-bottom:22px; max-width:42ch; }
-.studio-feature .actions { margin:20px 0 14px; }
+.pcard-big .product-name { font-size:clamp(2rem,4vw,3rem); line-height:1.25; margin:12px 0; }
+.pcard-big .feature-lead { font-size:1.24rem; font-weight:700; color:var(--ink); margin-bottom:16px; }
+.pcard-big .feature-lead + .feature-sub { margin:-8px 0 16px; font-size:1rem; font-weight:700; color:var(--dim); }
+.pcard-big .feature-copy { font-size:1rem; color:var(--dim); margin-bottom:22px; max-width:42ch; }
+.pcard-big .is-single .feature-copy, .pcard-big.is-single .feature-copy { max-width:60ch; }
+.pcard-big .studio-note { font-size:.88rem; }
+.pcard-big .actions { margin:20px 0 14px; }
+.pcard-big .specimen-meta { margin-top:0; }
+/* product cards: tilted small card -> straightens -> spins open into the big card */
+.pcards { --grow:cubic-bezier(.22,.7,.25,1); }
+.pslot { display:flex; min-width:0; }
+.pcard.specimen { flex:1; min-width:0; padding:0; gap:0; overflow:hidden; cursor:pointer; transform:rotate(var(--tilt,0deg)); transition:transform .12s ease-out, box-shadow .3s ease, background-color .3s ease; }
+.pcard.specimen:hover, .pcard.specimen:focus-within, .pcard.is-straight { transform:rotate(0deg); }
+.pcard.specimen:hover, .pcard.specimen:focus-within { box-shadow:0 10px 24px -8px rgba(20,23,31,.22); }
+.pcard-small { position:relative; flex:1; display:flex; flex-direction:column; gap:14px; padding:26px 24px; transition:opacity .25s ease .15s; }
+.pcard-link { font-weight:800; font-size:.86rem; color:var(--ink); align-self:flex-start; }
+.pcard-link::after { content:""; position:absolute; inset:0; border-radius:var(--radius); }
+.pcard-big { position:absolute; left:0; top:0; width:var(--big-w,1080px); padding:clamp(24px,4vw,42px); display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:32px; cursor:auto; visibility:hidden; opacity:0; transition:opacity .2s ease, visibility 0s linear .2s; }
+.pcard-big.is-single { grid-template-columns:minmax(0,1fr); }
+.pcard-ninja.specimen { --tilt:-2deg; --big-bg:#fff9ed; background:#fff9ed; }
+.pcard-mihariban.specimen { --tilt:1.8deg; --big-bg:#f1f5ff; background:#f1f5ff; }
+.specimen-photoframe.pcard { --tilt:-1.6deg; }
+.specimen-mvmaker.pcard { --tilt:2.3deg; }
+.specimen-photoconv.pcard { --tilt:-2.2deg; }
+.labs .pcard { --big-bg:#fafafa; }
+.pcard.specimen.is-fixed { position:fixed; z-index:1001; margin:0; }
+.pcard.specimen.is-open { transform:rotate(0deg); cursor:auto; background:var(--big-bg,var(--wash)); box-shadow:0 0 0 2px var(--ink), 6px 6px 0 2px var(--ink); transition:left .9s var(--grow), top .9s var(--grow), width .9s var(--grow), height .9s var(--grow), box-shadow .3s ease, background-color .3s ease; animation:pcard-spin .9s var(--grow); }
+.pcard.specimen.is-open .pcard-small { opacity:0; visibility:hidden; transition:opacity .2s ease, visibility 0s linear .2s; }
+.pcard.specimen.is-open .pcard-big { visibility:visible; opacity:1; transition:opacity .35s ease .55s, visibility 0s; }
+.pcard.specimen.is-settled { overflow-y:auto; overscroll-behavior:contain; }
+.pcard.specimen.is-closing { transform:rotate(0deg); transition:left .45s ease, top .45s ease, width .45s ease, height .45s ease, box-shadow .3s ease, background-color .3s ease; }
+.pcard.specimen.is-leaving { animation:pcard-leave .7s cubic-bezier(.5,0,.75,0) forwards; pointer-events:none; }
+.pcard-backdrop { position:fixed; inset:0; z-index:1000; background:rgba(20,23,31,.5); opacity:0; visibility:hidden; transition:opacity .3s ease, visibility 0s linear .3s; }
+.pcard-backdrop.is-on { opacity:1; visibility:visible; transition:opacity .3s ease; }
+.pcard-close { position:fixed; z-index:1002; width:40px; height:40px; border-radius:999px; border:2px solid var(--ink); background:#fff; color:var(--ink); font-size:1.4rem; font-weight:800; line-height:1; cursor:pointer; display:grid; place-items:center; box-shadow:2px 2px 0 var(--ink); }
+.pcard-close[hidden] { display:none; }
+@keyframes pcard-spin { from { transform:rotate(0deg); } to { transform:rotate(720deg); } }
+@keyframes pcard-leave { from { transform:perspective(1400px) rotateY(0deg) scale(1); opacity:1; } 80% { opacity:1; } to { transform:perspective(1400px) rotateY(360deg) scale(.1); opacity:0; } }
+@media (prefers-reduced-motion: reduce) { .pcard.specimen, .pcard.specimen:hover, .pcard.specimen:focus-within { transform:none; } .pcard.specimen.is-open, .pcard.specimen.is-leaving { animation:none; } }
 .feature-points { list-style:none; display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:0 0 18px; }
 .feature-points li { padding:7px 14px; border:2px solid var(--ink); border-radius:999px; background:#fff; font-size:.9rem; font-weight:800; line-height:1.5; }
 .studio-note { color:var(--dim); font-size:.88rem; }
@@ -48,7 +79,7 @@
 .contact-lead { margin-inline:0; }
 .contact-link { overflow-wrap:anywhere; }
 #contact .studio-note { margin-top:16px; max-width:64ch; }
-@media(max-width:700px) { .studio-feature,.studio-about { grid-template-columns:1fr; gap:24px; } .studio-feature { box-shadow:4px 4px 0 var(--ink); } }
+@media(max-width:700px) { .studio-about,.pcard-big { grid-template-columns:1fr; gap:24px; } }
 @media(max-width:560px) { .nav { align-items:flex-start; gap:14px; flex-wrap:wrap; } .nav-links { gap:18px; flex-wrap:wrap; } .hero-body { padding-top:34px; } .hero .actions { gap:10px; } .section { padding-top:42px; padding-bottom:28px; } .company-table th { width:6.5em; } }
 </style>
 <link rel="alternate" hreflang="ja" href="https://mtkstudio.net/">
@@ -94,48 +125,82 @@
     <h2 class="studio-section-title" id="products-title">製品</h2>
     <p class="studio-intro">MTKSTUDIOが開発・提供するWindowsアプリです。提供開始前の製品は、価格や提供方法が決まり次第このページでお知らせします。</p>
 
-    <div class="studio-feature" id="ninjacamera">
-      <div>
-        <span class="tag-status is-wip">提供準備中 · Windows</span>
-        <h3 class="product-name">Ninja Camera</h3>
-        <p class="feature-lead">ノートPCのカメラだけで、今日から見張りカメラに。</p>
-        <p class="feature-sub">動いたら、録る。ロック中も、録る。古い録画は、自動で整理。</p>
-        <ul class="feature-points"><li>USBカメラの買い足し不要（内蔵カメラでOK）</li><li>ロック中・スクリーンセーバー中も録画</li><li>保存フォルダの容量を自動管理</li><li>通知領域に常駐</li></ul>
-        <p class="feature-copy">PCの内蔵カメラやUSBカメラを使い、動きを検知した前後を録画するWindowsアプリ。家族がそばにいる時間や、ペットの日常を振り返るための道具です。</p>
-        <p class="studio-note">人の目による見守りや専用の監視設備の代わりにはなりません。</p>
-        <div class="actions"><a class="btn btn-primary" href="project-pccamera">特長・使い方を見る →</a></div>
-        <p class="studio-note">ダウンロード・販売はまだ開始していません。提供条件は決まり次第お知らせします。</p>
-      </div>
-      <aside class="studio-guide" aria-label="Ninja Cameraの操作ガイド">
-        <h4>使い始める前に</h4>
-        <ol>
-          <li><a href="project-pccamera#requirements">対応環境と制限を確認する →</a></li>
-          <li><a href="project-pccamera#prepare">カメラと保存先を準備する →</a></li>
-          <li><a href="project-pccamera#recordings">録画を見る・残す →</a></li>
-          <li><a href="project-pccamera#help">困ったときの操作ガイド →</a></li>
-        </ol>
-      </aside>
-    </div>
+    <div class="layout">
+      <div class="specimens pcards">
 
-    <div class="studio-feature is-mihariban" id="mihariban">
-      <div>
-        <span class="tag-status is-wip">開発中 · Windows</span>
-        <h3 class="product-name">見張り番</h3>
-        <p class="feature-lead">ネットワークカメラの「動いた場面」を記録する。</p>
-        <ul class="feature-points"><li>ONVIF対応カメラを自動で検索</li><li>動きを検知して録画</li><li>録画の再生・書き出し</li></ul>
-        <p class="feature-copy">ONVIF対応のネットワークカメラを見つけて映像を表示し、動きがあった場面を記録・見返しできるWindowsアプリ。主な画面つきのオンライン説明書を公開しています。</p>
-        <div class="actions"><a class="btn btn-primary" href="project-mihariban">製品紹介を見る →</a></div>
-        <p class="studio-note">提供開始時期は未定です。</p>
+        <div class="pslot" id="ninjacamera">
+          <article class="specimen specimen-pccamera pcard pcard-ninja">
+            <div class="pcard-small">
+              <div class="specimen-top">
+                <div class="specimen-icon"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="16" width="36" height="24" rx="4"/><path d="M16 16 L20 10 L28 10 L32 16"/><circle cx="24" cy="28" r="7"/></svg></div>
+                <span class="tag-status is-wip">提供準備中 · Windows</span>
+              </div>
+              <h3>Ninja Camera</h3>
+              <p>ノートPCのカメラだけで、今日から見張りカメラに。</p>
+              <div class="specimen-meta"><span>Windows</span><span>内蔵 / USBカメラ</span></div>
+              <a class="pcard-link" href="project-pccamera">特長・使い方を見る →</a>
+            </div>
+            <div class="pcard-big">
+              <div>
+                <span class="tag-status is-wip">提供準備中 · Windows</span>
+                <h3 class="product-name">Ninja Camera</h3>
+                <p class="feature-lead">ノートPCのカメラだけで、今日から見張りカメラに。</p>
+                <p class="feature-sub">動いたら、録る。ロック中も、録る。古い録画は、自動で整理。</p>
+                <ul class="feature-points"><li>USBカメラの買い足し不要（内蔵カメラでOK）</li><li>ロック中・スクリーンセーバー中も録画</li><li>保存フォルダの容量を自動管理</li><li>通知領域に常駐</li></ul>
+                <p class="feature-copy">PCの内蔵カメラやUSBカメラを使い、動きを検知した前後を録画するWindowsアプリ。家族がそばにいる時間や、ペットの日常を振り返るための道具です。</p>
+                <p class="studio-note">人の目による見守りや専用の監視設備の代わりにはなりません。</p>
+                <div class="actions"><a class="btn btn-primary" href="project-pccamera">特長・使い方を見る →</a></div>
+                <p class="studio-note">ダウンロード・販売はまだ開始していません。提供条件は決まり次第お知らせします。</p>
+              </div>
+              <aside class="studio-guide" aria-label="Ninja Cameraの操作ガイド">
+                <h4>使い始める前に</h4>
+                <ol>
+                  <li><a href="project-pccamera#requirements">対応環境と制限を確認する →</a></li>
+                  <li><a href="project-pccamera#prepare">カメラと保存先を準備する →</a></li>
+                  <li><a href="project-pccamera#recordings">録画を見る・残す →</a></li>
+                  <li><a href="project-pccamera#help">困ったときの操作ガイド →</a></li>
+                </ol>
+              </aside>
+            </div>
+          </article>
+        </div>
+
+        <div class="pslot" id="mihariban">
+          <article class="specimen specimen-mihariban pcard pcard-mihariban">
+            <div class="pcard-small">
+              <div class="specimen-top">
+                <div class="specimen-icon"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="16" width="36" height="24" rx="4"/><path d="M16 16 L20 10 L28 10 L32 16"/><circle cx="24" cy="28" r="7"/></svg></div>
+                <span class="tag-status is-wip">開発中 · Windows</span>
+              </div>
+              <h3>見張り番</h3>
+              <p>ネットワークカメラの「動いた場面」を記録する。</p>
+              <div class="specimen-meta"><span>Windows</span><span>C#/.NET</span></div>
+              <a class="pcard-link" href="project-mihariban">製品紹介を見る →</a>
+            </div>
+            <div class="pcard-big">
+              <div>
+                <span class="tag-status is-wip">開発中 · Windows</span>
+                <h3 class="product-name">見張り番</h3>
+                <p class="feature-lead">ネットワークカメラの「動いた場面」を記録する。</p>
+                <ul class="feature-points"><li>ONVIF対応カメラを自動で検索</li><li>動きを検知して録画</li><li>録画の再生・書き出し</li></ul>
+                <p class="feature-copy">ONVIF対応のネットワークカメラを見つけて映像を表示し、動きがあった場面を記録・見返しできるWindowsアプリ。主な画面つきのオンライン説明書を公開しています。</p>
+                <div class="actions"><a class="btn btn-primary" href="project-mihariban">製品紹介を見る →</a></div>
+                <p class="studio-note">提供開始時期は未定です。</p>
+              </div>
+              <aside class="studio-guide" aria-label="見張り番のオンライン説明書">
+                <h4>オンライン説明書</h4>
+                <ol>
+                  <li><a href="mihariban-start">はじめ方（初回設定） →</a></li>
+                  <li><a href="mihariban-use">監視・検知の使い方 →</a></li>
+                  <li><a href="mihariban-recordings">録画を見る・書き出す →</a></li>
+                  <li><a href="mihariban-help">対応条件・困ったとき →</a></li>
+                </ol>
+              </aside>
+            </div>
+          </article>
+        </div>
+
       </div>
-      <aside class="studio-guide" aria-label="見張り番のオンライン説明書">
-        <h4>オンライン説明書</h4>
-        <ol>
-          <li><a href="mihariban-start">はじめ方（初回設定） →</a></li>
-          <li><a href="mihariban-use">監視・検知の使い方 →</a></li>
-          <li><a href="mihariban-recordings">録画を見る・書き出す →</a></li>
-          <li><a href="mihariban-help">対応条件・困ったとき →</a></li>
-        </ol>
-      </aside>
     </div>
   </section>
 
@@ -143,40 +208,100 @@
     <div class="layout">
       <section>
         <p class="section-label">Labs</p><h2 class="studio-section-title" id="labs-title">試作・制作中のツール</h2><p class="studio-intro">製品化の前の試作や、日々の作業から生まれた小さなツールです。いずれも販売中の製品ではありません。</p>
-        <div class="specimens">
+        <div class="specimens pcards">
 
-          <article class="specimen specimen-photoframe">
-            <div class="specimen-top">
-              <div class="specimen-icon"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="32" height="32" rx="4"/><path d="M8 30 L18 20 L26 28 L32 22 L40 30"/><circle cx="16" cy="14" r="3"/></svg></div>
-              <span class="tag-status is-wip">試作中</span>
-            </div>
-            <h3>フォトフレーム</h3>
-            <p>スマホを写真立てにするアプリ。選んだ写真を全画面で映し、充電中は自動で始まる。</p>
-            <div class="specimen-meta"><span>Kotlin / Compose</span><span>since 2026</span></div>
-            <a class="specimen-link" href="project-photoframe">詳細を見る →</a>
-          </article>
+          <div class="pslot">
+            <article class="specimen specimen-photoframe pcard">
+              <div class="pcard-small">
+                <div class="specimen-top">
+                  <div class="specimen-icon"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="6" width="32" height="32" rx="4"/><path d="M8 30 L18 20 L26 28 L32 22 L40 30"/><circle cx="16" cy="14" r="3"/></svg></div>
+                  <span class="tag-status is-wip">試作中</span>
+                </div>
+                <h3>フォトフレーム</h3>
+                <p>スマホを写真立てにするアプリ。選んだ写真を全画面で映し、充電中は自動で始まる。</p>
+                <div class="specimen-meta"><span>Kotlin / Compose</span><span>since 2026</span></div>
+                <a class="pcard-link" href="project-photoframe">詳細を見る →</a>
+              </div>
+              <div class="pcard-big is-single">
+                <div>
+                  <span class="tag-status is-wip">試作中</span>
+                  <h3 class="product-name">フォトフレーム</h3>
+                  <p class="feature-lead">スマホを写真立てにするアプリ。選んだ写真を全画面で映し、充電中は自動で始まる。</p>
+                  <p class="feature-copy">
+                使わなくなったスマホや、充電中の待ち時間を、写真を飾る時間に変えるアプリ。
+                見たい写真を選んで置いておくだけで、充電スタンドに立てかければ自動でスライドショーが始まる。
+                  </p>
+                  <div class="specimen-meta"><span>Kotlin / Compose</span><span>since 2026</span></div>
+                  <div class="actions"><a class="btn btn-primary" href="project-photoframe">詳細を見る →</a></div>
+                </div>
+              </div>
+            </article>
+          </div>
 
-          <article class="specimen specimen-mvmaker">
-            <div class="specimen-top">
-              <div class="specimen-icon"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z"/></svg></div>
-              <span class="tag-status is-live">自社ツール</span>
-            </div>
-            <h3>MV Maker</h3>
-            <p>音源と歌詞から、ビートに同期した字幕付き歌詞動画を自動生成するツール。</p>
-            <div class="specimen-meta"><span>Python / Whisper / librosa</span><span>since 2026</span></div>
-            <a class="specimen-link" href="project-mvmaker">詳細を見る →</a>
-          </article>
+          <div class="pslot">
+            <article class="specimen specimen-mvmaker pcard">
+              <div class="pcard-small">
+                <div class="specimen-top">
+                  <div class="specimen-icon"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6 L28 18 L40 18 L30 26 L34 38 L24 30 L14 38 L18 26 L8 18 L20 18 Z"/></svg></div>
+                  <span class="tag-status is-live">自社ツール</span>
+                </div>
+                <h3>MV Maker</h3>
+                <p>音源と歌詞から、ビートに同期した字幕付き歌詞動画を自動生成するツール。</p>
+                <div class="specimen-meta"><span>Python / Whisper / librosa</span><span>since 2026</span></div>
+                <a class="pcard-link" href="project-mvmaker">詳細を見る →</a>
+              </div>
+              <div class="pcard-big is-single">
+                <div>
+                  <span class="tag-status is-live">自社ツール</span>
+                  <h3 class="product-name">MV Maker</h3>
+                  <p class="feature-lead">音源と歌詞から、ビートに同期した字幕付き歌詞動画を自動生成するツール。</p>
+                  <p class="feature-copy">
+                音源・歌詞テキスト・背景動画(または画像)の3つを渡すと、字幕つきの歌詞動画(いわゆるMV風動画)を
+                自動で組み上げるTkinter製のツール。Whisperで音源から歌詞のタイミングを解析し、
+                librosaで曲のビートを検出、字幕の切り替えを拍に吸い付かせる(スナップさせる)ことで、
+                ただ文字を流すだけの字幕よりも音楽に馴染んだ見え方にしている。
+                  </p>
+                  <div class="specimen-meta"><span>Python / Whisper / librosa</span><span>since 2026</span></div>
+                  <div class="actions"><a class="btn btn-primary" href="project-mvmaker">詳細を見る →</a></div>
+                </div>
+              </div>
+            </article>
+          </div>
 
-          <article class="specimen specimen-photoconv">
-            <div class="specimen-top">
-              <div class="specimen-icon"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="22" height="22" rx="4"/><rect x="21" y="17" width="22" height="22" rx="4" fill="none"/><path d="M11 20 L11 15 L16 15 M37 28 L37 33 L32 33"/></svg></div>
-              <span class="tag-status is-live">自社ツール</span>
-            </div>
-            <h3>写真変換</h3>
-            <p>iPhoneのHEICも一括変換。EXIFや向きを保ったままJPEG/PNG/WebPなどに変換するツール。</p>
-            <div class="specimen-meta"><span>Python / Pillow</span><span>since 2026</span></div>
-            <a class="specimen-link" href="project-photoconv">詳細を見る →</a>
-          </article>
+          <div class="pslot">
+            <article class="specimen specimen-photoconv pcard">
+              <div class="pcard-small">
+                <div class="specimen-top">
+                  <div class="specimen-icon"><svg viewBox="0 0 48 48" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="22" height="22" rx="4"/><rect x="21" y="17" width="22" height="22" rx="4" fill="none"/><path d="M11 20 L11 15 L16 15 M37 28 L37 33 L32 33"/></svg></div>
+                  <span class="tag-status is-live">自社ツール</span>
+                </div>
+                <h3>写真変換</h3>
+                <p>iPhoneのHEICも一括変換。EXIFや向きを保ったままJPEG/PNG/WebPなどに変換するツール。</p>
+                <div class="specimen-meta"><span>Python / Pillow</span><span>since 2026</span></div>
+                <a class="pcard-link" href="project-photoconv">詳細を見る →</a>
+              </div>
+              <div class="pcard-big">
+                <div>
+                  <span class="tag-status is-live">自社ツール</span>
+                  <h3 class="product-name">写真変換</h3>
+                  <p class="feature-lead">iPhoneのHEICも一括変換。EXIFや向きを保ったままJPEG/PNG/WebPなどに変換するツール。</p>
+                  <p class="feature-copy">
+                写真やフォルダを画面に放り込んで、形式を選んで実行するだけ。サブフォルダの中まで一括で変換する。
+                入力はJPEG / PNG / HEIC / HEIF / WebP / AVIF / TIFF / BMP / GIFほか、
+                出力はJPEG / PNG / WebP / AVIF / HEIC / TIFF / BMP / GIF / PDFに対応。
+                  </p>
+                  <div class="specimen-meta"><span>Python / Pillow</span><span>since 2026</span></div>
+                  <div class="actions"><a class="btn btn-primary" href="project-photoconv">詳細を見る →</a></div>
+                </div>
+                <aside class="studio-guide" aria-label="開発ノート">
+                  <h4>開発ノート</h4>
+                  <ol>
+                    <li><a href="project-photoconv-article">写真変換：Pythonの下にあるC/C++</a></li>
+                  </ol>
+                </aside>
+              </div>
+            </article>
+          </div>
 
         </div>
       </section>
@@ -221,6 +346,7 @@
     </div>
     <p class="studio-note">不具合のご連絡には、アプリ名・バージョン・Windowsのバージョン・発生した操作・エラー文を添えてください。映像や写真、個人情報を含むログは、最初のメールには添付しないでください。</p>
   </section>
+  <button type="button" class="pcard-close" aria-label="閉じる" hidden>×</button>
 </main>
 
 <footer class="site-footer">
@@ -230,6 +356,7 @@
 </footer>
 
 <script src="script.7bdef4c8.js"></script>
+<script src="script.cards.1655d0d1.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "d1480199d24e4a1481ee43863bf0d8d2"}'></script>
 <!-- End Cloudflare Web Analytics -->
