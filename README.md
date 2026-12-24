@@ -82,6 +82,7 @@ Projects セクションの内容（プロジェクト名・説明・リンク�
 - 2026-12-20 JST: company-site redesign (products-first top page, Labs, company information) deployed to Worker mtkstudio as version 6022557e-dbca-47da-b9be-27c7500dcb7d. Sample pages project-a/b/c were removed.
 - 2026-12-20 JST: privacy.html / terms.html (and en/) added with footer links on every page; deployed to Worker mtkstudio as version b0893573-9626-4fba-b23f-b7a921f8e242.
 - 2026-12-20 JST: Ninja Camera catch copy changed (leads with 「ノートPCのカメラだけで、今日から見張りカメラに。」 plus four selling points on the product page and top-page card); the standby main-window screenshot and guide Figure 1 were removed (figures renumbered 1–9, docs/ninja-main.png deleted). Deployed to Worker mtkstudio as version c0320939-a71a-4e4c-b247-845b4bc91bdf.
+- 2026-12-24 JST: Ninja Camera audio wording corrected (recording audio is off by default; only with 「音声も録音する」 on, v0.1.32.0+, audio is recorded while monitoring and saved as AAC in the MP4) on privacy.html / project-pccamera.html and en/. Deployed to Worker mtkstudio as version ad393de9-b085-4bc8-b51b-d0d55636a4a9 (only these 4 files changed; branches terms-ninja-price and ninja-usecases not published).
 - Keep future site deployments on Worker mtkstudio. Never upload a site build to build-log; it is retained for redirects.
 
 ## 英語ページ（en/）
